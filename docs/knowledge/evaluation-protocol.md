@@ -35,6 +35,7 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
 - The agent (`eval-agent`) is NOT repeatable even at temperature 0 (Lesson 21). Measured with `--repeat 3`
   (Lesson 23): test runs gave 6, 8, 8 in one session; dev gave 8, 8, 8. Always compare agent changes with
   `--repeat 3` (or more) on both sides, in the same session.
+  Current baseline (Lesson 24, posting router): dev 10, 10, 10; test 8, 8, 8 (always fail t03, t09).
 - Decision rule for agent changes (written before use): a change is **better** only if (a) its worst run is at
   least as good as the old best run, or (b) at least one case moves from "always fail" to "always pass" and no
   case moves the other way. Anything else is a **tie**: keep the simpler version.

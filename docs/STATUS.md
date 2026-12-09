@@ -1,5 +1,22 @@
 # Status log (newest first)
 
+## Session 13 (2026-12-10): d02 + d08 fixed (posting router, RED repair)
+Done:
+- Tool descriptions: analyze_job_requirements = any pasted posting; compare_occupations = not for postings.
+- agent.py: rule-based posting router (`looks_like_posting`: 2+ bullet/numbered lines -> system note "call
+  analyze_job_requirements first; label tips (AI-generated)"). RED repair quotes the exact lines; code fallback
+  `strip_red_lines` + `red_removed` field (shown in CLI and eval summary). Lesson 24, DECISIONS.
+- Dev --repeat 3: 8,8,8 -> descriptions only 8,8,8 (d02 now fails label) -> + router 10,10,10. Committed, then
+  test once: 8,8,8 (was 6,8,8); t08 always pass; always fail t03 (no_unknown, was flaky), t09 (label).
+Next (new session), pick one:
+- Grow the dev set before more agent tuning (it is now saturated at 10/10): unbulleted postings, practice
+  questions with advice, cases like t03/t09 (write new ones, don't copy test).
+- Data: hand-written ML/data prerequisite edges (t03). Job prep mode (PLAN Phase 5).
+- Owner: review data/graph/*.yaml (esco_needs_review.yaml has an uncommitted reviewed_by: owner edit);
+  Lesson 15-24 check questions.
+Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
+off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 12 (2026-12-10): eval-agent --repeat
 Done:
 - `eval-agent --repeat N`: every case N times; summary shows run totals (min/max), per-check sums, and cases grouped

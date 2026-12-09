@@ -169,3 +169,7 @@
 - 2026-12-10 Agent comparisons (Lesson 23): `eval-agent --repeat 3` on both sides, same session. Better only if new
   worst run >= old best run, or a case goes always-fail -> always-pass with none going back; otherwise a tie, keep
   the simpler version. Baseline: dev runs 8/8/8, test 6/8/8.
+- 2026-12-10 Posting router (Lesson 24): a pasted posting (2+ bullet/numbered lines) is detected by a regex in
+  agent.py, and a note telling the model to use analyze_job_requirements first is added to the system prompt.
+  Rule-based, no LLM. RED repair quotes the offending lines; if a RED name survives the repair, the code removes those
+  lines and records them (`red_removed`). New baselines: agent dev 10/10/10, test 8/8/8.
