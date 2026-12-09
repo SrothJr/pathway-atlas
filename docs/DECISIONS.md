@@ -132,3 +132,7 @@
   own prerequisites count as known; target and known skills count as all their twin ids; an `uncertain` target
   gets no path (status target_uncertain); a target with no incoming edges is `no_graph_data`, never "no
   prerequisites". Every step carries source, confidence, reason and reviewed_by.
+- 2026-12-10 plan_learning_path is an MCP tool (Lesson 18), not only an agent step: merging is deterministic and
+  LLM-free. One backward walk from all targets; twins collapse to the id the graph edges use; ties: most-needed
+  first, requested targets after plain prerequisites. Skipped targets carry a reason. Stepping stones (O*NET) and
+  Job Zone added when a job is given. No durations/costs (no open BD course data).

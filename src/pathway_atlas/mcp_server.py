@@ -16,10 +16,12 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 from pydantic import BaseModel, Field
 
+from pathway_atlas.compare import JOB_ZONES
 from pathway_atlas.compare import compare_occupations as compare_occ
 from pathway_atlas.jobs import analyze_posting
 from pathway_atlas.prep import prep_material
 from pathway_atlas.prereq import check_prerequisites as check_prereq
+from pathway_atlas.prereq import learning_path
 from pathway_atlas.store import search
 
 Kind = Literal["occupation", "skill", "tool"]
@@ -205,6 +207,55 @@ PREREQ_NOTE = ("A prerequisite here means 'helps a lot to learn first', not 'imp
                "(source hand-written).")
 
 
+class PlanStep(BaseModel):
+    skill: CardRef
+    url: str
+    requested: bool = Field(description="True: one of target_skills; False: a prerequisite the plan added")
+    input: str | None = Field(description="the target_skills text this step came from (requested steps only)")
+    has_graph_data: bool = Field(description="False: no prerequisite edges recorded for this target (not the "
+                                 "same as 'none needed')")
+    needed_for: list[EdgeReason] = Field(description="later steps this one prepares for, with the reason")
+
+
+class Covered(BaseModel):
+    skill: CardRef
+    needed_for: list[str] = Field(description="titles of plan skills this known skill already prepares for")
+
+
+class SkippedTarget(BaseModel):
+    input: str
+    reason: str = Field(description="not confidently linked | already known | same skill as an earlier target")
+    linked: CardRef | None
+    alternatives: list[CardRef] = Field(description="other candidates if it was not confidently linked")
+
+
+class SteppingStone(BaseModel):
+    job: CardRef
+    url: str
+    confidence: str = Field(description="medium (O*NET Primary relatedness) | low (Supplemental)")
+    reason: str
+
+
+class LearningPlan(BaseModel):
+    known_skills: list[KnownSkill]
+    steps: list[PlanStep] = Field(description="one learning order for all targets: every step comes after the "
+                                  "steps it needs; shared prerequisites appear once")
+    covered: list[Covered]
+    skipped: list[SkippedTarget]
+    occupation: CardRef | None = Field(description="O*NET occupation the job was linked to (None: no job given)")
+    occupation_url: str | None
+    job_zone: JobZone | None
+    stepping_stones: list[SteppingStone] = Field(description="related jobs needing less preparation (O*NET): "
+                                                 "possible first jobs on the way to the target job")
+    note: str
+
+
+PLAN_NOTE = ("The order is one valid order, not the only one; steps with no edges between them can be learned in "
+             "any order or in parallel. Prerequisite edges are small and mostly hand-written (project's own "
+             "judgement; reviewed_by tells if the owner reviewed them). Stepping stones and Job Zones come from "
+             "O*NET (US labour market); Bangladesh career routes may differ. Cite skill and job urls.")
+
+
 def _ref(hit: dict) -> CardRef:
     return CardRef(**{f: hit[f] for f in CardRef.model_fields})
 
@@ -383,6 +434,54 @@ def check_prerequisites(
                       for k in r["known_skills"]],
         already_known_target=r["already_known_target"],
         missing=[step(s) for s in r["missing"]], covered=[step(s) for s in r["covered"]], note=PREREQ_NOTE)
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False))
+def plan_learning_path(
+    target_skills: Annotated[list[str], Field(min_length=1, max_length=30, description="skills to learn, short "
+                                              "names, e.g. the gaps found for a job ('Django', 'Docker')")],
+    known_skills: Annotated[list[str] | None, Field(max_length=50, description="skills the user already has, "
+                                                    "e.g. from a CV")] = None,
+    occupation: Annotated[str | None, Field(description="target job, e.g. 'database administrator', for Job Zone "
+                                            "and stepping-stone jobs")] = None,
+) -> LearningPlan:
+    """One ordered learning plan for several target skills: their missing prerequisites are added, shared ones
+    appear once, and every step comes after what it needs. Each step says what it prepares for and why.
+    Optionally, for a target job: O*NET Job Zone and related jobs that need less preparation (stepping stones).
+
+    Use it after finding gap skills (analyze_job_requirements, compare_occupations) to turn them into a study
+    order. Check `skipped`: targets not confidently linked are left out (retry with a title from alternatives).
+    Steps with has_graph_data false have no prerequisite data, which is not proof they need none.
+    """
+    targets = [s.strip() for s in target_skills if s.strip()]
+    if not targets:
+        raise ToolError("no target skill given")
+    skills = [k.strip() for k in (known_skills or []) if k.strip()]
+    try:
+        r = learning_path(targets, skills, (occupation or "").strip() or None)
+    except FileNotFoundError as exc:
+        log.exception("graph missing")
+        raise ToolError("prerequisite graph not built on this server (run `pathway-atlas build-graph`)") from exc
+    except Exception as exc:
+        raise _backend_error(exc) from exc
+    occ, zone = r["occupation"], r["job_zone"]
+    return LearningPlan(
+        known_skills=[KnownSkill(input=k["input"], linked=_ref(k["card"]) if k["card"] else None,
+                                 twins=[_ref(t) for t in k["twins"]], confidence=k["confidence"])
+                      for k in r["known_skills"]],
+        steps=[PlanStep(skill=_ref(s["card"]), url=s["card"]["url"], requested=s["requested"], input=s["input"],
+                        has_graph_data=s["has_graph_data"],
+                        needed_for=[EdgeReason(needed_for=_ref(w["needed_for"]), **{
+                            k: w[k] for k in ("source", "confidence", "reason", "reviewed_by")})
+                            for w in s["needed_for"]]) for s in r["steps"]],
+        covered=[Covered(skill=_ref(c["card"]), needed_for=c["needed_for"]) for c in r["covered"]],
+        skipped=[SkippedTarget(input=s["input"], reason=s["reason"], linked=_ref(s["card"]) if s["card"] else None,
+                               alternatives=[_ref(a) for a in s["alternatives"]]) for s in r["skipped"]],
+        occupation=_ref(occ) if occ else None, occupation_url=occ["url"] if occ else None,
+        job_zone=JobZone(zone=zone, name=JOB_ZONES[zone][0], education=JOB_ZONES[zone][1]) if zone else None,
+        stepping_stones=[SteppingStone(job=_ref(s["card"]), url=s["card"]["url"], confidence=s["confidence"],
+                                       reason=s["reason"]) for s in r["stepping_stones"]],
+        note=PLAN_NOTE)
 
 
 LOOPBACK = ("127.0.0.1", "localhost", "::1")

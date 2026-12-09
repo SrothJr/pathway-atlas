@@ -13,3 +13,4 @@ Short explainers written as we learn (embeddings, chunking, hybrid search, MCP, 
 - [../lessons/15-prerequisites/README.md](../lessons/15-prerequisites/README.md): prerequisite graphs, DAG, topological sort, edge types, which open edges exist.
 - [../lessons/16-graph-store/README.md](../lessons/16-graph-store/README.md): SQLite edge table, constraints, atomic build, cycle and id checks.
 - [../lessons/17-check-prerequisites/README.md](../lessons/17-check-prerequisites/README.md): check_prerequisites, walking backwards, known skills cut the walk, twins, no data vs no prerequisites.
+- [../lessons/18-learning-path/README.md](../lessons/18-learning-path/README.md): plan_learning_path, merging paths, canonical twin nodes, tie-breaking, stepping stones.

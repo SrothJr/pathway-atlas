@@ -26,12 +26,13 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
    (loopback only). Open: fetch-on-demand for `access: local_only`
    catalog sources (e.g. NSDA): local server downloads from the official URL, verifies sha256, extracts text,
    caches under a gitignored dir; disabled in hosted mode (see DECISIONS.md); hosted mode (auth, Lesson 14).
-4. Structured data + prerequisite graph (started 2026-12-10, Lesson 15: open data has almost no skill-order
+4. (Mostly done 2026-12-10, Lessons 15-18) Structured data + prerequisite graph (started 2026-12-10, Lesson 15: open data has almost no skill-order
    edges for core ICT skills; edge sources to decide: filtered ESCO "needs", O*NET stepping stones, hand-written,
    AI-proposed + reviewed). Decided: ESCO reviewed + O*NET stepping stones + hand-written; AI-proposed later.
    Done (Lesson 16): SQLite graph (`build-graph`, `graph-show`), 32 hand-written + 30 ESCO prerequisite edges,
    63 O*NET stepping stones, cycle/id/duplicate checks. Done (Lesson 17): check_prerequisites MCP tool.
-   Next: ordered learning path for a target job (gap skills + prerequisites + O*NET stepping stones).
+   Done (Lesson 18): plan_learning_path MCP tool (one order for many gap skills + Job Zone + stepping stones).
+   Phase 4 deliverable complete 2026-12-10; open: owner review of edge files, grow edges from real postings.
 5. Agentic workflow: raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
    Job prep mode: per gap skill, the agent generates practice questions / mock interview / answer feedback from
    get_prep_material (labeled AI-generated). Skill-targeted, not the employer's real exam.

@@ -1,5 +1,20 @@
 # Status log (newest first)
 
+## Session 6d (2026-12-10): plan_learning_path, Phase 4 deliverable complete
+Done:
+- Decision: ordered learning path is an MCP tool (deterministic, no LLM); the Phase 5 agent will call it.
+- `prereq.learning_path` + `graph.order_plan` + `graph.stepping_stones_into` + MCP tool `plan_learning_path(
+  target_skills 1-30, known_skills<=50, occupation?)`: one learning order, shared prerequisites once, twins as one
+  node, skipped targets with reasons, Job Zone + O*NET stepping-stone jobs. Lesson 18 (toy_merge.py, try_tool.py).
+- Tested over stdio: 3 cases as expected, 0.1-0.25 s, 6-9 KB; bad inputs rejected; Lesson 17 re-run unchanged.
+Next (new session):
+- Owner reviews data/graph/*.yaml (set reviewed_by: owner) and answers Lesson 15-18 check questions.
+- Phase 5 prep (PLAN): license survey of open interview/exam question sources + BD exam syllabi (subagent),
+  then the raw ReAct agent loop over the 6 MCP tools.
+- Optional: grow edges where real postings hit no_graph_data; "levels" grouping for parallel steps.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 6c (2026-12-10): check_prerequisites
 Done:
 - `src/pathway_atlas/prereq.py` + `graph.missing_prerequisites` + MCP tool `check_prerequisites(target,

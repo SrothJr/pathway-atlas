@@ -197,3 +197,27 @@ def missing_prerequisites(db: sqlite3.Connection, target_ids: set[str], known_id
         if e["after_id"] in deps and e["before_id"] in missing:
             deps[e["after_id"]].add(e["before_id"])
     return {"missing": list(TopologicalSorter(deps).static_order()), "known": sorted(known_hit), "edges": edges}
+
+
+def order_plan(nodes: set[str], edges: list[dict], targets: set[str]) -> list[str]:
+    """One learning order for `nodes` (topological: prerequisites first). Edges must already use node ids.
+    Ties: skills that more plan items need come first, requested targets after plain prerequisites, then by id."""
+    deps = {n: set() for n in nodes}
+    for e in edges:
+        if e["after_id"] in nodes and e["before_id"] in nodes:
+            deps[e["after_id"]].add(e["before_id"])
+    used_by = {n: sum(n in d for d in deps.values()) for n in nodes}
+    ts, order = TopologicalSorter(deps), []
+    ts.prepare()
+    while ts.is_active():
+        ready = sorted(ts.get_ready(), key=lambda n: (n in targets, -used_by[n], n))
+        order += ready
+        ts.done(*ready)
+    return order
+
+
+def stepping_stones_into(db: sqlite3.Connection, occupation_id: str) -> list[dict]:
+    """Jobs O*NET lists as related to this one that need less preparation (lower Job Zone)."""
+    rows = db.execute("SELECT * FROM edges WHERE type = 'stepping_stone' AND after_id = ? "
+                      "ORDER BY CASE confidence WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, before_id", (occupation_id,))
+    return [dict(r) for r in rows]
