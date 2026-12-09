@@ -13,7 +13,10 @@ Done:
 Next (new session):
 - Agent gold set (small, synthetic, dev/test split like Lesson 8) + scorer: citation present per factual
   section, unknown urls, "AI-generated" label on advice, expected tool used, no RED/unknown sources named. Then
-  improve the prompt on dev only.
+  improve the prompt on dev only. Start from: src/pathway_atlas/agent.py (SYSTEM prompt, run(), check_citations),
+  docs/lessons/19-agent-loop/README.md (section 4 = baseline results and weak spots),
+  docs/knowledge/evaluation-protocol.md (dev/test rules), eval/gold_v0.yaml (format example).
+  Services: `docker compose up -d` (Qdrant), Ollama on host with bge-m3 + qwen3.6:35b, graph via build-graph.
 - Optional knowledge layer: ingest openly licensed docs (HF Apache-2.0 docs, Claude cookbooks MIT, earlier GREEN
   list) as doc cards; check per-repo licence files first.
 - Owner: review data/graph/*.yaml; Lesson 15-19 check questions.
