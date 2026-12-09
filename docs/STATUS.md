@@ -7,8 +7,10 @@ Done:
 - Throwaway stdlib demo compared both models + keyword baseline on 10 synthetic docs.
 - Lesson README deepened (worked examples, exact commands); demo.py got CLI options (-q, -m, --add-doc, ...).
 - Lesson 1 check: PASSED (4/4 after one correction: cosine divides by the *product* of lengths, not the sum).
+- Phase 1 survey done: docs/research/phase1-data-survey.md (31 sources: 8 GREEN, 3 YELLOW, 20 RED; incl. LinkedIn,
+  Next Jobz, Facebook/Instagram on user request). Spot-checked O*NET (CC BY 4.0) and data.gov.bd (print-only) myself.
 Next:
-- Phase 1 data feasibility survey (use a subagent; nothing scraped until approved).
+- Owner decisions on survey open questions (slice, NSDA/BTEB permission letters, commercial use, Wikimedia contact).
 Open decisions: repo license (MIT suggested), embedding model (bge-m3 early favourite; decide with gold set),
 corpus domain slice.
 
