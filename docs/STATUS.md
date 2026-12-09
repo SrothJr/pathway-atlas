@@ -12,15 +12,17 @@ Done:
   + 35). ESCO bulk page builds CSV via JavaScript (only an old v1.2.0 RDF link), so API used instead.
 - ESCO skill descriptions fetched too (642 skills linked from ISCO 251/252/351; all have descriptions).
   ISCO 352 (broadcasting: sound/camera/video operators) found in the slice; excluded via KEEP_ISCO in esco.py.
-- Reranker search: Ollama still has no rerank endpoint. Tested 3 Qwen3-Reranker-0.6B builds in Ollama
-  (ggml-org, sam860, dengcao): all broken (zero embeddings / uniform logits; no output.weight). All removed;
-  Ollama models back to the original list. Owner choosing: skip for now / ollama-create from official weights /
-  small official qwen3 with yes/no prompt.
+- Reranker: Ollama has no rerank endpoint; 3 published Qwen3-Reranker GGUFs broken in Ollama (classifier head or no
+  output.weight). `ollama create` from safetensors fails on Windows (needs MLX). Working fix: convert official weights
+  ourselves with an explicit output layer -> Ollama model `qwen3-reranker-0.6b`, smoke test ranks correctly,
+  ~15-25 ms/passage. Recipe + scripts: tools/reranker/. Outside repo: ~/models (weights, GGUF, 4.9 GB build env).
+  Also pulled qwen3:0.6b while diagnosing (undo: `ollama rm qwen3:0.6b`).
 - sources.yaml: onet + esco entries (license, attribution, sha256). Explainer: docs/knowledge/data-provenance.md.
 Next:
 - 2b: Lesson 2 (chunking + metadata): throwaway experiment, then ingest script turning ESCO/O*NET rows into cards.
 Open decisions: repo license (MIT suggested), embedding model (decide with gold set v0 in 2c), whether restating BD
-govt facts in own words is OK, whether an LLM reranker is acceptable inside MCP tools (default: off), reranker option (see above).
+govt facts in own words is OK, whether an LLM reranker is acceptable inside MCP tools (default: off), delete ~/models/tools build env (4.9 GB) or keep for rebuilds, keep or
+remove qwen3:0.6b.
 
 ## Session 2 (2026-12-09)
 Done:

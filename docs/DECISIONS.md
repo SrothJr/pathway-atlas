@@ -30,3 +30,9 @@
   endpoint, so `bge-reranker-v2-m3` (cross-encoder) is dropped. Reranking, if gold-set numbers show it helps, uses an
   LLM yes/no judgement read from Ollama logprobs (Qwen3-Reranker build if a trustworthy one exists, else a qwen3
   model). Reranking stays optional and off by default in MCP tools (MCP must not depend on a server-side LLM).
+- 2026-12-09 Reranker (replaces the "Qwen3-Reranker build if trustworthy, else a qwen3 model" part above): the owner
+  wants a reranker. We use the official Qwen3-Reranker-0.6B (Apache 2.0), converted by us to GGUF with an explicit
+  output layer and imported into Ollama as `qwen3-reranker-0.6b` (recipe: tools/reranker/README.md). Scored with
+  P(yes)/(P(yes)+P(no)) from Ollama logprobs; ~15-25 ms per passage. Published GGUF builds were all broken in Ollama.
+  Fallback if it scores poorly on the gold set: a separate llama.cpp rerank server with bge-reranker-v2-m3 (accepting
+  a second model service). Fine-tuning our own reranker: later, only with our own labelled data.
