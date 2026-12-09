@@ -16,6 +16,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 from pydantic import BaseModel, Field
 
+from pathway_atlas.compare import compare_occupations as compare_occ
 from pathway_atlas.jobs import analyze_posting
 from pathway_atlas.prep import prep_material
 from pathway_atlas.store import search
@@ -105,6 +106,7 @@ class PrepMaterial(BaseModel):
     skill: Card | None = Field(description="the card the skill text was linked to (None: nothing found)")
     twins: list[Card] = Field(description="the same skill/tool in the other source")
     alternatives: list[CardRef] = Field(description="other candidates, in case the link is wrong")
+    link_confidence: str | None = Field(description="exact | contains | uncertain (uncertain: check alternatives)")
     occupation: JobLink | None = Field(description="the job, linked in each source (None: no job given)")
     importance: dict[str, str] = Field(description="per source: how important the skill is for the job. "
                                        "ESCO: essential/optional. O*NET: in demand/hot technology (US postings). "
@@ -117,6 +119,50 @@ class PrepMaterial(BaseModel):
 
 PREP_NOTE = ("Practice questions or explanations you write from this material are AI-generated: label them so. "
              "This is preparation for the skill, not the employer's real test.")
+
+
+class KnownSkill(BaseModel):
+    input: str
+    linked: CardRef | None = Field(description="the card this skill was linked to")
+    twins: list[CardRef]
+    confidence: str | None = Field(description="exact | contains | uncertain; uncertain links never count as known")
+
+
+class Requirement2(BaseModel):
+    title: str
+    known: bool = Field(description="a known skill links to exactly this card (False can still mean 'not checked')")
+
+
+class JobZone(BaseModel):
+    zone: int
+    name: str
+    education: str
+
+
+class OccupationProfile(BaseModel):
+    input: str
+    esco: CardRef | None = Field(description="closest ESCO occupation")
+    onet: CardRef | None = Field(description="closest O*NET occupation")
+    esco_url: str | None
+    onet_url: str | None
+    job_zone: JobZone | None = Field(description="O*NET preparation level (1-5): education and experience needed")
+    essential_skills: list[Requirement2] = Field(description="ESCO essential skills: broad competences; judge "
+                                                 "them against the user's CV yourself, 'known' is exact-match only")
+    optional_skill_count: int
+    in_demand_tools: list[Requirement2] = Field(description="O*NET tools in demand in US job postings")
+
+
+class OccupationComparison(BaseModel):
+    known_skills: list[KnownSkill] | None = Field(description="how each known skill was linked (None: none given)")
+    occupations: list[OccupationProfile]
+    shared_essential_skills: list[str] = Field(description="essential in every compared ESCO occupation")
+    shared_in_demand_tools: list[str] = Field(description="in demand for every compared O*NET occupation")
+    note: str
+
+
+COMPARE_NOTE = ("'known' is an exact card match only. ESCO essential skills are broad competences a CV rarely "
+                "names: judge them from the CV. O*NET 'in demand' and Job Zones describe the US labour market; "
+                "Bangladesh employers may differ.")
 
 
 def _ref(hit: dict) -> CardRef:
@@ -211,12 +257,50 @@ def get_prep_material(
     occ = r["occupation"]
     return PrepMaterial(
         skill=_card(r["skill"]) if r["skill"] else None, twins=[_card(t) for t in r["twins"]],
-        alternatives=[_ref(a) for a in r["alternatives"]],
+        alternatives=[_ref(a) for a in r["alternatives"]], link_confidence=r["link_confidence"],
         occupation=JobLink(**{k: (_ref(v) if v else None) for k, v in occ.items()}) if occ else None,
         importance=r["importance"], evidence=[Evidence(**e) for e in r["evidence"]],
         related=[_ref(h) for h in r["related"]],
         practice_sources=[PracticeSource(**{f: s[f] for f in PracticeSource.model_fields}) for s in r["practice_sources"]],
         note=PREP_NOTE)
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False))
+def compare_occupations(
+    occupations: Annotated[list[str], Field(min_length=1, max_length=4,
+                                            description="1-4 target jobs, e.g. ['web developer', 'data analyst']")],
+    known_skills: Annotated[list[str] | None, Field(max_length=50, description="the user's skills, short names "
+                                                    "('Python', 'PostgreSQL', 'unit testing'), e.g. from a CV")] = None,
+) -> OccupationComparison:
+    """Compare target jobs: required skills (ESCO essential), tools in demand (O*NET), preparation needed (O*NET
+    Job Zone), what the jobs share, and, if known_skills are given, which requirements the user already covers.
+
+    Use it to choose between career targets or to start a gap analysis from a CV. Pass skills as short names;
+    check `known_skills` for how each was linked: 'uncertain' links (e.g. a framework not in the map) never count.
+    'known: false' means 'no exact match', not 'certainly missing': judge broad ESCO skills from the CV.
+    Cite esco_url / onet_url.
+    """
+    occupations = [o.strip() for o in occupations if o.strip()]
+    if not occupations:
+        raise ToolError("no occupation given")
+    skills = [k.strip() for k in (known_skills or []) if k.strip()] or None
+    try:
+        r = compare_occ(occupations, skills)
+    except Exception as exc:
+        raise _backend_error(exc) from exc
+    return OccupationComparison(
+        known_skills=None if r["known_skills"] is None else [
+            KnownSkill(input=k["input"], linked=_ref(k["card"]) if k["card"] else None,
+                       twins=[_ref(t) for t in k["twins"]], confidence=k["confidence"]) for k in r["known_skills"]],
+        occupations=[OccupationProfile(
+            input=d["input"], esco=_ref(d["esco"]) if d["esco"] else None, onet=_ref(d["onet"]) if d["onet"] else None,
+            esco_url=d["esco"] and d["esco"]["url"], onet_url=d["onet"] and d["onet"]["url"],
+            job_zone=JobZone(**d["job_zone"]) if d["job_zone"] else None,
+            essential_skills=[Requirement2(**x) for x in d["essential_skills"]],
+            optional_skill_count=d["optional_skill_count"],
+            in_demand_tools=[Requirement2(**x) for x in d["in_demand_tools"]]) for d in r["occupations"]],
+        shared_essential_skills=r["shared_essential_skills"], shared_in_demand_tools=r["shared_in_demand_tools"],
+        note=COMPARE_NOTE)
 
 
 def main() -> None:

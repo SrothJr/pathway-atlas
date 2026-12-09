@@ -1,5 +1,25 @@
 # Status log (newest first)
 
+## Session 5e (2026-12-10): compare_occupations
+Done:
+- Owner decision: Bangla is low priority; never trade English quality for it (DECISIONS.md, memory).
+- `src/pathway_atlas/compare.py` + MCP tool `compare_occupations(occupations 1-4, known_skills <=50)`: per job
+  ESCO essential skills, O*NET in-demand tools, O*NET Job Zone; shared requirements; "known" by exact card match
+  only. Chosen instead of compare_pathways (BD program data has no open source; PLAN updated).
+- Skill linking (prep.py, also used by get_prep_material): confidence exact > contains > uncertain, uncertain never
+  counts as known; twins via acronym and vendor prefix. On a 25-name CV check: SQL, CSS, Java fixed; Laravel and
+  "REST APIs" flagged uncertain. Other tools and long-posting numbers unchanged.
+- Lesson 13. Tested over stdio (4 tools; 3 jobs + 14 skills: 0.4 s, ~23 KB).
+Next (new session):
+- Phase 3 remaining: HTTP transport (Streamable HTTP; needed for the hosted path), NSDA fetch-on-demand;
+  check_prerequisites waits for Phase 4. Suggest: HTTP transport next, then Phase 4 (structured data +
+  prerequisite graph), which unblocks check_prerequisites and the learning path.
+- Optional: O*NET level anchors (proficiency levels) ingest.
+- Owner answers Lesson 2-13 check questions (still open).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off), whether YELLOW (NonCommercial) link-only sources may be
+listed in get_prep_material (default: no).
+
 ## Session 5d (2026-12-10): get_prep_material
 Done:
 - License survey (research subagent): docs/research/prep-sources-survey.md, 47 sources: 22 GREEN, 13 YELLOW,

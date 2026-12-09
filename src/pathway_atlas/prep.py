@@ -22,20 +22,60 @@ PREP_SOURCES = Path("data/prep_sources.yaml")
 ALLOWED_VERDICTS = {"GREEN"}  # only sources the license survey cleared
 
 
+VENDORS = re.compile(r"^(?:microsoft|oracle|google|apple|ibm|amazon|adobe|atlassian|apache) ", re.I)
+
+
 def base_title(title: str) -> str:
-    """'Python (computer programming)' -> 'python': used to find the same skill in the other source."""
-    return re.sub(r"\s*\(.*?\)", "", title).strip().lower()
+    """'Python (computer programming)' -> 'python', 'Oracle Java' -> 'java': to find the same skill in the
+    other source (O*NET often prefixes the vendor: Oracle Java, Microsoft SQL Server, Apple iOS)."""
+    return VENDORS.sub("", re.sub(r"\s*\(.*?\)", "", title).strip()).lower()
+
+
+def is_twin(a: dict, b: dict) -> bool:
+    """Same thing in two sources: equal base titles, or an acronym and its spelled-out O*NET form
+    ("CSS" ~ "Cascading style sheets CSS"). The acronym must be all caps, so "Linux" never pairs with "Kali Linux"."""
+    if a["source_id"] == b["source_id"]:
+        return False
+    ta, tb = base_title(a["title"]), base_title(b["title"])
+    if ta == tb:
+        return True
+    short, long_ = sorted((a["title"].strip(), b["title"].strip()), key=len)
+    return short.isupper() and len(short) <= 6 and len(long_.split()) >= 3 and long_.endswith(" " + short)
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[\w#+.]+", text.lower()))
+
+
+def _names(card: dict) -> list[str]:
+    return [card["title"], base_title(card["title"]), *card["metadata"].get("alt_labels", [])]
+
+
+def link_confidence(text: str, card: dict) -> str:
+    """exact: the text is the card's title, base title, alternative label or acronym ("SQL" ~ "Structured query
+    language SQL"). contains: every word of the text is in the card's names ("Excel" ~ "Microsoft Excel").
+    uncertain: neither; search found something near, which may be a different skill ("Laravel" -> GraphQL)."""
+    t = text.strip().lower()
+    if any(t == n.lower() for n in _names(card)) or (
+            len(t) <= 6 and t.isalnum() and card["title"].endswith(" " + t.upper())):
+        return "exact"
+    if _words(text) <= set().union(*(_words(n) for n in _names(card))):
+        return "contains"
+    return "uncertain"
 
 
 def link_skill(text: str, candidates: int = 6) -> dict:
+    """Best card for a skill name: confidence first (exact > contains > uncertain), search rank breaks ties."""
     hits = search(text, limit=candidates, kinds=["skill", "tool"])
     if not hits:
-        return {"card": None, "twins": [], "alternatives": []}
-    top = hits[0]
-    twins = [h for h in hits[1:] if base_title(h["title"]) == base_title(top["title"])
-             and h["source_id"] != top["source_id"]]
+        return {"card": None, "twins": [], "alternatives": [], "confidence": None}
+    conf = [link_confidence(text, h) for h in hits]
+    i = next(conf.index(c) for c in ("exact", "contains", "uncertain") if c in conf)  # best confidence, then rank
+    top = hits[i]
+    twins = [h for h in hits if h is not top and is_twin(top, h)]
     twin_ids = {t["id"] for t in twins}
-    return {"card": top, "twins": twins, "alternatives": [h for h in hits[1:] if h["id"] not in twin_ids]}
+    return {"card": top, "twins": twins, "confidence": conf[i],
+            "alternatives": [h for h in hits if h is not top and h["id"] not in twin_ids]}
 
 
 def link_occupation(text: str) -> dict:
@@ -97,13 +137,15 @@ def prep_material(skill: str, occupation: str | None = None, related: int = 5) -
     linked = link_skill(skill)
     card = linked["card"]
     if card is None:
-        return {"skill": None, "twins": [], "alternatives": [], "occupation": None, "importance": {},
+        return {"skill": None, "twins": [], "alternatives": [], "link_confidence": None, "occupation": None,
+                "importance": {},
                 "evidence": [], "related": [], "practice_sources": []}
     cards = [card] + linked["twins"]
     occ = link_occupation(occupation) if occupation else None
     importance, facts = evidence(cards, occ)
     skip = {c["id"] for c in cards}
     near = [h for h in search(card["title"], limit=related + len(skip), kinds=["skill", "tool"]) if h["id"] not in skip]
-    return {"skill": card, "twins": linked["twins"], "alternatives": linked["alternatives"], "occupation": occ,
+    return {"skill": card, "twins": linked["twins"], "alternatives": linked["alternatives"],
+            "link_confidence": linked["confidence"], "occupation": occ,
             "importance": importance, "evidence": facts, "related": near[:related],
             "practice_sources": match_sources(cards, load_prep_sources())}

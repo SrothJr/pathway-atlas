@@ -105,3 +105,11 @@
   ingest). Evidence sentences are written by code from card fields. Practice sources are LINK-ONLY, from
   data/prep_sources.yaml, GREEN only (license survey docs/research/prep-sources-survey.md, re-checked: repo
   licenses via GitHub API, URLs opened). YELLOW (NC, unlicensed, all-rights-reserved) stays out for now.
+- 2026-12-10 Owner: Bangla is low priority. Never compromise English quality (retrieval, splitting, linking,
+  eval choices) to add or improve Bangla support. Existing Bangla behaviour stays only where it costs nothing.
+- 2026-12-10 compare_occupations instead of compare_pathways (Lesson 13): comparing BD study routes needs program
+  data (fees, duration, entry rules) with no open source; synthetic numbers would be fabricated facts.
+  compare_occupations compares 1-4 jobs (ESCO essential skills, O*NET in-demand tools, O*NET Job Zone) and marks
+  requirements known by EXACT card match only. Skill linking: confidence exact > contains > uncertain (rank
+  breaks ties); uncertain links never count as known; twins also via acronym ("CSS" ~ "Cascading style sheets
+  CSS") and vendor prefix ("Oracle Java"). compare_pathways stays open until real program data exists.

@@ -30,6 +30,7 @@ uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend
 uv run python docs/lessons/09-mcp/try_server.py                      # MCP server over stdio, called by a test client
 uv run python docs/lessons/10-job-requirements/try_tool.py           # analyze_job_requirements on a pasted posting
 uv run python docs/lessons/12-prep-material/try_tool.py postgres "database administrator"   # get_prep_material
+uv run python docs/lessons/13-compare-occupations/try_tool.py         # compare_occupations with a CV skill list
 ```
 
 Lessons explaining each step: [docs/lessons/](docs/lessons/).
