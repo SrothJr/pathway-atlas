@@ -64,7 +64,40 @@ Findings while building it:
 
 ## 4. Practice sources
 
-(Filled after the license survey; see section 5 of `docs/research/prep-sources-survey.md`.)
+The license survey (`docs/research/prep-sources-survey.md`, done by a research subagent, 47 sources: 22 GREEN,
+13 YELLOW, 12 RED) produced a starter list. Before adding entries to `data/prep_sources.yaml` we re-checked them
+ourselves: all GitHub repo licenses via the API (they matched), and every URL opened (HTTP 200; two had moved,
+and we stored the final URLs). 23 GREEN entries: the survey's 22 plus the Docker docs (GREEN in the survey's
+table, but missing from its list).
+
+| skill | sources |
+|---|---|
+| SQL | PostgreSQL tutorial, Exercism SQLite, Wikibooks SQL |
+| Python | Python tutorial, Exercism Python |
+| Git | git-scm reference, Wikibooks Git |
+| Linux / shell | 2 sysadmin interview-question repos, Exercism Bash |
+| Networking | Wikibooks Communication Networks, Wikiversity Computer Networks |
+| Web / JavaScript | MDN Learn, h5bp front-end questions, lydiahallie JS questions, Exercism JS |
+| Java | Exercism Java |
+| Security | OWASP Cheat Sheets, OWASP Web Security Testing Guide |
+| Cloud | Kubernetes docs, Docker docs |
+| General | Tech Interview Handbook, Open Trivia DB (computers) |
+
+What was left out, and why:
+- YELLOW (link would be fine, but NonCommercial, no license, or "all rights reserved" content): MIT OCW, CS50,
+  The Odin Project, OpenStax, Pro Git, freeCodeCamp curriculum, roadmap.sh, devops-exercises, unlicensed repos.
+  Kept out for now; the tool only returns GREEN.
+- RED: LeetCode, HackerRank, GeeksforGeeks, W3Schools, IndiaBix, Javatpoint, and all Bangladesh sources checked
+  (no open license found).
+- **Gaps**: no GREEN Bangla practice material, and no open BD exam question bank. Also no sources yet for unit
+  testing, Power BI, React and data/ML. bn.wikibooks.org was not checked and could be a first Bangla source.
+
+Matching check (20 skill names): sources were found for SQL, PostgreSQL, MySQL, Python, Git, GitHub, Linux,
+routing, HTML, JavaScript, Java, penetration testing, cyber security, Kubernetes, Docker and algorithms. None
+for unit testing, Power BI or React (gaps). "bash scripting" linked to "use scripting programming", which is a
+linking miss: the Bash card is among the alternatives.
+Occupation gap: there is no DevOps occupation in ESCO or O*NET, so "DevOps engineer" links to "ICT network
+engineer" / "Software Developers".
 
 ## 5. Commands
 

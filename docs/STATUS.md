@@ -1,5 +1,25 @@
 # Status log (newest first)
 
+## Session 5d (2026-12-10): get_prep_material
+Done:
+- License survey (research subagent): docs/research/prep-sources-survey.md, 47 sources: 22 GREEN, 13 YELLOW,
+  12 RED. No GREEN Bangla practice material; no open BD exam question bank; BD sites mostly UNVERIFIED/RED.
+- `src/pathway_atlas/prep.py` + MCP tool `get_prep_material(skill, occupation)`: linked skill card + twins
+  (ESCO <-> O*NET), alternatives, job linked per source, per-source importance with code-written cited evidence,
+  related skills, GREEN link-only practice sources, fixed "AI-generated" note. Tested over stdio (~4 KB reply).
+- `data/prep_sources.yaml`: 23 GREEN entries (survey list + Docker docs); repo licenses re-checked via GitHub
+  API, all URLs opened (2 redirects stored as final URLs).
+- Lesson 12 (docs/lessons/12-prep-material/). DECISIONS entry.
+Next (new session):
+- Phase 3 remaining: compare_pathways; check_prerequisites (waits for Phase 4 graph); NSDA fetch-on-demand;
+  HTTP transport. Optional: O*NET level anchors (proficiency levels) as an ingest step for get_prep_material.
+- Gaps found: no sources for unit testing, Power BI, React, data/ML; check bn.wikibooks.org for Bangla; no DevOps
+  occupation in ESCO/O*NET; Bangla skill linking is weak (right card often first alternative).
+- Owner answers Lesson 2-12 check questions (still open).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off), whether YELLOW link-only sources (MIT OCW, CS50, Odin:
+NonCommercial) may be listed in get_prep_material (default: no, GREEN only).
+
 ## Session 5c (2026-12-09): gold v2 (long postings), split-vs-whole settled
 Done:
 - Pre-registered decision rule in DECISIONS.md before any long-posting search; code frozen (ea967da) before v2.

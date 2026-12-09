@@ -6,3 +6,5 @@ Short explainers written as we learn (embeddings, chunking, hybrid search, MCP, 
 - [../lessons/09-mcp/README.md](../lessons/09-mcp/README.md): MCP terms (host/client/server, tools, JSON-RPC, stdio, ToolError).
 - [../lessons/10-job-requirements/README.md](../lessons/10-job-requirements/README.md): query decomposition, round robin, equal-budget comparison, a negative result.
 - [../lessons/11-long-postings/README.md](../lessons/11-long-postings/README.md): pre-registration, code freeze, coverage vs ranking (split helps coverage on long postings).
+- [../lessons/12-prep-material/README.md](../lessons/12-prep-material/README.md): entity linking, twins, per-source evidence, importance vs proficiency level, link-only sources.
+- [../research/prep-sources-survey.md](../research/prep-sources-survey.md): license survey of practice/learning sources (22 GREEN, 13 YELLOW, 12 RED).

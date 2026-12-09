@@ -29,6 +29,7 @@ uv run pathway-atlas ask "Junior PHP developer: PHP, MySQL, Git. What should I l
 uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend qdrant --mode hybrid
 uv run python docs/lessons/09-mcp/try_server.py                      # MCP server over stdio, called by a test client
 uv run python docs/lessons/10-job-requirements/try_tool.py           # analyze_job_requirements on a pasted posting
+uv run python docs/lessons/12-prep-material/try_tool.py postgres "database administrator"   # get_prep_material
 ```
 
 Lessons explaining each step: [docs/lessons/](docs/lessons/).

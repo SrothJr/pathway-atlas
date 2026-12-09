@@ -99,3 +99,9 @@
   analysis uses the per-requirement breakdown (`requirements`) as its main input. B: recall@10 0.28 -> 0.33 but
   MRR 0.74 -> 0.63 (drop > 0.05) -> `matches` stays the whole-posting ranking. Bangla v2 posting worse
   (0.58 -> 0.42): not tuned on; candidate for the next dev set.
+- 2026-12-10 get_prep_material (Lesson 12): skill linked to a card + cross-source twins; job linked to the best
+  ESCO and the best O*NET occupation; `importance` reported PER SOURCE (ESCO essential/optional, O*NET in
+  demand/hot technology), never merged; it is importance, not proficiency level (O*NET level anchors = later
+  ingest). Evidence sentences are written by code from card fields. Practice sources are LINK-ONLY, from
+  data/prep_sources.yaml, GREEN only (license survey docs/research/prep-sources-survey.md, re-checked: repo
+  licenses via GitHub API, URLs opened). YELLOW (NC, unlicensed, all-rights-reserved) stays out for now.

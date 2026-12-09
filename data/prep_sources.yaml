@@ -1,8 +1,277 @@
 # Practice / learning sources for get_prep_material. LINK-ONLY: we store metadata, never the content.
-# Filled only from docs/research/prep-sources-survey.md; the tool returns entries with verdict GREEN only.
+# Source of truth: docs/research/prep-sources-survey.md (section 5 starter list, all GREEN).
+# Verified 2026-12-10: each URL opened (HTTP 200, final URL stored), GitHub repo licenses re-checked via the API.
+# Titles and descriptions are our own words.
 #
-# Fields: id, title, url, owner, license, license_url, kind (questions | exercises | docs | course), lang,
-#         skills (terms matched as whole words against skill/tool card titles and alternative labels),
-#         accessed (date the license was checked), verdict (GREEN | YELLOW | RED), notes
-version: 0
-sources: []
+# Fields: id, title, url, owner, license (SPDX id where one exists), license_url,
+#         kind (questions | exercises | docs | course), lang,
+#         skills (terms matched as whole words, case-insensitive, against skill/tool card titles and alternative
+#                 labels; use words that appear in our cards, e.g. "relational database", "javascript"),
+#         accessed, verdict (GREEN | YELLOW | RED; the tool returns GREEN only)
+version: 1
+sources:
+  # --- SQL / databases ---
+  - id: postgresql-tutorial
+    title: PostgreSQL tutorial (official documentation)
+    url: https://www.postgresql.org/docs/current/tutorial.html
+    owner: PostgreSQL Global Development Group
+    license: PostgreSQL
+    license_url: https://www.postgresql.org/about/licence/
+    kind: docs
+    lang: en
+    skills: [sql, postgresql, postgres, relational database]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: exercism-sqlite
+    title: Exercism SQLite track (practice exercises)
+    url: https://exercism.org/tracks/sqlite
+    owner: Exercism
+    license: MIT
+    license_url: https://github.com/exercism/sqlite/blob/main/LICENSE
+    kind: exercises
+    lang: en
+    skills: [sql, sqlite, relational database]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: wikibooks-sql
+    title: Wikibooks, Structured Query Language
+    url: https://en.wikibooks.org/wiki/Structured_Query_Language
+    owner: Wikibooks contributors
+    license: CC-BY-SA-4.0
+    license_url: https://en.wikibooks.org/wiki/Wikibooks:Copyrights
+    kind: docs
+    lang: en
+    skills: [sql, mysql, postgresql, relational database, query languages]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Python ---
+  - id: python-tutorial
+    title: The Python Tutorial (official documentation)
+    url: https://docs.python.org/3/tutorial/
+    owner: Python Software Foundation
+    license: PSF-2.0
+    license_url: https://docs.python.org/3/copyright.html
+    kind: docs
+    lang: en
+    skills: [python]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: exercism-python
+    title: Exercism Python track (practice exercises)
+    url: https://exercism.org/tracks/python
+    owner: Exercism
+    license: MIT
+    license_url: https://github.com/exercism/python/blob/main/LICENSE
+    kind: exercises
+    lang: en
+    skills: [python]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Git ---
+  - id: git-reference
+    title: Git reference documentation
+    url: https://git-scm.com/docs
+    owner: Git project
+    license: GPL-2.0-only
+    license_url: https://github.com/git/git/blob/master/COPYING
+    kind: docs
+    lang: en
+    skills: [git, github, gitlab, version control]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: wikibooks-git
+    title: Wikibooks, Git
+    url: https://en.wikibooks.org/wiki/Git
+    owner: Wikibooks contributors
+    license: CC-BY-SA-4.0
+    license_url: https://en.wikibooks.org/wiki/Wikibooks:Copyrights
+    kind: docs
+    lang: en
+    skills: [git, github, gitlab, version control]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Linux / shell ---
+  - id: test-your-sysadmin-skills
+    title: Test your sysadmin skills (Linux/sysadmin interview questions)
+    url: https://github.com/trimstray/test-your-sysadmin-skills
+    owner: trimstray
+    license: MIT
+    license_url: https://github.com/trimstray/test-your-sysadmin-skills/blob/master/LICENSE.md
+    kind: questions
+    lang: en
+    skills: [linux, unix, bash, shell, red hat]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: linux-sysadmin-interview-questions
+    title: Linux system administrator interview questions
+    url: https://github.com/chassing/linux-sysadmin-interview-questions
+    owner: chassing
+    license: Unlicense
+    license_url: https://github.com/chassing/linux-sysadmin-interview-questions/blob/master/LICENSE
+    kind: questions
+    lang: en
+    skills: [linux, unix, bash, network, networking]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: exercism-bash
+    title: Exercism Bash track (practice exercises)
+    url: https://exercism.org/tracks/bash
+    owner: Exercism
+    license: MIT
+    license_url: https://github.com/exercism/bash/blob/main/LICENSE
+    kind: exercises
+    lang: en
+    skills: [bash, shell script, unix shell]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Networking ---
+  - id: wikibooks-communication-networks
+    title: Wikibooks, Communication Networks
+    url: https://en.wikibooks.org/wiki/Communication_Networks
+    owner: Wikibooks contributors
+    license: CC-BY-SA-4.0
+    license_url: https://en.wikibooks.org/wiki/Wikibooks:Copyrights
+    kind: docs
+    lang: en
+    skills: [network, networking, communications protocols, routing, border gateway protocol]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: wikiversity-computer-networks
+    title: Wikiversity, Computer Networks
+    url: https://en.wikiversity.org/wiki/Computer_Networks
+    owner: Wikiversity contributors
+    license: CC-BY-SA-4.0
+    license_url: https://en.wikiversity.org/wiki/Wikiversity:Copyrights
+    kind: course
+    lang: en
+    skills: [network, networking, communications protocols, routing]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Web / JavaScript ---
+  - id: mdn-learn
+    title: MDN Learn web development (with "Test your skills" exercises)
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+    owner: Mozilla and individual contributors
+    license: CC-BY-SA-2.5
+    license_url: https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license
+    kind: course
+    lang: en
+    skills: [html, css, javascript, hypertext markup language, cascading style sheets, web programming,
+             responsive design, front-end]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: h5bp-frontend-questions
+    title: Front-end Developer Interview Questions
+    url: https://github.com/h5bp/Front-end-Developer-Interview-Questions
+    owner: h5bp contributors
+    license: MIT
+    license_url: https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/LICENSE.md
+    kind: questions
+    lang: en
+    skills: [html, css, javascript, front-end, responsive design]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: lydiahallie-javascript-questions
+    title: JavaScript questions (multiple choice with explanations)
+    url: https://github.com/lydiahallie/javascript-questions
+    owner: Lydia Hallie
+    license: MIT
+    license_url: https://github.com/lydiahallie/javascript-questions/blob/master/LICENSE
+    kind: questions
+    lang: en
+    skills: [javascript]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: exercism-javascript
+    title: Exercism JavaScript track (practice exercises)
+    url: https://exercism.org/tracks/javascript
+    owner: Exercism
+    license: MIT
+    license_url: https://github.com/exercism/javascript/blob/main/LICENSE
+    kind: exercises
+    lang: en
+    skills: [javascript]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Java ---
+  - id: exercism-java
+    title: Exercism Java track (practice exercises)
+    url: https://exercism.org/tracks/java
+    owner: Exercism
+    license: MIT
+    license_url: https://github.com/exercism/java/blob/main/LICENSE
+    kind: exercises
+    lang: en
+    skills: [java]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Security / testing ---
+  - id: owasp-cheat-sheets
+    title: OWASP Cheat Sheet Series
+    url: https://cheatsheetseries.owasp.org/
+    owner: OWASP Foundation
+    license: CC-BY-SA-4.0
+    license_url: https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md
+    kind: docs
+    lang: en
+    skills: [cyber security, web application security threats, ict security, information security, owasp, encryption]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: owasp-wstg
+    title: OWASP Web Security Testing Guide
+    url: https://owasp.org/projects/web-security-testing-guide
+    owner: OWASP Foundation
+    license: CC-BY-SA-4.0
+    license_url: https://github.com/OWASP/wstg/blob/master/LICENSE.md
+    kind: docs
+    lang: en
+    skills: [penetration testing, vulnerability, web application security threats, security testing, ethical hacker]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- Cloud ---
+  - id: kubernetes-docs
+    title: Kubernetes documentation (concepts, tasks, tutorials)
+    url: https://kubernetes.io/docs/home/
+    owner: The Kubernetes Authors (CNCF)
+    license: CC-BY-4.0
+    license_url: https://github.com/kubernetes/website/blob/main/LICENSE
+    kind: docs
+    lang: en
+    skills: [kubernetes]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: docker-docs
+    title: Docker documentation (get started and guides)
+    url: https://docs.docker.com/learn/
+    owner: Docker Inc.
+    license: Apache-2.0
+    license_url: https://github.com/docker/docs/blob/main/LICENSE
+    kind: docs
+    lang: en
+    skills: [docker]
+    accessed: 2026-12-10
+    verdict: GREEN
+    notes: repo license checked; site terms of service not checked (survey row "Docker docs")
+  # --- General CS / interviews ---
+  - id: tech-interview-handbook
+    title: Tech Interview Handbook (algorithms and interview preparation)
+    url: https://www.techinterviewhandbook.org/
+    owner: Yangshun Tay
+    license: MIT
+    license_url: https://github.com/yangshun/tech-interview-handbook/blob/main/LICENSE
+    kind: questions
+    lang: en
+    skills: [computer programming, algorithm, algorithms, task algorithmisation, data structures]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: opentdb-computers
+    title: 'Open Trivia DB, "Science: Computers" (trivia-level questions)'
+    url: https://opentdb.com/
+    owner: PixelTail Games
+    license: CC-BY-SA-4.0
+    license_url: https://opentdb.com/api_config.php
+    kind: questions
+    lang: en
+    skills: [have computer literacy, hardware components]
+    accessed: 2026-12-10
+    verdict: GREEN
