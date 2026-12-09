@@ -68,7 +68,7 @@ def judge(g: dict, order: list[str]) -> dict:
 
 
 def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute", oracle_kind: bool = False,
-          mode: str = "dense") -> dict:
+          mode: str = "dense", rerank_n: int = 0, instruct: str = "strict") -> dict:
     t0 = time.perf_counter()
     doc_vecs = [_normalize(v) for v in embed([c["text"] for c in cards], model, "document")]
     t1 = time.perf_counter()
@@ -82,7 +82,12 @@ def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute
         if backend == "qdrant":
             from pathway_atlas.store import search_embedded
 
-            order = [h["id"] for h in search_embedded(g["q"], qv, model, mode, QDRANT_LIMIT, kinds)]
+            hits = search_embedded(g["q"], qv, model, mode, QDRANT_LIMIT, kinds)
+            if rerank_n:
+                from pathway_atlas.rerank import rerank
+
+                hits = rerank(g["q"], hits, rerank_n, instruct)
+            order = [h["id"] for h in hits]
         else:
             order = [cards[i]["id"] for i in rank_cards(qv, doc_vecs) if not kinds or cards[i]["kind"] in kinds]
         search_ms.append((time.perf_counter() - t) * 1000)
@@ -91,27 +96,29 @@ def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute
 
     by_type = {t: summary([r for r in per_q if r["type"] == t]) for t in sorted({r["type"] for r in per_q})}
     where = f"qdrant {mode}" if backend == "qdrant" else "brute dense"
-    label = f"{model} [{where}{'+oracle' if oracle_kind else ''}]"
+    rr = f"+rerank{rerank_n}:{instruct}" if rerank_n else ""
+    label = f"{model} [{where}{rr}{'+oracle' if oracle_kind else ''}]"
     return {"model": label, "search_ms": round(sum(search_ms) / len(search_ms), 1), "all": summary(per_q),
             "by_type": by_type, "per_question": per_q, "doc_embed_seconds": round(t1 - t0, 1), "dims": len(doc_vecs[0])}
 
 
 def run(models: list[str], cards_path: Path, gold_path: Path, verbose: bool, backend: str = "brute",
-        oracle_kind: bool = False, modes: tuple[str, ...] = ("dense",)) -> None:
+        oracle_kind: bool = False, modes: tuple[str, ...] = ("dense",), rerank_n: int = 0,
+        instruct: str = "strict") -> None:
     cards = load_cards(cards_path)
     gold = load_gold(gold_path, cards)
     print(f"{len(cards)} cards, {len(gold)} gold questions ({gold_path})\n")
-    if backend == "brute" and modes != ("dense",):
-        raise SystemExit("brute force does dense only; use --backend qdrant for sparse/hybrid")
-    results = [score(cards, gold, m, backend, oracle_kind, mode) for m in models for mode in modes]
+    if backend == "brute" and (modes != ("dense",) or rerank_n):
+        raise SystemExit("brute force does dense only; use --backend qdrant for sparse/hybrid/rerank")
+    results = [score(cards, gold, m, backend, oracle_kind, mode, rerank_n, instruct) for m in models for mode in modes]
 
     cols = ["hit@1", "hit@5", "recall@10", "MRR"]
-    print(f"\n{'model':36} {'slice':11} {'n':>3} " + " ".join(f"{c:>9}" for c in cols))
+    print(f"\n{'model':52} {'slice':11} {'n':>3} " + " ".join(f"{c:>9}" for c in cols))
     for res in results:
         for name, s in [("all", res["all"]), *res["by_type"].items()]:
             vals = " ".join(f"{s[c]:9.2f}" for c in cols)
-            print(f"{res['model']:36} {name:11} {s['n']:3} {vals}")
-        print(f"{'':36} dims {res['dims']}, doc embedding {res['doc_embed_seconds']}s (0 if cached), "
+            print(f"{res['model']:52} {name:11} {s['n']:3} {vals}")
+        print(f"{'':52} dims {res['dims']}, doc embedding {res['doc_embed_seconds']}s (0 if cached), "
               f"search {res['search_ms']} ms/question\n")
 
     if verbose:

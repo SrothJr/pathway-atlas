@@ -1,5 +1,21 @@
 # Status log (newest first)
 
+## Session 4d (2026-12-09)
+Done:
+- 2f done: `src/pathway_atlas/rerank.py` (qwen3-reranker-0.6b via Ollama logprobs, 4 parallel requests, instruction
+  presets generic/strict). `search --rerank N`, `eval-retrieval --rerank N --instruct ...`. Sweep:
+  docs/lessons/06-rerank/sweep.py. Lesson 6 written.
+- Result: reranker OFF by default (DECISIONS.md). Generic instruction hurts (hit@1 0.57); strict + kind filter
+  0.93 vs 0.89 for hybrid + kind filter, at ~300 ms vs ~30 ms. Best cheap pipeline: hybrid + kind filter
+  (hit@1 0.89, MRR 0.95, recall@10 0.85).
+Next:
+- Owner answers Lesson 2-6 check questions.
+- 2g: cited answers: qwen3 (Ollama) generates an answer from hybrid top-k cards with [n] citations
+  (source, URL, license, attribution); check citations point at retrieved cards.
+- Later: gold set v1 (new questions) to re-check tuned knobs (TITLE_REPEAT, RRF_WEIGHTS, reranker).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off; now also not worth it on gold v0).
+
 ## Session 4c (2026-12-09)
 Done:
 - 2e done: BM25 sparse vectors (`src/pathway_atlas/sparse.py`, own tokenizer, Qdrant IDF) + hybrid RRF in

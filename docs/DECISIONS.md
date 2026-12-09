@@ -56,3 +56,7 @@
   text. BM25 computed by our own tokenizer (src/pathway_atlas/sparse.py, crc32 token ids, no stemming), IDF by
   Qdrant. Gold v0: hit@1/MRR equal to dense (0.86/0.91), recall@10 0.75 -> 0.81, posting recall@10 0.59 -> 0.70.
   Plain equal-weight RRF was worse at top-1 (0.71). Tuned on gold v0: re-check on gold v1.
+- 2026-12-09 Reranker stays OFF by default (code kept: src/pathway_atlas/rerank.py, `--rerank N`). Gold v0: with
+  the generic instruction it hurt (hit@1 0.86 -> 0.57); with a strict instruction + kind filter it gained one
+  question (0.89 -> 0.93) at ~10x latency (~300 ms vs ~30 ms per query). The kind filter alone fixes occupation
+  questions. Default instruction when used: "strict". Revisit with gold v1 or a stronger reranker.
