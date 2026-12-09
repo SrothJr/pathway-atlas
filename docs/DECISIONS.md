@@ -177,3 +177,7 @@
   license and is never committed.
 - 2026-12-10 LLM reranker inside MCP tools: allowed as an opt-in. Off by default (tools must work without a
   server-side LLM); the user turns it on from the frontend (a setting/tool parameter once the frontend exists).
+- 2026-12-10 YELLOW sources (prep-sources-survey.md): allowed as link-only entries. We write each course card
+  ourselves from facts (topics, level, length, prerequisites, skills it maps to) plus the link; no text copied or
+  closely paraphrased, `excerpt_ok: false`, source and license recorded in data/sources.yaml. Their curricula may
+  be used as topic checklists; our own practice questions are written fresh. Provenance is never hidden.

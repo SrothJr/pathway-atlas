@@ -15,7 +15,9 @@ Next (new session), pick one:
 - Owner: Lesson 15-24 check questions.
 Decided later this session: graph files reviewed (both reviewed_by: owner, graph rebuilt); MIT license; LLM
 reranker = opt-in, off by default, user turns it on from the frontend (CLAUDE.md rule updated).
-Open decisions: whether YELLOW link-only sources may be listed (default: no).
+YELLOW sources: allowed as link-only cards written in our own words (DECISIONS). Next: license survey of open
+alternatives to RED sources (Exercism, TheAlgorithms, NeetCode, Project Euler), then the YELLOW cards.
+Open decisions: none.
 
 ## Session 12 (2026-12-10): eval-agent --repeat
 Done:
