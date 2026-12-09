@@ -6,6 +6,7 @@ Some models are trained with task prefixes and score worse without them. nomic-e
 
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -43,9 +44,12 @@ def embed(texts: list[str], model: str, role: str, batch: int = 32) -> list[list
                 time.sleep(2 * (attempt + 1))
             r.raise_for_status()
             for (k, _), vec in zip(chunk, r.json()["embeddings"]):
-                (cache / k).write_text(json.dumps(vec))
-            print(f"  {model}: embedded {min(i + batch, len(todo))}/{len(todo)} new texts", end="\r", flush=True,
-                  file=sys.stderr)  # stderr: stdout is the protocol channel when run inside the MCP server
-    if todo:
+                tmp = cache / f".{k}.{os.getpid()}.{id(chunk)}.tmp"  # atomic: parallel readers (HTTP server)
+                tmp.write_text(json.dumps(vec))                       # never see a half-written file
+                os.replace(tmp, cache / k)
+            if sys.stderr.isatty():  # progress for a person at a terminal; servers (stdio/HTTP) stay quiet
+                print(f"  {model}: embedded {min(i + batch, len(todo))}/{len(todo)} new texts", end="\r", flush=True,
+                      file=sys.stderr)  # stderr: stdout is the protocol channel when run inside the MCP server
+    if todo and sys.stderr.isatty():
         print(file=sys.stderr)
     return [json.loads((cache / k).read_text()) for k in keys]

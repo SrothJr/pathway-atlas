@@ -1,5 +1,23 @@
 # Status log (newest first)
 
+## Session 5f (2026-12-10): HTTP transport
+Done:
+- `uv run pathway-atlas mcp --http [--port 8000]`: Streamable HTTP at http://127.0.0.1:8000/mcp, stateless, JSON
+  responses, loopback only (0.0.0.0 refused; SDK DNS-rebinding protection: forged Host 421, foreign Origin 403).
+- embed.py: atomic cache writes (parallel HTTP requests), progress only on a terminal (clean server logs).
+- Tested (docs/lessons/14-http/try_http.py): 4 tools by URL, 20 parallel new queries 0 errors; logs hold no user
+  text; stdio + CLI unchanged. Lesson 14 (incl. raw JSON-RPC with curl, hosted-mode prerequisites).
+Next (new session):
+- Phase 4: structured data + prerequisite graph (unblocks check_prerequisites and the ordered learning path).
+  Start with a concept lesson (what a prerequisite edge is, where edges can come from with open licenses:
+  ESCO broader/narrower + skill relations, O*NET, hand-written labeled edges) and a small data survey.
+- Phase 3 leftovers (not blocking): NSDA fetch-on-demand; hosted mode (auth etc., Lesson 14 section 5).
+- Optional: try `claude mcp add --transport http ...` from Claude Code / a Windows client.
+- Owner answers Lesson 2-14 check questions (still open).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off), whether YELLOW (NonCommercial) link-only sources may be
+listed in get_prep_material (default: no).
+
 ## Session 5e (2026-12-10): compare_occupations
 Done:
 - Owner decision: Bangla is low priority; never trade English quality for it (DECISIONS.md, memory).

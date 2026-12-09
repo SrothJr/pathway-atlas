@@ -40,13 +40,16 @@ def main() -> None:
     ea.add_argument("--llm", action="append", help="Ollama generation model (repeatable)")
     ea.add_argument("--gold", type=Path, default=Path("eval/gold_v0.yaml"))
     ea.add_argument("--rerank", type=int, default=0, metavar="N")
-    sub.add_parser("mcp", help="run the MCP server over stdio (started by an MCP client, not by hand)")
+    mc = sub.add_parser("mcp", help="run the MCP server (stdio for MCP clients; --http for http://HOST:PORT/mcp)")
+    mc.add_argument("--http", action="store_true", help="Streamable HTTP instead of stdio")
+    mc.add_argument("--host", default="127.0.0.1", help="loopback only: 127.0.0.1, localhost or ::1")
+    mc.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
 
     if args.command == "mcp":
         from pathway_atlas.mcp_server import main as serve
 
-        serve()
+        serve(args.http, args.host, args.port)
         return
 
     if args.command == "eval-answers":

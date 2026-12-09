@@ -113,3 +113,7 @@
   requirements known by EXACT card match only. Skill linking: confidence exact > contains > uncertain (rank
   breaks ties); uncertain links never count as known; twins also via acronym ("CSS" ~ "Cascading style sheets
   CSS") and vendor prefix ("Oracle Java"). compare_pathways stays open until real program data exists.
+- 2026-12-10 HTTP transport (Lesson 14): `pathway-atlas mcp --http` = Streamable HTTP at 127.0.0.1:8000/mcp,
+  stateless, JSON responses, LOOPBACK ONLY (SDK DNS-rebinding protection is automatic there; other hosts are
+  refused until auth + rate limits exist). Embedding cache writes are atomic (parallel requests). Hosted-mode
+  prerequisites listed in Lesson 14 section 5 (auth, allowed hosts, no on-disk vectors of user queries).

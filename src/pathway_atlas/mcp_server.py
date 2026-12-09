@@ -303,5 +303,19 @@ def compare_occupations(
         note=COMPARE_NOTE)
 
 
-def main() -> None:
-    server.run("stdio")
+LOOPBACK = ("127.0.0.1", "localhost", "::1")
+
+
+def main(http: bool = False, host: str = "127.0.0.1", port: int = 8000) -> None:
+    """stdio (default): started by an MCP client. http: Streamable HTTP at http://HOST:PORT/mcp.
+
+    HTTP is stateless (no session: our tools only read) with plain JSON responses. Loopback only: the SDK then
+    turns on DNS-rebinding protection (requests with a foreign Host/Origin header are refused). A public server
+    needs authentication and rate limits first, so other hosts are refused here.
+    """
+    if not http:
+        server.run("stdio")
+        return
+    if host not in LOOPBACK:
+        raise SystemExit(f"refusing to listen on {host}: only {', '.join(LOOPBACK)} (no auth yet; see Lesson 14)")
+    server.run("streamable-http", host=host, port=port, stateless_http=True, json_response=True)
