@@ -1,0 +1,97 @@
+"""Score retrieval against a gold set.
+
+For every question: embed it, rank all cards by cosine similarity (brute force, no vector DB yet),
+then check where the gold "relevant" cards landed.
+
+Metrics (averaged over questions):
+  hit@1      was the top result relevant?
+  hit@5      was any relevant card in the top 5?
+  recall@10  what fraction of the relevant cards appear in the top 10? (matters for multi-skill postings)
+  MRR        mean reciprocal rank: 1/rank of the FIRST relevant card (1.0 = always first, 0.5 = usually 2nd)
+"""
+
+import json
+import math
+import time
+from pathlib import Path
+
+import yaml
+
+from pathway_atlas.embed import embed
+
+
+def load_cards(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def load_gold(path: Path, cards: list[dict]) -> list[dict]:
+    """Resolve each "source:kind:title" reference to a card id; fail loudly on anything unknown."""
+    by_ref = {f"{c['source_id']}:{c['kind']}:{c['title']}": c["id"] for c in cards}
+    gold = yaml.safe_load(path.read_text())
+    missing = [r for case in gold["cases"] for r in case["relevant"] if r not in by_ref]
+    if missing:
+        raise SystemExit(f"gold set refers to cards that do not exist: {missing}")
+    return [{**case, "relevant_ids": {by_ref[r] for r in case["relevant"]}} for case in gold["cases"]]
+
+
+def _normalize(v: list[float]) -> list[float]:
+    n = math.sqrt(sum(x * x for x in v))
+    return [x / n for x in v]
+
+
+def rank_cards(q_vec: list[float], doc_vecs: list[list[float]]) -> list[int]:
+    """Indices of documents, best first. Vectors must already be unit length, so dot product = cosine."""
+    scores = [sum(a * b for a, b in zip(q_vec, d)) for d in doc_vecs]
+    return sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
+
+
+def score(cards: list[dict], gold: list[dict], model: str) -> dict:
+    t0 = time.perf_counter()
+    doc_vecs = [_normalize(v) for v in embed([c["text"] for c in cards], model, "document")]
+    t1 = time.perf_counter()
+    q_vecs = [_normalize(v) for v in embed([g["q"] for g in gold], model, "query")]
+
+    per_q = []
+    for g, qv in zip(gold, q_vecs):
+        ranked = rank_cards(qv, doc_vecs)
+        order = [cards[i]["id"] for i in ranked]
+        first = next(r for r, cid in enumerate(order, 1) if cid in g["relevant_ids"])
+        found10 = len(g["relevant_ids"] & set(order[:10]))
+        top3 = [f"{cards[i]['kind']}:{cards[i]['title']}" for i in ranked[:3]]
+        per_q.append({"q": g["q"], "type": g["type"], "first_rank": first,
+                      "recall10": found10 / len(g["relevant_ids"]), "top3": top3})
+
+    def summary(rows):
+        n = len(rows)
+        return {"n": n,
+                "hit@1": sum(r["first_rank"] == 1 for r in rows) / n,
+                "hit@5": sum(r["first_rank"] <= 5 for r in rows) / n,
+                "recall@10": sum(r["recall10"] for r in rows) / n,
+                "MRR": sum(1 / r["first_rank"] for r in rows) / n}
+
+    by_type = {t: summary([r for r in per_q if r["type"] == t]) for t in sorted({r["type"] for r in per_q})}
+    return {"model": model, "all": summary(per_q), "by_type": by_type, "per_question": per_q,
+            "doc_embed_seconds": round(t1 - t0, 1), "dims": len(doc_vecs[0])}
+
+
+def run(models: list[str], cards_path: Path, gold_path: Path, verbose: bool) -> None:
+    cards = load_cards(cards_path)
+    gold = load_gold(gold_path, cards)
+    print(f"{len(cards)} cards, {len(gold)} gold questions ({gold_path})\n")
+    results = [score(cards, gold, m) for m in models]
+
+    cols = ["hit@1", "hit@5", "recall@10", "MRR"]
+    print(f"\n{'model':28} {'slice':11} {'n':>3} " + " ".join(f"{c:>9}" for c in cols))
+    for res in results:
+        for name, s in [("all", res["all"]), *res["by_type"].items()]:
+            vals = " ".join(f"{s[c]:9.2f}" for c in cols)
+            print(f"{res['model']:28} {name:11} {s['n']:3} {vals}")
+        print(f"{'':28} dims {res['dims']}, doc embedding {res['doc_embed_seconds']}s (0 if cached)\n")
+
+    if verbose:
+        for res in results:
+            print(f"--- {res['model']}: first relevant rank per question")
+            for r in res["per_question"]:
+                print(f"  {r['first_rank']:>4}  r@10 {r['recall10']:.2f}  [{r['type']}] {r['q'][:70]}")
+                if r["first_rank"] > 1:
+                    print(f"        top3: {', '.join(r['top3'])}")

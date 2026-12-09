@@ -1,5 +1,21 @@
 # Status log (newest first)
 
+## Session 4 (2026-12-09)
+Done:
+- 2c done: gold set v0 `eval/gold_v0.yaml` (28 synthetic questions: 15 skill, 7 occupation, 6 BD-style posting
+  snippets incl. Git/Linux/SQL; answers as source:kind:title, changelog in file). Scorer:
+  `uv run pathway-atlas eval-retrieval [-m MODEL] [-v]` (brute-force cosine, hit@1/hit@5/recall@10/MRR, per type).
+  Embedding helper `src/pathway_atlas/embed.py` (Ollama + cache in data/cache/embed/, nomic prefixes).
+- Results: English tie (bge-m3 hit@1 0.86 MRR 0.91; nomic 0.89 / 0.92). Bangla check 4/4 vs 0/4 -> bge-m3 chosen
+  (DECISIONS.md). Lesson 3: docs/lessons/03-gold-set/ (terms, results, what misses teach, check questions).
+- Main weaknesses found: skills crowd out occupations (kind filter / reranker), exact tokens like "SQL" lose
+  (BM25), postings recall@10 ~0.59 (split posting into requirements).
+Next:
+- Owner answers Lesson 2 and Lesson 3 check questions.
+- 2d: dense search in Qdrant (docker), bge-m3 vectors + payload metadata, kind filter; re-score with eval-retrieval.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off).
+
 ## Session 3 (2026-12-09)
 Done:
 - Phase 2 started (explored scope; sub-steps 2a-2g listed in chat: data in, chunking lesson, gold set v0, dense

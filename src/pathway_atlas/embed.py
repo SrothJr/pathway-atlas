@@ -1,0 +1,44 @@
+"""Embeddings via the host Ollama, with an on-disk cache.
+
+Some models are trained with task prefixes and score worse without them. nomic-embed-text expects
+"search_query: " on questions and "search_document: " on the texts being searched; bge-m3 uses no prefix.
+"""
+
+import hashlib
+import json
+from pathlib import Path
+
+import httpx
+
+OLLAMA_EMBED = "http://localhost:11434/api/embed"
+CACHE_DIR = Path("data/cache/embed")  # gitignored
+
+# name -> (ollama model, query prefix, document prefix)
+MODELS = {
+    "bge-m3": ("bge-m3", "", ""),
+    "nomic-embed-text": ("nomic-embed-text", "search_query: ", "search_document: "),
+    # Same model without prefixes, kept only to show what the prefixes are worth.
+    "nomic-embed-text:noprefix": ("nomic-embed-text", "", ""),
+}
+
+
+def embed(texts: list[str], model: str, role: str, batch: int = 32) -> list[list[float]]:
+    """Embed texts as role 'query' or 'document'. Vectors are cached per (ollama model, exact input text)."""
+    ollama_model, q_prefix, d_prefix = MODELS[model]
+    inputs = [(q_prefix if role == "query" else d_prefix) + t for t in texts]
+    cache = CACHE_DIR / ollama_model.replace(":", "_")
+    cache.mkdir(parents=True, exist_ok=True)
+    keys = [hashlib.sha256(t.encode()).hexdigest() for t in inputs]
+
+    todo = [(k, t) for k, t in zip(keys, inputs) if not (cache / k).exists()]
+    with httpx.Client(timeout=300) as client:
+        for i in range(0, len(todo), batch):
+            chunk = todo[i : i + batch]
+            r = client.post(OLLAMA_EMBED, json={"model": ollama_model, "input": [t for _, t in chunk]})
+            r.raise_for_status()
+            for (k, _), vec in zip(chunk, r.json()["embeddings"]):
+                (cache / k).write_text(json.dumps(vec))
+            print(f"  {model}: embedded {min(i + batch, len(todo))}/{len(todo)} new texts", end="\r", flush=True)
+    if todo:
+        print()
+    return [json.loads((cache / k).read_text()) for k in keys]

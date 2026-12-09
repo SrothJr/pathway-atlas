@@ -11,7 +11,7 @@ prerequisites, BD credentials). Every phase is checked against this.
 Layered build; evaluation from day one; every claim cited; synthetic data always labeled; small corpus (~200 docs) first.
 
 ## Stack (initial choices)
-Python 3.12 + uv, Ollama (qwen3 family) for generation, BGE-M3 or nomic-embed-text for embeddings,
+Python 3.12 + uv, Ollama (qwen3 family) for generation, BGE-M3 for embeddings (chosen in 2c, multilingual),
 Qdrant (hybrid dense+sparse), Postgres/SQLite for structured data, optional LLM yes/no reranker via Ollama
 logprobs (all models served by Ollama only), FastAPI,
 official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoenix tracing, Ragas + own gold set.

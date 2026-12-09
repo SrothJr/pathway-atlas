@@ -1,0 +1,133 @@
+# Gold set v0: retrieval questions with known right answers.
+# SYNTHETIC: every question was written by hand for this project (no real postings copied).
+#
+# Each case:
+#   q         the question / posting text a user might paste
+#   type      skill | occupation | posting (multi-requirement paste-a-posting snippet)
+#   relevant  cards that count as a correct hit, as "source:kind:title" (resolved to card ids by the scorer;
+#             the scorer fails loudly if a title no longer exists in data/processed/cards.jsonl)
+#
+# Judging rule: a card is relevant if a careful human would be happy to see it as a top answer.
+# Both ESCO and O*NET versions of the same thing are listed when both exist.
+version: 0
+created: 2026-12-09
+synthetic: true
+# Changelog
+#   2026-12-09 v0   28 cases. After the first run, 3 answers a human would accept were added (SQL: operate
+#                   relational database management system; AWS: CloudFormation; PHP posting: GitHub).
+#                   Rule: only add answers that are right regardless of which model surfaced them.
+cases:
+  # --- single skill / tool lookups ---------------------------------------------------------------
+  - q: "Must be comfortable with Git and pull requests."
+    type: skill
+    relevant: ["onet:tool:Git", "onet:tool:GitHub", "onet:tool:GitLab", "onet:tool:Atlassian Bitbucket"]
+  - q: "Working knowledge of Linux command line required."
+    type: skill
+    relevant: ["onet:tool:Linux", "onet:tool:Red Hat Enterprise Linux", "onet:tool:UNIX Shell", "onet:tool:Bash",
+               "onet:tool:UNIX"]
+  - q: "Strong SQL skills: joins, subqueries, writing reports from the database."
+    type: skill
+    relevant: ["onet:tool:Structured query language SQL", "esco:skill:query languages", "onet:tool:Transact-SQL",
+               "esco:skill:SQL Server", "onet:tool:Microsoft SQL Server",
+               "esco:skill:operate relational database management system"]
+  - q: "Experience with MySQL or PostgreSQL."
+    type: skill
+    relevant: ["esco:skill:MySQL", "esco:skill:PostgreSQL", "onet:tool:MySQL", "onet:tool:PostgreSQL"]
+  - q: "Hands-on Python for scripting and automation."
+    type: skill
+    relevant: ["esco:skill:Python (computer programming)", "onet:tool:Python", "esco:skill:use scripting programming"]
+  - q: "Java developer with Spring Boot."
+    type: skill
+    relevant: ["esco:skill:Java (computer programming)", "onet:tool:Oracle Java", "onet:tool:Spring Boot",
+               "onet:tool:Spring Framework"]
+  - q: "Frontend: React, HTML, CSS."
+    type: skill
+    relevant: ["onet:tool:React", "onet:tool:Hypertext markup language HTML", "onet:tool:Cascading style sheets CSS",
+               "esco:skill:implement front-end website design", "esco:skill:web programming"]
+  - q: "Containerize services with Docker and deploy to Kubernetes."
+    type: skill
+    relevant: ["onet:tool:Docker", "onet:tool:Kubernetes", "esco:skill:DevOps"]
+  - q: "Knowledge of AWS or Azure cloud."
+    type: skill
+    relevant: ["esco:skill:cloud technologies", "onet:tool:Amazon Web Services AWS software",
+               "onet:tool:Microsoft Azure software", "onet:tool:Amazon Elastic Compute Cloud EC2",
+               "onet:tool:Amazon Web Services AWS CloudFormation"]
+  - q: "Ability to write automated tests with Selenium."
+    type: skill
+    relevant: ["onet:tool:Selenium", "esco:skill:develop automated software tests",
+               "esco:skill:tools for ICT test automation"]
+  - q: "Advanced Excel and Power BI dashboards."
+    type: skill
+    relevant: ["onet:tool:Microsoft Excel", "onet:tool:Microsoft Power BI"]
+  - q: "Familiar with Agile and Scrum ceremonies."
+    type: skill
+    relevant: ["esco:skill:Agile development", "esco:skill:Agile project management"]
+  - q: "Basic machine learning with scikit-learn."
+    type: skill
+    relevant: ["onet:tool:Scikit-learn", "esco:skill:utilise machine learning"]
+  - q: "Build and consume REST APIs."
+    type: skill
+    relevant: ["onet:tool:RESTful API", "onet:tool:Postman"]
+  - q: "Android app development experience."
+    type: skill
+    relevant: ["esco:skill:Android (mobile operating systems)", "onet:tool:Google Android",
+               "esco:skill:mobile device software frameworks"]
+
+  # --- occupation questions ----------------------------------------------------------------------
+  - q: "What does a database administrator do?"
+    type: occupation
+    relevant: ["esco:occupation:database administrator", "onet:occupation:Database Administrators"]
+  - q: "Which job is about breaking into systems legally to find security holes?"
+    type: occupation
+    relevant: ["esco:occupation:ethical hacker", "onet:occupation:Penetration Testers"]
+  - q: "Entry level IT support job, fixing users' computer problems."
+    type: occupation
+    relevant: ["esco:occupation:ICT help desk agent", "esco:occupation:ICT technician",
+               "onet:occupation:Computer User Support Specialists"]
+  - q: "Career for someone who likes analysing data and making charts for managers."
+    type: occupation
+    relevant: ["esco:occupation:data analyst", "esco:occupation:data scientist"]
+  - q: "Who designs how screens and buttons of an app look?"
+    type: occupation
+    relevant: ["esco:occupation:user interface designer", "onet:occupation:Web and Digital Interface Designers",
+               "esco:occupation:user experience analyst"]
+  - q: "Job testing software to find bugs before release."
+    type: occupation
+    relevant: ["esco:occupation:software tester", "onet:occupation:Software Quality Assurance Analysts and Testers",
+               "esco:occupation:ICT test analyst"]
+  - q: "Who sets up and maintains office networks and routers?"
+    type: occupation
+    relevant: ["esco:occupation:ICT network administrator", "esco:occupation:ICT network technician",
+               "onet:occupation:Network and Computer Systems Administrators",
+               "onet:occupation:Computer Network Support Specialists"]
+
+  # --- paste-a-posting snippets (BD-style phrasing, several requirements at once) -----------------
+  - q: "Junior Software Engineer (PHP/Laravel). BSc in CSE. Must know PHP, MySQL, Git. Freshers may apply."
+    type: posting
+    relevant: ["onet:tool:PHP", "esco:skill:MySQL", "onet:tool:MySQL", "onet:tool:Git", "onet:tool:GitHub",
+               "esco:occupation:software developer", "onet:occupation:Software Developers",
+               "onet:occupation:Web Developers", "esco:occupation:web developer"]
+  - q: "Hiring Network Engineer: CCNA preferred, routing and switching, firewall configuration, 2 years experience."
+    type: posting
+    relevant: ["esco:occupation:ICT network engineer", "esco:skill:ICT network routing", "onet:tool:Firewall software",
+               "onet:occupation:Computer Network Architects", "esco:occupation:ICT network administrator",
+               "esco:skill:ICT networking hardware"]
+  - q: "SQA Engineer wanted: manual and automation testing, write test cases, report bugs in JIRA."
+    type: posting
+    relevant: ["esco:occupation:software tester", "onet:occupation:Software Quality Assurance Analysts and Testers",
+               "esco:skill:execute software tests", "esco:skill:develop ICT test suite", "esco:skill:report test findings",
+               "onet:tool:Atlassian JIRA", "esco:skill:develop automated software tests"]
+  - q: "DevOps Engineer: CI/CD with Jenkins, Docker, Linux servers, monitoring with Grafana."
+    type: posting
+    relevant: ["esco:skill:DevOps", "onet:tool:Jenkins CI", "onet:tool:Docker", "onet:tool:Linux",
+               "onet:tool:Grafana Labs Grafana Cloud", "esco:skill:Jenkins (tools for software configuration management)"]
+  - q: "Data Analyst: SQL, Excel, Python (pandas), Tableau. Communicate insights to stakeholders."
+    type: posting
+    relevant: ["esco:occupation:data analyst", "onet:tool:Structured query language SQL", "onet:tool:pandas",
+               "onet:tool:Tableau", "onet:tool:Microsoft Excel", "esco:skill:communicate analytical insights",
+               "esco:skill:perform data analysis"]
+  - q: "IT Officer for a bank branch: hardware and software troubleshooting, user support, LAN maintenance."
+    type: posting
+    relevant: ["esco:occupation:ICT technician", "esco:occupation:ICT help desk agent", "esco:skill:perform ICT troubleshooting",
+               "onet:occupation:Computer User Support Specialists", "onet:occupation:Computer Network Support Specialists",
+               "esco:skill:troubleshoot", "esco:skill:handle helpdesk problems"]

@@ -43,3 +43,7 @@
   material + level + links to open-licensed question sets; the user's agent generates questions (labeled
   AI-generated), keeping MCP LLM-free. Commercial guide books / scraped question banks are RED. A license survey of
   open question sources runs before Phase 5.
+- 2026-12-09 Embedding model: bge-m3 (via Ollama). Gold set v0 (28 English questions) showed a tie with
+  nomic-embed-text (hit@1 0.86 vs 0.89, MRR 0.91 vs 0.92, within one question). A 4-question Bangla check decided
+  it: bge-m3 4/4 right at rank 1, nomic-embed-text 0/4 (English-only). Cost: 1024 dims, ~3x slower embedding.
+  Details: docs/lessons/03-gold-set/README.md. Revisit if gold set v1 shows a clear English gap.
