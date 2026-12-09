@@ -47,3 +47,7 @@
   nomic-embed-text (hit@1 0.86 vs 0.89, MRR 0.91 vs 0.92, within one question). A 4-question Bangla check decided
   it: bge-m3 4/4 right at rank 1, nomic-embed-text 0/4 (English-only). Cost: 1024 dims, ~3x slower embedding.
   Details: docs/lessons/03-gold-set/README.md. Revisit if gold set v1 shows a clear English gap.
+- 2026-12-09 Vector store: Qdrant v1.20.3 (pinned) via compose.yaml, bound to localhost only, data in
+  ./qdrant_storage (gitignored). One collection per embedding model (`cards__<model>`); point id = uuid5(card id);
+  payload = full card (so hits are citable) with keyword indexes on kind and source_id. MCP tools pass a kind filter
+  matching their purpose instead of classifying questions (oracle run: occupation hit@1 0.71 -> 1.00).

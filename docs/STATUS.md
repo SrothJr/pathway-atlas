@@ -1,5 +1,18 @@
 # Status log (newest first)
 
+## Session 4b (2026-12-09)
+Done:
+- 2d done: Qdrant v1.20.3 in `compose.yaml` (localhost only; undo `docker compose down`, `rm -rf qdrant_storage/`),
+  qdrant-client 1.20. `src/pathway_atlas/store.py` (build_index, search, search_vector; kind filter).
+  New commands: `index`, `search "..." [--kind occupation]`, `eval-retrieval --backend qdrant [--oracle-kind]`.
+- Qdrant numbers identical to brute force (hit@1 0.86, MRR 0.91). Oracle kind filter: hit@1 0.93, MRR 0.96,
+  occupation hit@1 0.71 -> 1.00; postings unchanged (recall@10 0.59). Lesson 4: docs/lessons/04-qdrant/.
+Next:
+- Owner answers Lesson 2, 3, 4 check questions.
+- 2e: sparse (BM25) + dense hybrid with RRF in Qdrant; re-score; expect SQL/exact-token misses to improve.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off).
+
 ## Session 4 (2026-12-09)
 Done:
 - 2c done: gold set v0 `eval/gold_v0.yaml` (28 synthetic questions: 15 skill, 7 occupation, 6 BD-style posting

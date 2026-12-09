@@ -1,9 +1,10 @@
-"""Pathway Atlas command line. Usage: uv run pathway-atlas fetch {onet,esco}"""
+"""Pathway Atlas command line. Run `uv run pathway-atlas -h` for commands."""
 
 import argparse
 from pathlib import Path
 
 RAW_DIR = Path("data/raw")  # gitignored: third-party data is never committed
+CARDS = Path("data/processed/cards.jsonl")  # gitignored, built by build-cards
 
 
 def main() -> None:
@@ -16,13 +17,36 @@ def main() -> None:
     ev.add_argument("-m", "--model", action="append", help="embedding model (repeatable); default: all known")
     ev.add_argument("--gold", type=Path, default=Path("eval/gold_v0.yaml"))
     ev.add_argument("-v", "--verbose", action="store_true", help="per-question ranks")
+    ev.add_argument("--backend", choices=["brute", "qdrant"], default="brute", help="qdrant needs `index` first")
+    ev.add_argument("--oracle-kind", action="store_true", help="filter by the answer kind the gold set expects")
+    ix = sub.add_parser("index", help="load cards into Qdrant (needs `docker compose up -d`)")
+    ix.add_argument("-m", "--model", default="bge-m3")
+    se = sub.add_parser("search", help="search the Qdrant index")
+    se.add_argument("query")
+    se.add_argument("-m", "--model", default="bge-m3")
+    se.add_argument("-k", type=int, default=5)
+    se.add_argument("--kind", action="append", choices=["occupation", "skill", "tool"], help="repeatable")
     args = parser.parse_args()
 
     if args.command == "eval-retrieval":
         from pathway_atlas.embed import MODELS
         from pathway_atlas.eval.retrieval import run
 
-        run(args.model or list(MODELS), Path("data/processed/cards.jsonl"), args.gold, args.verbose)
+        run(args.model or list(MODELS), CARDS, args.gold, args.verbose, args.backend, args.oracle_kind)
+        return
+
+    if args.command == "index":
+        from pathway_atlas.eval.retrieval import load_cards
+        from pathway_atlas.store import build_index
+
+        print(build_index(load_cards(CARDS), args.model))
+        return
+
+    if args.command == "search":
+        from pathway_atlas.store import search
+
+        for h in search(args.query, args.model, args.k, args.kind):
+            print(f"{h['score']:.3f}  {h['kind']:10} {h['title']}  [{h['source_id']}] {h['url']}")
         return
 
     if args.command == "build-cards":

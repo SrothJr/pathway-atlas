@@ -1,0 +1,11 @@
+# Local services. Start: docker compose up -d   Stop: docker compose down
+# Remove stored vectors too: docker compose down && rm -rf qdrant_storage/
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    ports:
+      - "127.0.0.1:6333:6333"   # REST API + web dashboard (http://localhost:6333/dashboard); localhost only
+      - "127.0.0.1:6334:6334"   # gRPC
+    volumes:
+      - ./qdrant_storage:/qdrant/storage   # gitignored
+    restart: unless-stopped
