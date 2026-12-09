@@ -12,10 +12,10 @@ import time
 
 import httpx
 
+from pathway_atlas.config import ollama_url
 from pathway_atlas.embed import embed
 from pathway_atlas.store import search_embedded
 
-OLLAMA_CHAT = "http://localhost:11434/api/chat"
 DEFAULT_MODEL = "qwen3.6:35b"  # chosen in Lesson 7 (see DECISIONS.md)
 NOT_COVERED = "not covered by the sources"
 
@@ -60,7 +60,7 @@ def answer(question: str, llm: str = DEFAULT_MODEL, rerank_n: int = 0) -> dict:
     t0 = time.perf_counter()
     sources = retrieve(question, rerank_n=rerank_n)
     t1 = time.perf_counter()
-    r = httpx.post(OLLAMA_CHAT, timeout=600, json={
+    r = httpx.post(ollama_url("/api/chat"), timeout=600, json={
         "model": llm, "stream": False, "think": False, "options": {"temperature": 0},
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": build_prompt(question, sources)}]})

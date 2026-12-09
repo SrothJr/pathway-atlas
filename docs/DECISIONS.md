@@ -162,3 +162,7 @@
   because the API returns them in varying order and card text keeps only the first 15. try_shuffle.py is the
   regression check. New baselines after rebuild: retrieval unchanged within noise; agent dev 8/10, test 7/10.
   Agent eval is not repeatable at temperature 0: compare agent changes over 2-3 runs per side.
+- 2026-12-10 Errors and settings (Lesson 22): service addresses come from OLLAMA_HOST (Ollama's own variable and
+  forms) and QDRANT_URL, defaults localhost; the agent forwards both to the MCP server subprocess. The CLI turns
+  known failures into one `error: ... Fix: ...` line; unknown errors keep the traceback (PATHWAY_ATLAS_DEBUG=1:
+  always). `doctor` command for setup checks. Agent's MCP server stderr goes to data/cache/logs/mcp-server.log.

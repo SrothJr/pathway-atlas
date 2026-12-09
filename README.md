@@ -52,6 +52,7 @@ uv run pathway-atlas build-cards          # -> data/processed/cards.jsonl (957 c
 uv run pathway-atlas build-graph          # -> data/processed/graph.sqlite (prerequisite graph)
 docker compose up -d                      # start Qdrant on localhost:6333
 uv run pathway-atlas index                # embed the cards with bge-m3 and load them into Qdrant
+uv run pathway-atlas doctor               # check everything above; prints a fix for anything missing
 ```
 
 Downloads go to `data/raw/`, built files to `data/processed/`, caches to `data/cache/`. All three are
@@ -100,7 +101,8 @@ Or over HTTP (loopback only): `uv run pathway-atlas mcp --http` serves `http://1
 `claude mcp add --transport http pathway-atlas http://127.0.0.1:8000/mcp`. A Windows app (e.g. Claude Desktop)
 cannot start a WSL command directly; the HTTP route is the simpler way there.
 
-Qdrant and Ollama (with `bge-m3`) must be running for the search tools.
+Qdrant and Ollama (with `bge-m3`) must be running for the search tools. If they are not on localhost, pass the
+settings to the server: `claude mcp add -e OLLAMA_HOST=host:11434 -e QDRANT_URL=http://host:6333 pathway-atlas -- ...`
 
 | tool | what it returns |
 |---|---|
@@ -121,18 +123,20 @@ docker compose down         # stop Qdrant (data stays in qdrant_storage/)
 
 ### Troubleshooting
 
-For now most failures show as a Python traceback; read its last line.
+Start with `uv run pathway-atlas doctor`. It checks the folder, Ollama and its models, the data files and Qdrant,
+and prints a `fix:` line for each problem.
+
+Known failures print one line, `error: <what is wrong>. Fix: <command>`, for example
+`error: Ollama has no model 'qwen3.6:35b' (...). Fix: ollama pull qwen3.6:35b`. Anything else prints a full Python
+traceback: that is a bug, please report it. `PATHWAY_ATLAS_DEBUG=1` shows the traceback for known failures too.
 
 | symptom | fix |
 |---|---|
-| traceback ending in `httpx.ConnectError` (Ollama) | Ollama is not running, or (WSL) not reachable: `curl http://localhost:11434/api/tags` must answer |
-| `model "..." not found` | `ollama pull` the model named in the error |
-| traceback ending in `qdrant_client ... Connection refused` | Qdrant is not running: `docker compose up -d`, then `docker compose ps` |
-| `graph.sqlite` missing / no graph data | `uv run pathway-atlas build-graph` |
-| search returns nothing after a rebuild | `uv run pathway-atlas index` again |
+| Ollama runs on another machine or port | `export OLLAMA_HOST=192.168.1.5:11434` (same variable and forms Ollama uses) |
+| Qdrant runs elsewhere | `export QDRANT_URL=http://host:6333` |
+| `agent` says "tool call(s) failed" | details in `data/cache/logs/mcp-server.log`; usually Qdrant or Ollama is down (`doctor`) |
 | `fetch esco` stopped halfway | run it again; finished records are skipped |
-
----
+| search results look stale after a rebuild | `uv run pathway-atlas index` (`doctor` checks the index matches the cards) |
 
 ## For developers
 
@@ -147,7 +151,7 @@ uv run python docs/lessons/21-reproducible-cards/try_shuffle.py   # cards must n
 ```
 
 Evaluation rules (dev vs held-out test): [docs/knowledge/evaluation-protocol.md](docs/knowledge/evaluation-protocol.md).
-Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-21).
+Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-22).
 Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Data and attribution

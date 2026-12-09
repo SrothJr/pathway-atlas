@@ -1,6 +1,8 @@
 """Pathway Atlas command line. Run `uv run pathway-atlas -h` for commands."""
 
 import argparse
+import os
+import sys
 from pathlib import Path
 
 RAW_DIR = Path("data/raw")  # gitignored: third-party data is never committed
@@ -8,6 +10,23 @@ CARDS = Path("data/processed/cards.jsonl")  # gitignored, built by build-cards
 
 
 def main() -> None:
+    """Known failures (service down, model not pulled, build step skipped) print one line with the fix;
+    anything else keeps its full traceback (it is a bug). PATHWAY_ATLAS_DEBUG=1: always the traceback."""
+    try:
+        _main()
+    except KeyboardInterrupt:
+        sys.exit(130)
+    except Exception as exc:
+        from pathway_atlas.errors import explain
+
+        msg = None if os.environ.get("PATHWAY_ATLAS_DEBUG") else explain(exc)
+        if msg is None:
+            raise
+        print(f"error: {msg}", file=sys.stderr)
+        sys.exit(1)
+
+
+def _main() -> None:
     parser = argparse.ArgumentParser(prog="pathway-atlas")
     sub = parser.add_subparsers(dest="command", required=True)
     fetch = sub.add_parser("fetch", help="download a source into data/raw/ (gitignored)")
@@ -48,6 +67,8 @@ def main() -> None:
     ea.add_argument("--llm", action="append", help="Ollama generation model (repeatable)")
     ea.add_argument("--gold", type=Path, default=Path("eval/gold_v0.yaml"))
     ea.add_argument("--rerank", type=int, default=0, metavar="N")
+    dr = sub.add_parser("doctor", help="check Ollama, models, data files and Qdrant; print fixes")
+    dr.add_argument("--llm", default=None, help="agent model to check (default: agent.DEFAULT_MODEL)")
     eg = sub.add_parser("eval-agent", help="run the agent on an agent gold set and score it (mechanical checks)")
     eg.add_argument("--gold", type=Path, default=Path("eval/agent_gold_dev.yaml"))
     eg.add_argument("--llm", default=None, help="Ollama model (default: agent.DEFAULT_MODEL)")
@@ -63,6 +84,12 @@ def main() -> None:
 
         serve(args.http, args.host, args.port)
         return
+
+    if args.command == "doctor":
+        from pathway_atlas.agent import DEFAULT_MODEL
+        from pathway_atlas.doctor import run as doctor
+
+        sys.exit(doctor("bge-m3", args.llm or DEFAULT_MODEL))
 
     if args.command == "eval-agent":
         from pathway_atlas.agent import DEFAULT_MODEL
@@ -122,6 +149,10 @@ def main() -> None:
         print(f"\n[{len(r['steps'])} tool calls, {r['turns']} model turns, stopped: {r['stopped']}; "
               f"{c['cited']} urls cited, {len(c['unknown_urls'])} not from tools: {c['unknown_urls']}"
               f"{'; RED sources named: ' + ', '.join(r['red_names']) if r['red_names'] else ''}]")
+        errors = sum(s["is_error"] for s in r["steps"])
+        if errors:
+            print(f"[{errors} tool call(s) failed; details in data/cache/logs/mcp-server.log. The answer may be "
+                  f"missing sources. `uv run pathway-atlas doctor` checks the services.]", file=sys.stderr)
         return
 
     if args.command == "build-graph":

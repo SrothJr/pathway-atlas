@@ -1,5 +1,21 @@
 # Status log (newest first)
 
+## Session 11 (2026-12-10): friendly CLI errors, OLLAMA_HOST/QDRANT_URL, doctor
+Done:
+- config.py (OLLAMA_HOST parsed like Ollama, QDRANT_URL), errors.py (known failures -> one line with the fix;
+  unknown -> traceback; PATHWAY_ATLAS_DEBUG=1), `pathway-atlas doctor`, agent forwards the settings to the MCP
+  subprocess (SDK passes a minimal env) and logs server stderr to data/cache/logs/mcp-server.log. Lesson 22.
+- Tested by pointing the settings at a dead port (no service stopped): Ollama down, model missing, Qdrant down,
+  index missing, missing files, unknown errors pass through. Healthy path: search, MCP from another folder, agent
+  dev 9/10. README: `doctor` in quickstart, troubleshooting rewritten, `claude mcp add -e ...` for remote services.
+Next (new session), pick one:
+- `eval-agent --repeat N` (per-case pass rate) so prompt changes can be judged over the run-to-run noise.
+- Agent: d08 (titled posting -> compare_occupations) and the t09 repair text, measured with --repeat.
+- Data: hand-written ML/data prerequisite edges (t03). Job prep mode (PLAN Phase 5).
+- Owner: review data/graph/*.yaml; Lesson 15-22 check questions.
+Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
+off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 10 (2026-12-10): reproducible cards
 Done:
 - Experiment: ESCO API returns an occupation's skill links in a different order per call (alt labels stable).

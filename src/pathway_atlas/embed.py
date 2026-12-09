@@ -13,7 +13,8 @@ from pathlib import Path
 
 import httpx
 
-OLLAMA_EMBED = "http://localhost:11434/api/embed"
+from pathway_atlas.config import ollama_url
+
 CACHE_DIR = Path("data/cache/embed")  # gitignored
 
 # name -> (ollama model, query prefix, document prefix)
@@ -38,7 +39,7 @@ def embed(texts: list[str], model: str, role: str, batch: int = 32) -> list[list
         for i in range(0, len(todo), batch):
             chunk = todo[i : i + batch]
             for attempt in range(3):  # Ollama may briefly return 500 while it swaps models in GPU memory
-                r = client.post(OLLAMA_EMBED, json={"model": ollama_model, "input": [t for _, t in chunk]})
+                r = client.post(ollama_url("/api/embed"), json={"model": ollama_model, "input": [t for _, t in chunk]})
                 if r.status_code < 500:
                     break
                 time.sleep(2 * (attempt + 1))

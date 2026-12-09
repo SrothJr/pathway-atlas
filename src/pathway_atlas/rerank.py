@@ -10,7 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 
-OLLAMA_GENERATE = "http://localhost:11434/api/generate"
+from pathway_atlas.config import ollama_url
+
 MODEL = "qwen3-reranker-0.6b"
 PREFIX = ('<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct '
           'provided. Note that the answer can only be "yes" or "no".<|im_end|>\n<|im_start|>user\n')
@@ -27,7 +28,7 @@ WORKERS = 4  # parallel requests; Ollama queues what it can't run at once
 
 def score_one(client: httpx.Client, query: str, doc: str, instruct: str) -> float:
     prompt = f"{PREFIX}<Instruct>: {instruct}\n<Query>: {query}\n<Document>: {doc}{SUFFIX}"
-    r = client.post(OLLAMA_GENERATE, json={
+    r = client.post(ollama_url("/api/generate"), json={
         "model": MODEL, "prompt": prompt, "raw": True, "stream": False, "logprobs": True, "top_logprobs": 20,
         "options": {"num_predict": 1, "temperature": 0}})
     r.raise_for_status()

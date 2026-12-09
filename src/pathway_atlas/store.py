@@ -9,10 +9,10 @@ import uuid
 
 from qdrant_client import QdrantClient, models
 
+from pathway_atlas.config import qdrant_url
 from pathway_atlas.embed import embed
 from pathway_atlas.sparse import doc_vectors, query_vector
 
-QDRANT_URL = "http://localhost:6333"
 FILTER_FIELDS = ("kind", "source_id")  # payload fields we index for fast filtering
 
 
@@ -26,7 +26,7 @@ def point_id(card_id: str) -> str:
 
 
 def client() -> QdrantClient:
-    return QdrantClient(QDRANT_URL)
+    return QdrantClient(qdrant_url())
 
 
 DENSE, SPARSE = "dense", "bm25"  # names of the two vectors each point carries

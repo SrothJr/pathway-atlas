@@ -8,19 +8,24 @@ Privacy: the question goes only to local Ollama and the local MCP server; the tr
 """
 
 import asyncio
+import contextlib
 import json
+import os
 import re
 import sys
 import time
+from pathlib import Path
 
 import httpx
 from mcp import Client, StdioServerParameters
+from mcp.client.stdio import get_default_environment, stdio_client
 
-OLLAMA_CHAT = "http://localhost:11434/api/chat"
+from pathway_atlas.config import ollama_url
+
 DEFAULT_MODEL = "qwen3.6:35b"
+SERVER_LOG = Path("data/cache/logs/mcp-server.log")  # gitignored
 MAX_STEPS = 8  # model turns; stops runaway loops
 MAX_TOOL_CHARS = 12_000  # tool results longer than this are cut (context budget), and the model is told so
-SERVER = StdioServerParameters(command="uv", args=["run", "pathway-atlas", "mcp"])
 
 SYSTEM = """You are a career and learning-path assistant for software/ICT jobs.
 Use the tools to look things up; do not answer from memory when a tool can answer.
@@ -43,6 +48,23 @@ Rules:
 - Answer in the user's language, concise, with short headings or lists."""
 
 
+def _server() -> StdioServerParameters:
+    """Our MCP server as a subprocess. The SDK passes only a safe minimal environment (PATH, HOME...), so forward
+    the service settings explicitly, or OLLAMA_HOST / QDRANT_URL would silently not reach the tools."""
+    env = get_default_environment() | {k: os.environ[k] for k in ("OLLAMA_HOST", "QDRANT_URL") if k in os.environ}
+    return StdioServerParameters(command="uv", args=["run", "pathway-atlas", "mcp"], env=env)
+
+
+@contextlib.asynccontextmanager
+async def _connect():
+    """Start our MCP server and connect. Its stderr (tracebacks when Ollama/Qdrant fail) goes to SERVER_LOG, not
+    the user's terminal; the trace line shows ERROR and the CLI points here. Overwritten per run; holds no user text."""
+    SERVER_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with SERVER_LOG.open("w") as errlog:
+        async with Client(stdio_client(_server(), errlog=errlog)) as client:
+            yield client
+
+
 def to_ollama_tools(mcp_tools) -> list[dict]:
     """MCP tool list -> Ollama `tools` format. MCP already gives JSON Schema, so this is a rename."""
     return [{"type": "function", "function": {"name": t.name, "description": t.description or "",
@@ -53,7 +75,7 @@ def _chat(model: str, messages: list[dict], tools: list[dict] | None) -> dict:
     body = {"model": model, "messages": messages, "stream": False, "think": False, "options": {"temperature": 0}}
     if tools:
         body["tools"] = tools
-    r = httpx.post(OLLAMA_CHAT, json=body, timeout=900)
+    r = httpx.post(ollama_url("/api/chat"), json=body, timeout=900)
     r.raise_for_status()
     return r.json()["message"]
 
@@ -92,7 +114,7 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
     "repaired", "citations": {"cited", "unknown_urls"}, "red_names"} (both checked after the repair turn)."""
     log = _log if verbose else (lambda _: None)
     trace, tool_texts = [], []
-    async with Client(SERVER) as client:
+    async with _connect() as client:
         tools = to_ollama_tools((await client.list_tools()).tools)
         messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
         for turn in range(1, max_steps + 1):
