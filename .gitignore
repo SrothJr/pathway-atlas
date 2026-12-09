@@ -1,0 +1,23 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# secrets
+.env
+.env.*
+!.env.example
+# data: only synthetic data and the source manifest are committed
+data/raw/
+data/processed/
+data/cache/
+*.pdf
+# local services
+qdrant_storage/
+pgdata/
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
