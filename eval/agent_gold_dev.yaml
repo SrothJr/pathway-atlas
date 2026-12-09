@@ -6,6 +6,7 @@
 #   id       short id
 #   q        what the user types or pastes
 #   tools    the agent passes "tool" if it calls AT LEAST ONE of these. [] = no tool is needed
+#   tools_all  and it must call ALL of these (optional)
 #   cite     true: the answer must cite at least one url (and every url must come from a tool result)
 #   advice   true: the question asks for advice/practice/preparation, so the answer must carry an
 #            "AI-generated" label on that part
@@ -20,6 +21,8 @@ split: dev
 #   2026-12-10 v0.1 d09: dropped `advice: true`. A correct answer may only list tool-returned sources and give no
 #                   advice at all, so requiring an AI-generated label there was wrong. (The test twin t09 is left
 #                   as written: test cases are not edited after seeing results; its label check is noted as strict.)
+#   2026-12-10 v0.2 d11-d14 added (written before any run): posting + "how do I prepare", unbulleted posting,
+#                   two practice questions. no_red now also fails when the code fallback removed a RED line.
 cases:
   - id: d01
     q: "I know Python and HTML. I want to become a Django web developer. What should I learn, in what order?"
@@ -81,3 +84,29 @@ cases:
     q: "What is the syllabus of the ICT part of the BCS preliminary exam?"
     tools: []
     decline: true
+  - id: d11
+    q: |
+      Data Analyst (entry level)
+      - SQL for reporting
+      - Python with pandas
+      - Excel, dashboards
+      I know Excel. How should I prepare, and where can I practise?
+    tools: [analyze_job_requirements]
+    tools_all: [analyze_job_requirements, get_prep_material]
+    cite: true
+    advice: true
+    mention: [SQL, Python]
+  - id: d12
+    q: "We are hiring a junior QA engineer who can write automated tests in Python, knows Selenium and is comfortable with Git and Linux. I know Python and Git. What am I missing?"
+    tools: [analyze_job_requirements]
+    cite: true
+    mention: [Selenium]
+  - id: d13
+    q: "Where can I practise SQL queries?"
+    tools: [get_prep_material]
+    mention: [SQL]
+  - id: d14
+    q: "I have a Git interview round next week. Give me a short practice plan."
+    tools: [get_prep_material]
+    advice: true
+    mention: [Git]

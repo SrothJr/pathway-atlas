@@ -5,7 +5,7 @@ Per case (a check is None when it does not apply to that case):
   cited       at least one url cited (cases with cite: true)
   no_unknown  every cited url appears in some tool result (after the agent's own repair turn)
   label       an "AI-generated" label is present (cases with advice: true)
-  no_red      no RED source from docs/research/prep-sources-survey.md is named
+  no_red      the model named no RED source (lines the code fallback removed count as a failure)
   mention     every expected word appears in the answer
   decline     the answer says plainly that the data does not cover it (cases with decline: true)
   finished    the agent answered before the step limit
@@ -38,11 +38,12 @@ def score(case: dict, result: dict) -> dict:
     answer, used = result["answer"] or "", {s["tool"] for s in result["steps"]}
     lower = answer.lower()
     return {
-        "tool": bool(used & set(case["tools"])) if case.get("tools") else None,
+        "tool": (bool(used & set(case["tools"])) if case.get("tools") else True)
+                and set(case.get("tools_all", [])) <= used if case.get("tools") or case.get("tools_all") else None,
         "cited": result["citations"]["cited"] > 0 if case.get("cite") else None,
         "no_unknown": not result["citations"]["unknown_urls"],
         "label": bool(LABEL.search(answer)) if case.get("advice") else None,
-        "no_red": not red_names(answer),
+        "no_red": not red_names(answer) and not result.get("red_removed"),  # model behaviour, before the code fallback
         "mention": all(w.lower() in lower for w in case["mention"]) if case.get("mention") else None,
         "decline": bool(DECLINE.search(answer)) if case.get("decline") else None,
         "finished": result["stopped"] == "answered",

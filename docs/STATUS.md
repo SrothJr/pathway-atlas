@@ -22,12 +22,16 @@ pgexercises, Rosetta Code, karan/Projects) +10 YELLOW (CS50x, MIT OCW, OpenStax,
 roadmap.sh, devops-exercises, Project Euler, Advent of Code); tool returns verdict + use; Codewars RED. NeetCode
 not listed. Docstring rewording moved unrelated cases, so it was kept word-for-word. Agent dev 10,9,9; test 9,9,9
 (t09 now passes; t03 always fails no_unknown).
+Then (Lesson 25): eval no_red counts code-removed RED lines as failures; gold `tools_all`; dev d11-d14 (synthetic).
+Baselines: dev 14,13,14; test 8,8,8 (recomputed from saved runs). Tried a posting-note sentence routing "how do I
+prepare" to get_prep_material: 11,11,12, rejected and reverted (negative result recorded).
 Next (new session), pick one:
-- Our own questions where no open source exists: HTML/CSS quizzes, aptitude questions (survey gap).
-- Agent: practice tips in postings name RED sites from memory (code strips them); try routing gap skills to
-  get_prep_material. Grow the dev set first (dev is near ceiling).
+- Dev case that reproduces RED naming (posting with an uncovered tool + "where can I learn it?"), then retry the
+  agent fix (e.g. a code-side call to get_prep_material for gap skills instead of more prompt text).
 - Data: ML/data prerequisite edges (t03). Job prep mode (PLAN Phase 5).
-Open decisions: none.
+- Owner: Lesson 15-25 check questions.
+Open decisions: own question bank for HTML/CSS + aptitude gaps conflicts with the 2026-12-09 job-prep decision
+(the agent generates questions); keep the decision unless the owner wants a static bank.
 
 ## Session 12 (2026-12-10): eval-agent --repeat
 Done:

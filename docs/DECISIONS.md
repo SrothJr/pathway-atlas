@@ -187,3 +187,6 @@
   its pattern names may serve as a topic checklist. Codewars added to RED_NAMES. The tool's docstring is kept
   word-for-word, because rewording it moved unrelated dev cases (see evaluation-protocol.md). Baselines: agent dev
   10,9,9, test 9,9,9.
+- 2026-12-10 Eval (Lesson 25): `no_red` counts code-removed RED lines as failures (measure the model, not the
+  safety net); gold `tools_all`; dev v0.2 adds d11-d14. Tried and rejected: a posting-note sentence sending
+  "how do I prepare" to get_prep_material (dev 14,13,14 -> 11,11,12).
