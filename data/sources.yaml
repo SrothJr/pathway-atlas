@@ -11,3 +11,35 @@ sources:
     robots: "nsda.gov.bd and skillsportal.gov.bd serve no robots.txt (checked 2026-12-09)"
     accessed: 2026-12-09
     catalog: data/catalog/nsda-ict.yaml   # 231 ICT documents with url + sha256
+
+  - id: onet
+    publisher: National Center for O*NET Development, for the US Department of Labor / ETA
+    urls:
+      - https://www.onetcenter.org/database.html
+    download: https://www.onetcenter.org/dl_files/database/db_31_0_text.zip
+    version: "31.0 (August 2026 release)"
+    license: "CC BY 4.0 (https://www.onetcenter.org/license_db.html)"
+    attribution: >-
+      This page includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and
+      Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET is a trademark of USDOL/ETA.
+    use: "Raw files in data/raw/onet/ (gitignored). Slice used: O*NET-SOC 15-12xx (computer occupations, US-centric)."
+    fetch: "uv run pathway-atlas fetch onet"
+    robots: "robots.txt does not disallow /dl_files/ (checked 2026-12-09)"
+    accessed: 2026-12-09
+    sha256: 6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9   # of the zip
+
+  - id: esco
+    publisher: European Commission (ESCO)
+    urls:
+      - https://esco.ec.europa.eu
+    download: https://ec.europa.eu/esco/api   # official public API, no key
+    version: "API default on access date (API does not report it; v1.2.1 was current per the Phase 1 survey)"
+    license: "Decision 2011/833/EU: may be downloaded, used, reproduced and reused for any purpose"
+    attribution: "This service uses the ESCO classification of the European Commission."
+    use: >-
+      Raw JSON in data/raw/esco/occupations/ (gitignored): 87 occupations under ISCO-08 groups 25 (ICT
+      professionals) and 35 (ICT technicians), with their essential/optional skill links.
+    fetch: "uv run pathway-atlas fetch esco"
+    robots: "esco.ec.europa.eu/robots.txt is empty (checked 2026-12-09)"
+    accessed: 2026-12-09
+    sha256: 79c6a31510bd6bbc4428d228a285d134c662b3aaecf14f144490d33ffc301d9d   # over sorted file names + contents

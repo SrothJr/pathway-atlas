@@ -7,7 +7,8 @@ Layered build; evaluation from day one; every claim cited; synthetic data always
 
 ## Stack (initial choices)
 Python 3.12 + uv, Ollama (qwen3 family) for generation, BGE-M3 or nomic-embed-text for embeddings,
-Qdrant (hybrid dense+sparse), Postgres/SQLite for structured data, bge-reranker-v2-m3, FastAPI,
+Qdrant (hybrid dense+sparse), Postgres/SQLite for structured data, optional LLM yes/no reranker via Ollama
+logprobs (all models served by Ollama only), FastAPI,
 official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoenix tracing, Ragas + own gold set.
 
 ## Phases

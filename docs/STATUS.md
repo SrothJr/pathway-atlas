@@ -1,5 +1,22 @@
 # Status log (newest first)
 
+## Session 3 (2026-12-09)
+Done:
+- Phase 2 started (explored scope; sub-steps 2a-2g listed in chat: data in, chunking lesson, gold set v0, dense
+  search in Qdrant, sparse+RRF, reranking, cited answers).
+- Decision: all models served by Ollama only. bge-reranker-v2-m3 dropped (Ollama 0.40.13 has no rerank endpoint);
+  optional LLM yes/no reranker via Ollama logprobs instead (logprobs verified working). Sparse side = BM25 (no model).
+- 2a done: `uv init` (Python 3.12 via uv; undo: `uv python uninstall 3.12`), deps httpx + pyyaml.
+  `uv run pathway-atlas fetch onet|esco` downloads into gitignored data/raw/.
+  O*NET 31.0 text zip (CC BY 4.0, 28 occupations in SOC 15-12xx) and ESCO API slice (87 occupations under ISCO 25
+  + 35). ESCO bulk page builds CSV via JavaScript (only an old v1.2.0 RDF link), so API used instead.
+- sources.yaml: onet + esco entries (license, attribution, sha256). Explainer: docs/knowledge/data-provenance.md.
+Next:
+- 2b: Lesson 2 (chunking + metadata): throwaway experiment, then ingest script turning ESCO/O*NET rows into cards.
+Open decisions: repo license (MIT suggested), embedding model (decide with gold set v0 in 2c), whether restating BD
+govt facts in own words is OK, whether an LLM reranker is acceptable inside MCP tools (default: off), whether to
+fetch ESCO skill descriptions (currently only skill titles via occupation links).
+
 ## Session 2 (2026-12-09)
 Done:
 - Lesson 1 (embeddings, cosine similarity, vector search, context window): docs/lessons/01-embeddings/.

@@ -25,3 +25,8 @@
   posting text the user pastes at query time (never logged or stored) and matches against ESCO/O*NET skills.
   Labeled synthetic postings for tests/eval.
 - 2026-12-09 Wikimedia API contact: the public repo URL, once the repo is public. Not needed for the first slice.
+- 2026-12-09 Single point of responsibility for models: every model (embeddings, reranking, generation) runs in
+  Ollama. No PyTorch/sentence-transformers or custom model serving in the project. Ollama 0.40.13 has no rerank
+  endpoint, so `bge-reranker-v2-m3` (cross-encoder) is dropped. Reranking, if gold-set numbers show it helps, uses an
+  LLM yes/no judgement read from Ollama logprobs (Qwen3-Reranker build if a trustworthy one exists, else a qwen3
+  model). Reranking stays optional and off by default in MCP tools (MCP must not depend on a server-side LLM).
