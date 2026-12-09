@@ -1,5 +1,21 @@
 # Status log (newest first)
 
+## Session 4e (2026-12-09)
+Done:
+- 2g done, Phase 2 (RAG core) complete. `src/pathway_atlas/answer.py`: retrieve (hybrid, 6 skills/tools + 3
+  occupations via kind filters, optional rerank) -> qwen3.6:35b answer with [n] citations -> mechanical citation
+  check -> source list + attribution from payloads. `uv run pathway-atlas ask "..."`, `eval-answers --llm ...`.
+- Gold v0: qwen3.6:35b 0 invalid citations, 1% uncited sentences, every answer cites a gold card, 0.9 s;
+  qwen3:32b similar but 7% uncited, 2.6 s. Out-of-scope (Dhaka salary) -> "not covered by the sources".
+- embed() retries on Ollama 500 (happened while big models swapped in GPU memory). Lesson 7 written.
+- Owner decision: reranker is a toggle (off by default).
+Next:
+- Owner answers Lesson 2-7 check questions.
+- Before Phase 3: gold set v1 (new questions, incl. more postings and Bangla) to re-check tuned knobs.
+- Phase 3: MCP server (search_resources first, stdio), LLM-free tools over store.search with kind filters.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off).
+
 ## Session 4d (2026-12-09)
 Done:
 - 2f done: `src/pathway_atlas/rerank.py` (qwen3-reranker-0.6b via Ollama logprobs, 4 parallel requests, instruction

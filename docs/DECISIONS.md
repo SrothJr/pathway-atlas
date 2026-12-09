@@ -60,3 +60,10 @@
   the generic instruction it hurt (hit@1 0.86 -> 0.57); with a strict instruction + kind filter it gained one
   question (0.89 -> 0.93) at ~10x latency (~300 ms vs ~30 ms per query). The kind filter alone fixes occupation
   questions. Default instruction when used: "strict". Revisit with gold v1 or a stronger reranker.
+- 2026-12-09 Reranker as a user toggle: off by default, available as `--rerank N` on search/ask/eval (owner
+  decision). Best used together with a kind filter (Lesson 6).
+- 2026-12-09 Cited answers (2g): generation model qwen3.6:35b via Ollama (think off, temperature 0). Gold v0: all
+  answers cited, 0 invalid citations, 1% uncited sentences, 0.9 s per answer (qwen3:32b: 7%, 2.6 s). Retrieval for
+  answers = hybrid top 6 skills+tools + top 3 occupations (kind filters). Source list, URLs and attribution are
+  built by code from card payloads, never by the model. Answers outside the sources: "not covered by the sources".
+  The generator lives in the RAG app/agent layer; MCP tools stay LLM-free.

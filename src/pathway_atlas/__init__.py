@@ -32,7 +32,28 @@ def main() -> None:
     se.add_argument("--mode", choices=["dense", "sparse", "hybrid"], default="hybrid")
     se.add_argument("--rerank", type=int, default=0, metavar="N", help="rerank the top N hits with the reranker")
     se.add_argument("--kind", action="append", choices=["occupation", "skill", "tool"], help="repeatable")
+    ask = sub.add_parser("ask", help="cited answer from a local LLM (Ollama) over hybrid search")
+    ask.add_argument("question")
+    ask.add_argument("--llm", default=None, help="Ollama generation model (default: answer.DEFAULT_MODEL)")
+    ask.add_argument("--rerank", type=int, default=0, metavar="N", help="toggle: rerank top N per kind (slower)")
+    ea = sub.add_parser("eval-answers", help="generate cited answers for the gold set and check citations")
+    ea.add_argument("--llm", action="append", help="Ollama generation model (repeatable)")
+    ea.add_argument("--gold", type=Path, default=Path("eval/gold_v0.yaml"))
+    ea.add_argument("--rerank", type=int, default=0, metavar="N")
     args = parser.parse_args()
+
+    if args.command == "eval-answers":
+        from pathway_atlas.answer import DEFAULT_MODEL
+        from pathway_atlas.eval.answers import run as run_answers
+
+        run_answers(args.llm or [DEFAULT_MODEL], CARDS, args.gold, args.rerank)
+        return
+
+    if args.command == "ask":
+        from pathway_atlas.answer import DEFAULT_MODEL, answer, format_answer
+
+        print(format_answer(answer(args.question, args.llm or DEFAULT_MODEL, args.rerank)))
+        return
 
     if args.command == "eval-retrieval":
         from pathway_atlas.embed import MODELS

@@ -6,6 +6,7 @@ Some models are trained with task prefixes and score worse without them. nomic-e
 
 import hashlib
 import json
+import time
 from pathlib import Path
 
 import httpx
@@ -34,7 +35,11 @@ def embed(texts: list[str], model: str, role: str, batch: int = 32) -> list[list
     with httpx.Client(timeout=300) as client:
         for i in range(0, len(todo), batch):
             chunk = todo[i : i + batch]
-            r = client.post(OLLAMA_EMBED, json={"model": ollama_model, "input": [t for _, t in chunk]})
+            for attempt in range(3):  # Ollama may briefly return 500 while it swaps models in GPU memory
+                r = client.post(OLLAMA_EMBED, json={"model": ollama_model, "input": [t for _, t in chunk]})
+                if r.status_code < 500:
+                    break
+                time.sleep(2 * (attempt + 1))
             r.raise_for_status()
             for (k, _), vec in zip(chunk, r.json()["embeddings"]):
                 (cache / k).write_text(json.dumps(vec))
