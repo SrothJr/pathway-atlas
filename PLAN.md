@@ -20,11 +20,12 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
 0. Foundations: environment (done in session 1), repo, skills, first lesson (embeddings, vector search, context window).
 1. Data feasibility survey: public sources, licenses, gaps. Nothing scraped until approved.
 2. (Done 2026-12-09, Lessons 2-8) RAG core (first slice): cited Q&A over a small corpus, tuned for posting-style questions (skill -> jobs, gaps). Chunking, metadata, dense vs sparse, RRF, reranking, citation prompting.
-3. MCP server: search_resources, analyze_job_requirements, compare_occupations (done instead of compare_pathways,
-   which waits for real BD program data), check_prerequisites,
-   get_prep_material (cited skill material + level + open-licensed question-set links; no LLM). stdio then HTTP.
-   Plus fetch-on-demand for `access: local_only` catalog sources (e.g. NSDA): local server downloads from the official
-   URL, verifies sha256, extracts text, caches under a gitignored dir; disabled in hosted mode (see DECISIONS.md).
+3. MCP server (mostly done 2026-12-10, Lessons 9-14). Done: search_resources, analyze_job_requirements,
+   get_prep_material (cited material + per-source importance + GREEN link-only practice sources; no LLM),
+   compare_occupations (instead of compare_pathways, which waits for real BD program data), stdio + Streamable HTTP
+   (loopback only). Open: check_prerequisites (needs Phase 4 graph); fetch-on-demand for `access: local_only`
+   catalog sources (e.g. NSDA): local server downloads from the official URL, verifies sha256, extracts text,
+   caches under a gitignored dir; disabled in hosted mode (see DECISIONS.md); hosted mode (auth, Lesson 14).
 4. Structured data + prerequisite graph.
 5. Agentic workflow: raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
    Job prep mode: per gap skill, the agent generates practice questions / mock interview / answer feedback from
