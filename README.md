@@ -165,4 +165,5 @@ access date and checksum in [data/sources.yaml](data/sources.yaml).
 
 ## License
 
-Not chosen yet (open decision; MIT suggested).
+Code and synthetic data: [MIT](LICENSE). Third-party data that the build steps download (ESCO, O*NET) is
+not in this repo and keeps its own license; see the attribution section above and `data/sources.yaml`.

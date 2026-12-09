@@ -12,7 +12,8 @@ No Anthropic API key. Public repo (currently private until audited).
 - Git identity is set per-repo (SrothJr, GitHub no-reply email). Never use any other email.
 - Never commit scraped or third-party data, PDFs, secrets, or anything with unclear license. Only synthetic data
   and `data/sources.yaml` (URL, license, access date, checksum). Synthetic data is always labeled.
-- MCP tools expose retrieval and structured data only. They must not depend on a server-side LLM.
+- MCP tools expose retrieval and structured data only. They must work without a server-side LLM; optional LLM
+  steps (e.g. the reranker) are off by default and turned on by the user.
 - Do not put the user's personal details in requests to outside services.
 
 ## How we work

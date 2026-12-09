@@ -1,6 +1,8 @@
 [project]
 name = "pathway-atlas"
 version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "RAG + MCP backend for Bangladesh ICT career and learning pathways"
 authors = [
     { name = "SrothJr", email = "122985167+SrothJr@users.noreply.github.com" }

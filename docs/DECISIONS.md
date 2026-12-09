@@ -173,3 +173,7 @@
   agent.py, and a note telling the model to use analyze_job_requirements first is added to the system prompt.
   Rule-based, no LLM. RED repair quotes the offending lines; if a RED name survives the repair, the code removes those
   lines and records them (`red_removed`). New baselines: agent dev 10/10/10, test 8/8/8.
+- 2026-12-10 License: MIT for code and synthetic data (LICENSE, pyproject). Downloaded third-party data keeps its own
+  license and is never committed.
+- 2026-12-10 LLM reranker inside MCP tools: allowed as an opt-in. Off by default (tools must work without a
+  server-side LLM); the user turns it on from the frontend (a setting/tool parameter once the frontend exists).
