@@ -1,5 +1,22 @@
 # Status log (newest first)
 
+## Session 6c (2026-12-10): check_prerequisites
+Done:
+- `src/pathway_atlas/prereq.py` + `graph.missing_prerequisites` + MCP tool `check_prerequisites(target,
+  known_skills<=50)`: missing prerequisites in learning order + covered ones, each with source/confidence/
+  reason/reviewed_by; status ok | no_graph_data | target_uncertain. Lesson 17.
+- Tested over stdio (docs/lessons/17-check-prerequisites/try_tool.py): 10 cases as expected (Django paths,
+  twins for Python/Java, Git no_graph_data, Laravel refused), 0.07-0.4 s, 1.4-4.3 KB; bad inputs and missing
+  graph give readable errors.
+Next (new session):
+- Owner reviews data/graph/*.yaml (set reviewed_by: owner) and answers Lesson 15-17 check questions.
+- Ordered learning path for a target job: gap skills (analyze_job_requirements `requirements` or
+  compare_occupations) + check_prerequisites per gap, merged into one topological order; O*NET stepping stones
+  as job-level hints. Decide: MCP tool or Phase 5 agent step.
+- Grow edges where real postings hit no_graph_data.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 6b (2026-12-10): prerequisite graph store
 Done:
 - Lesson 16 (docs/lessons/16-graph-store/): SQLite terms, toy_sqlite.py (constraints, recursive query; constraints

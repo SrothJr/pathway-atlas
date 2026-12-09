@@ -168,3 +168,32 @@ def show(cards_path: Path, source: str | None = None, contains: str | None = Non
             if not contains or contains.lower() in line.lower():
                 lines.append(line)
     return lines
+
+
+def missing_prerequisites(db: sqlite3.Connection, target_ids: set[str], known_ids: set[str]) -> dict:
+    """Walk prerequisite edges backwards from the target (all its twin ids).
+
+    A known node is not expanded: if you know Python, its own prerequisites (programming basics) are assumed known.
+    Returns {"missing": [ids in learning order, prerequisites first], "known": [known prerequisite ids],
+    "edges": [rows used, as dicts]}. The target itself is not in "missing".
+    """
+    seen, stack = set(target_ids), list(target_ids)
+    edges, known_hit = [], set()
+    while stack:
+        node = stack.pop()
+        rows = db.execute("SELECT * FROM edges WHERE after_id = ? AND type = 'prerequisite' ORDER BY before_id",
+                          (node,)).fetchall()
+        for r in rows:
+            edges.append(dict(r))
+            before = r["before_id"]
+            if before in known_ids:
+                known_hit.add(before)
+            elif before not in seen:
+                seen.add(before)
+                stack.append(before)
+    missing = seen - target_ids
+    deps = {m: set() for m in sorted(missing)}
+    for e in edges:
+        if e["after_id"] in deps and e["before_id"] in missing:
+            deps[e["after_id"]].add(e["before_id"])
+    return {"missing": list(TopologicalSorter(deps).static_order()), "known": sorted(known_hit), "edges": edges}

@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from pathway_atlas.compare import compare_occupations as compare_occ
 from pathway_atlas.jobs import analyze_posting
 from pathway_atlas.prep import prep_material
+from pathway_atlas.prereq import check_prerequisites as check_prereq
 from pathway_atlas.store import search
 
 Kind = Literal["occupation", "skill", "tool"]
@@ -165,6 +166,45 @@ COMPARE_NOTE = ("'known' is an exact card match only. ESCO essential skills are 
                 "Bangladesh employers may differ.")
 
 
+class EdgeReason(BaseModel):
+    needed_for: CardRef = Field(description="the skill this one should be learned before")
+    source: str = Field(description="hand-written (Pathway Atlas's own judgement) | esco (ESCO 'essential for the "
+                        "skill', reviewed)")
+    confidence: str = Field(description="high | medium")
+    reason: str
+    reviewed_by: str = Field(description="owner | claude-draft (not yet reviewed by the project owner)")
+
+
+class PrereqStep(BaseModel):
+    skill: CardRef
+    url: str
+    why: list[EdgeReason]
+
+
+class PrerequisiteCheck(BaseModel):
+    status: Literal["ok", "no_graph_data", "target_uncertain"] = Field(
+        description="ok | no_graph_data: no prerequisite edges recorded for the target (entry-level OR simply not "
+                    "covered; do not claim it has none) | target_uncertain: target not confidently linked, no path "
+                    "given; pick from alternatives and call again")
+    target: CardRef | None
+    target_twins: list[CardRef]
+    target_link_confidence: str | None = Field(description="exact | contains | uncertain")
+    alternatives: list[CardRef] = Field(description="other candidates for the target, in case the link is wrong")
+    known_skills: list[KnownSkill] = Field(description="how each known skill was linked; uncertain never counts")
+    already_known_target: bool = Field(description="a known skill links to the target itself")
+    missing: list[PrereqStep] = Field(description="prerequisites not covered by known skills, in learning order "
+                                      "(each one comes after its own prerequisites)")
+    covered: list[PrereqStep] = Field(description="prerequisites the known skills already cover (their own "
+                                      "prerequisites are assumed known too)")
+    note: str
+
+
+PREREQ_NOTE = ("A prerequisite here means 'helps a lot to learn first', not 'impossible without'. The graph is "
+               "small and covers core ICT skills; edges with reviewed_by 'claude-draft' are not yet reviewed by the "
+               "project owner. Cite skill urls (ESCO / O*NET) and say which edges are the project's own judgement "
+               "(source hand-written).")
+
+
 def _ref(hit: dict) -> CardRef:
     return CardRef(**{f: hit[f] for f in CardRef.model_fields})
 
@@ -301,6 +341,48 @@ def compare_occupations(
             in_demand_tools=[Requirement2(**x) for x in d["in_demand_tools"]]) for d in r["occupations"]],
         shared_essential_skills=r["shared_essential_skills"], shared_in_demand_tools=r["shared_in_demand_tools"],
         note=COMPARE_NOTE)
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False))
+def check_prerequisites(
+    target: Annotated[str, Field(description="the skill or tool to learn, e.g. 'Django' or 'Kubernetes'")],
+    known_skills: Annotated[list[str] | None, Field(max_length=50, description="skills the user already has, "
+                                                    "short names ('Python', 'HTML'), e.g. from a CV")] = None,
+) -> PrerequisiteCheck:
+    """What to learn before a target skill, given the user's known skills: missing prerequisites in learning order,
+    each with the edge that explains it (source, confidence, reason), plus prerequisites already covered.
+
+    Use it per gap skill to order a learning path, or to answer "am I ready for X?". Check `status` first:
+    'no_graph_data' means the graph has no edges for the target (not 'no prerequisites'); 'target_uncertain' means
+    the target was not confidently linked: call again with a title from `alternatives`. Known skills cut the
+    walk: knowing Python counts as knowing what Python needs.
+    """
+    target = target.strip()
+    if not target:
+        raise ToolError("target is empty")
+    skills = [k.strip() for k in (known_skills or []) if k.strip()]
+    try:
+        r = check_prereq(target, skills)
+    except FileNotFoundError as exc:
+        log.exception("graph missing")
+        raise ToolError("prerequisite graph not built on this server (run `pathway-atlas build-graph`)") from exc
+    except Exception as exc:
+        raise _backend_error(exc) from exc
+
+    def step(s: dict) -> PrereqStep:
+        return PrereqStep(skill=_ref(s["card"]), url=s["card"]["url"], why=[
+            EdgeReason(needed_for=_ref(w["needed_for"]), **{k: w[k] for k in ("source", "confidence", "reason",
+                                                                              "reviewed_by")}) for w in s["why"]])
+
+    return PrerequisiteCheck(
+        status=r["status"], target=_ref(r["target"]) if r["target"] else None,
+        target_twins=[_ref(c) for c in r["target_twins"]], target_link_confidence=r["target_confidence"],
+        alternatives=[_ref(a) for a in r["alternatives"]],
+        known_skills=[KnownSkill(input=k["input"], linked=_ref(k["card"]) if k["card"] else None,
+                                 twins=[_ref(t) for t in k["twins"]], confidence=k["confidence"])
+                      for k in r["known_skills"]],
+        already_known_target=r["already_known_target"],
+        missing=[step(s) for s in r["missing"]], covered=[step(s) for s in r["covered"]], note=PREREQ_NOTE)
 
 
 LOOPBACK = ("127.0.0.1", "localhost", "::1")

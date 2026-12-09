@@ -128,3 +128,7 @@
   files are committed: data/graph/prerequisites.yaml (hand-written) and data/graph/esco_needs_review.yaml (card ids
   + our keep/drop review, no ESCO text). O*NET stepping stones are computed by rule (related + higher Job Zone).
   Build fails, writing nothing, on cycles, unknown ids, duplicates, missing reasons, occupation prerequisites.
+- 2026-12-10 check_prerequisites (Lesson 17): known skills (confident links only) cut the backward walk, so their
+  own prerequisites count as known; target and known skills count as all their twin ids; an `uncertain` target
+  gets no path (status target_uncertain); a target with no incoming edges is `no_graph_data`, never "no
+  prerequisites". Every step carries source, confidence, reason and reviewed_by.
