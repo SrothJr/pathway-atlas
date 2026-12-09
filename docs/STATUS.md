@@ -5,8 +5,9 @@ Done:
 - Lesson 1 (embeddings, cosine similarity, vector search, context window): docs/lessons/01-embeddings/.
 - Pulled embedding models into host Ollama: nomic-embed-text, bge-m3 (undo: `ollama rm <name>`).
 - Throwaway stdlib demo compared both models + keyword baseline on 10 synthetic docs.
+- Lesson README deepened (worked examples, exact commands); demo.py got CLI options (-q, -m, --add-doc, ...).
+- Lesson 1 check: PASSED (4/4 after one correction: cosine divides by the *product* of lengths, not the sum).
 Next:
-- Optional: try the lesson's "Try yourself" exercises (Bangla query, prefixes, near-duplicates).
 - Phase 1 data feasibility survey (use a subagent; nothing scraped until approved).
 Open decisions: repo license (MIT suggested), embedding model (bge-m3 early favourite; decide with gold set),
 corpus domain slice.
