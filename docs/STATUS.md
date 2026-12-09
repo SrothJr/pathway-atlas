@@ -1,5 +1,28 @@
 # Status log (newest first)
 
+## Session 9 (2026-12-10): README quickstart
+Done:
+- README rewritten as a quickstart: prerequisites + model sizes, one-time data build with timings, `agent`
+  (incl. pasting a posting from a file), MCP setup (Claude Code stdio, JSON config, HTTP), tool table, daily
+  start/stop, troubleshooting, developer commands, ESCO + O*NET attribution, license "not chosen yet".
+- Verified: fresh clone in a scratch dir: `uv sync`, `fetch onet`, `fetch esco` (11 min), `build-cards` (957
+  cards), `build-graph` (32/30/63 edges) all OK. `index` was not re-run there (it would overwrite the live
+  collection). MCP server launched with `--directory` from outside the repo: 6 tools, call OK. Pasted-posting
+  example OK. Qdrant-down error checked (raw traceback). qwen2.5:7b on agent dev: 4/10 (vs 9/10), noted as fallback.
+Found:
+- Cards are NOT reproducible: the ESCO API returns skill links in varying order and build-cards keeps it; 71 of
+  957 cards differ (same skills, different order) between this repo and the fresh clone.
+- CLI errors for missing services are raw tracebacks.
+Next (new session), pick one:
+- Reproducible cards: sort essential/optional skill lists in build-cards, rebuild, re-index, re-run eval-retrieval
+  (dev) and eval-agent (dev) to see the shift; record new baselines. Small, but it touches every card.
+- Friendly CLI errors: catch Ollama/Qdrant/graph-missing errors in the CLI and print one line with the fix; one
+  OLLAMA_HOST setting instead of 4 hard-coded urls (helps macOS/remote Ollama).
+- Agent / data / job prep mode items from Session 8 (still open).
+- Owner: review data/graph/*.yaml; Lesson 15-20 check questions; try the README on a clean machine if possible.
+Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
+off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 8 (2026-12-10): agent gold set + scorer, prompt improved on dev
 Done:
 - eval/agent_gold_dev.yaml + eval/agent_gold_test.yaml (10 + 10 synthetic cases, written before any run) and
