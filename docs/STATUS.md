@@ -18,8 +18,16 @@ Done:
   ~15-25 ms/passage. Recipe + scripts: tools/reranker/. Build env, official weights and qwen3:0.6b removed
   after the build; only ~/models/qwen3-yesno-0.6b-q8_0.gguf (804 MB) kept to re-import without rebuilding.
 - sources.yaml: onet + esco entries (license, attribution, sha256). Explainer: docs/knowledge/data-provenance.md.
+- Product statement + job prep feature (Phase 5) added to README, PLAN, DECISIONS.
+- 2b done: Lesson 2 (docs/lessons/02-chunking/): cards beat raw descriptions (hit@1 80% vs 40%, MRR 0.88 vs 0.60
+  on 10 synthetic questions); long cards didn't hurt at ~225 words. Findings: 37 near-duplicate ESCO language
+  descriptions; no Git/Linux in ESCO slice (O*NET tools fill it). `uv run pathway-atlas build-cards` ->
+  data/processed/cards.jsonl: 957 cards (ESCO 71 occ + 642 skills, O*NET 28 occ + 216 tools), with
+  source_id/url/license/attribution per card. Lesson check questions not yet answered by the owner.
 Next:
-- 2b: Lesson 2 (chunking + metadata): throwaway experiment, then ingest script turning ESCO/O*NET rows into cards.
+- Owner answers Lesson 2 check questions (README section 5).
+- 2c: gold set v0 (~20-30 posting-style questions, incl. Git/Linux/SQL) + retrieval scoring script; pick bge-m3 vs
+  nomic-embed-text by numbers.
 Open decisions: repo license (MIT suggested), embedding model (decide with gold set v0 in 2c), whether restating BD
 govt facts in own words is OK, whether an LLM reranker is acceptable inside MCP tools (default: off).
 

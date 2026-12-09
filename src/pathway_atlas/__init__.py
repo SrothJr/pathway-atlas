@@ -11,7 +11,15 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     fetch = sub.add_parser("fetch", help="download a source into data/raw/ (gitignored)")
     fetch.add_argument("source", choices=["onet", "esco"])
+    sub.add_parser("build-cards", help="turn data/raw/ into data/processed/cards.jsonl (gitignored)")
     args = parser.parse_args()
+
+    if args.command == "build-cards":
+        from pathway_atlas.ingest.cards import build
+
+        for k, v in build(RAW_DIR, Path("data/processed/cards.jsonl")).items():
+            print(f"  {k}: {v}")
+        return
 
     if args.command == "fetch":
         if args.source == "onet":
