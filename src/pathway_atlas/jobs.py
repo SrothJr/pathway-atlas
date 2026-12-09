@@ -5,9 +5,10 @@ Splitting into requirements was measured as a *ranking* method in Lesson 10 and 
 search (dev: noise-level gain; held-out v1: worse). So the split is extra structure, not a re-ranking: each
 requirement gets its own matches (what a gap analysis needs), and non-skill lines are reported as set_aside.
 
-Split steps: lines, bullets, sentences, commas, semicolons, colons, brackets -> strip lead-ins ("must know",
-"experience with") -> set aside non-skill pieces (degree, years, logistics) -> first piece that looks like a job
-title becomes the title. Rule-based and deliberately simple; set_aside makes sure nothing disappears silently.
+Split steps: units (lines, bullets, sentences) -> pieces (commas, colons, brackets) -> drop section headers ->
+strip lead-ins ("must know", "experience with") -> set aside non-skill pieces (degree, years, logistics; sticky
+within a unit) -> first piece that looks like a job title becomes the title. Rule-based and deliberately simple;
+set_aside makes sure nothing disappears silently. Rules were fixed from dev misses only (Lessons 10-11).
 """
 
 import re
@@ -17,24 +18,32 @@ from pathway_atlas.store import search_embedded
 
 MODEL = "bge-m3"
 
-# Split points: newlines, bullets, sentence ends ('.' followed by space/end, so Node.js and .NET survive),
-# Bangla danda, ; , : and brackets. Not "and"/"/": "hardware and software troubleshooting" and "CI/CD" stay whole.
-SPLIT = re.compile(r"\n|^\s*(?:[-*•▪●]|\d+[.)])\s+|\.(?=\s|$)|[।;,:()\[\]]", re.M)
+# Two split levels. Level 1 = units: newlines, bullets (-, *, •, 1., 1), ১.), sentence ends ('.' + space +
+# capital/Bangla letter, so "B.Sc. in CSE", Node.js and .NET survive), Bangla danda, ';'.
+# Level 2 = pieces inside a unit: ',' (not "60,000"), ':' and brackets. Never "and" or "/": "hardware and software
+# troubleshooting" and "CI/CD" stay whole.
+UNITS = re.compile(r"\n|^\s*(?:[-*•▪●]|\d+[.)])\s+|\.(?=\s+[A-Zঀ-৿]|\s*$)|[।;]", re.M)
+PIECES = re.compile(r",(?!\d)|[:()\[\]]")
 
 LEAD_INS = re.compile(
     r"^(?:(?:we are )?hiring|wanted|looking for|required|requirements?|responsibilities|skills?|"
     r"must (?:have|know)|should (?:have|know)|good|strong|solid|excellent|hands-on|basic|working|"
     r"(?:experience|knowledge|familiarity|proficiency|expertise|skilled) (?:with|in|of)|proficient (?:with|in)|"
-    r"ability to|able to)\b[\s:-]*",
+    r"ability to|able to|and|or)\b[\s:-]*",
     re.I,
 )
-TRAILERS = re.compile(r"\s*\b(?:is a plus|preferred|required|is required|wanted|a must|mandatory)\s*$", re.I)
+TRAILERS = re.compile(r"\s*\b(?:is a plus|preferred|required|is required|wanted|(?:is )?a must|mandatory|"
+                      r"(?:is an|will be an) (?:added )?advantage)\s*$", re.I)
 
-# Pieces that are about the candidate or the job ad, not a skill to learn. Shown back as set_aside.
+# About the candidate or the job ad, not a skill to learn. Shown back as set_aside. Inside a unit, everything
+# after a set-aside piece is set aside too ("Graduate in CSE, Statistics or a related subject").
+# Bangla: স্নাতক graduate, বছর year, অভিজ্ঞতা experience, বেতন salary, আলোচনা সাপেক্ষে negotiable,
+# প্রতিষ্ঠান organisation. (No \b around Bangla: vowel signs are not word characters for Python's re.)
 NON_SKILL = re.compile(
     r"\b(?:b\.?\s?sc|m\.?\s?sc|bachelor|master'?s?|degree|diploma|cgpa|hsc|ssc|graduate|"
     r"\d+\+?\s*(?:years?|yrs?)|fresh(?:er|ers)?|may apply|apply|salary|negotiable|location|deadline|"
-    r"age\b|full[- ]time|part[- ]time|remote|on-?site|office|benefits?|bonus|joining)\b",
+    r"age\b|full[- ]time|part[- ]time|remote|on-?site|benefits?|bonus|joining|working hours|"
+    r"(?:mid|entry|senior|junior)[- ]level)\b|স্নাতক|বছর|অভিজ্ঞতা|বেতন|আলোচনা সাপেক্ষে|প্রতিষ্ঠান",
     re.I,
 )
 JOB_WORDS = re.compile(
@@ -42,37 +51,45 @@ JOB_WORDS = re.compile(
     r"designer|architect|intern|executive|tester|consultant|scientist|lead|support)s?\b",
     re.I,
 )
-SECTION_HEADERS = {"requirements", "requirement", "responsibilities", "skills", "job requirements",
-                   "qualifications", "job description", "about the role", "what you will do"}
+# Section headers: dropped, not searched, not set aside.
+HEADER = re.compile(
+    r"^(?:(?:job|key|additional|educational|experience) )?(?:responsibilities|requirements?|qualifications?|"
+    r"description|context)$|^(?:skills|about the role|what you will do|what we are looking for|we offer|"
+    r"employment status)$|^(?:দায়িত্বসমূহ|যোগ্যতা|পদের নাম)$",
+    re.I,
+)
 
 
 def _clean(piece: str) -> str:
     piece = piece.strip(" \t-–—*•")
     for _ in range(2):  # "Must have strong ..." needs two passes
         piece = LEAD_INS.sub("", piece).strip()
-    return TRAILERS.sub("", piece).strip(" .-")
+    return TRAILERS.sub("", piece).rstrip(" .-").lstrip(" -")  # keep a leading '.' (.NET)
 
 
 def split_posting(text: str) -> dict:
     """-> {"title": str | None, "requirements": [str], "set_aside": [str]}"""
     title, reqs, aside, seen = None, [], [], set()
-    for raw in SPLIT.split(text):
-        if not raw or not raw.strip():
+    for unit in UNITS.split(text):
+        if not unit or not unit.strip():
             continue
-        raw = raw.strip()
-        piece = _clean(raw)
-        if len(piece) < 2 or piece.lower() in SECTION_HEADERS:
-            continue
-        if NON_SKILL.search(piece):
-            aside.append(raw)
-            continue
-        if title is None and not reqs and JOB_WORDS.search(piece) and len(piece.split()) <= 6:
-            title = piece
-            continue
-        key = piece.lower()
-        if key not in seen:
-            seen.add(key)
-            reqs.append(piece)
+        sticky = False  # set once a piece of this unit is set aside
+        for raw in PIECES.split(unit):
+            raw = (raw or "").strip()
+            piece = _clean(raw)
+            if len(piece) < 2 or HEADER.match(piece):
+                continue
+            if sticky or NON_SKILL.search(raw) or NON_SKILL.search(piece):
+                sticky = True
+                aside.append(raw)
+                continue
+            if title is None and not reqs and JOB_WORDS.search(piece) and len(piece.split()) <= 6:
+                title = piece
+                continue
+            key = piece.lower()
+            if key not in seen:
+                seen.add(key)
+                reqs.append(piece)
     return {"title": title, "requirements": reqs, "set_aside": aside}
 
 

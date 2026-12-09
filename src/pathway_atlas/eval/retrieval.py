@@ -47,7 +47,7 @@ def rank_cards(q_vec: list[float], doc_vecs: list[list[float]]) -> list[int]:
 
 # Kind filter per gold question type, used only with --oracle-kind (an upper bound: it assumes we already know
 # what kind of answer the question wants). Postings mix skills and jobs, so they get no filter.
-ORACLE_KINDS = {"occupation": ["occupation"], "skill": ["skill", "tool"], "posting": None}
+ORACLE_KINDS = {"occupation": ["occupation"], "skill": ["skill", "tool"], "posting": None, "long_posting": None}
 QDRANT_LIMIT = 100  # Qdrant returns only the top N; a right card below that counts as "not found"
 
 

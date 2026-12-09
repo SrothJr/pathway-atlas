@@ -85,3 +85,12 @@
   0.70 -> 0.62, MRR 0.95 -> 0.65. Protocol slip: the dev choice was not written down before the v1 run; the
   decision rests on dev alone (no clear gain), and v1 was not used to tune the splitter. Candidate to re-test
   with long multi-line postings in gold v2 (one synthetic long posting suggests the split helps there).
+- 2026-12-09 PRE-REGISTERED (written before any long-posting search was run): split vs whole on long postings.
+  Sets: 8 long postings added to gold v0 (dev, type long_posting); gold v2 = new held-out set of 10 long postings.
+  Methods: A = whole-posting hybrid search; B = split + round robin (Lesson 10 compare.py); C = everything the
+  shipped analyze_job_requirements returns (occupations + matches + per-requirement matches).
+  Primary metric: equal-budget recall (B and C vs A at the same number of cards). Secondary: recall@10, MRR (B vs A).
+  Dev: bug fixes to the splitter allowed (wrong lines searched/set aside), no knob-chasing; code frozen before v2.
+  v2 measured once. Rule: if C beats A by >= 0.10 equal-budget recall on v2 (dev agreeing), Phase 5 gap analysis
+  uses the per-requirement breakdown as its main input. If B also has recall@10 >= A and MRR drop <= 0.05 on v2,
+  candidate: round-robin `matches` for postings with >= 6 requirements. Otherwise keep the current design.

@@ -1,0 +1,228 @@
+# Gold set v2: HELD-OUT TEST SET for LONG job postings. Same format as gold_v0.yaml.
+# SYNTHETIC: every posting was written by hand for this project (no real postings copied; company details invented).
+#
+# Purpose: test split-vs-whole retrieval on realistic long postings (Lesson 11). v0/v1 postings are 1-2 lines.
+# Role: test. Only MEASURE on it, once per pre-registered change (see docs/DECISIONS.md, 2026-12-09
+# "PRE-REGISTERED"). It was written before any long-posting search was run, including the dev ones in gold_v0.
+#
+# Relevance was judged from card titles BEFORE running any search on these postings.
+# Judging rule: a card is relevant if the posting explicitly asks for it (or it is the matching occupation) and a
+# careful human would be happy to see it. Optional field `lang: bn` marks Bangla/mixed postings (gloss above).
+version: 2
+created: 2026-12-09
+synthetic: true
+role: test
+cases:
+  - q: |
+      Full Stack Developer (MERN)
+      Responsibilities
+      • Build responsive web apps with React and TypeScript
+      • Develop backend services in Node.js and Express
+      • Design MongoDB schemas and write aggregation queries
+      • Write GraphQL and REST APIs
+      • Containerise services with Docker and deploy on AWS
+      • Write unit tests with Jest and take part in code reviews
+      Requirements
+      • BSc in CSE or equivalent
+      • 2-4 years of full stack experience
+      • Strong JavaScript (ES6+) fundamentals
+      • Git and GitHub workflow
+      • Experience with Redis is a plus
+      Benefits: Provident fund, health insurance, two festival bonuses
+    type: long_posting
+    relevant: ["esco:occupation:web developer", "onet:occupation:Web Developers", "onet:occupation:Software Developers",
+               "onet:tool:React", "onet:tool:TypeScript", "esco:skill:TypeScript", "onet:tool:Node.js",
+               "onet:tool:MongoDB", "onet:tool:GraphQL", "onet:tool:RESTful API", "onet:tool:Docker",
+               "onet:tool:Amazon Web Services AWS software", "onet:tool:JavaScript", "esco:skill:JavaScript",
+               "onet:tool:Git", "onet:tool:GitHub", "onet:tool:Redis", "esco:skill:conduct ICT code review",
+               "esco:skill:perform software unit testing", "esco:skill:maintain responsive design"]
+  - q: |
+      DevOps Engineer
+      About us: a Dhaka-based SaaS company serving clients in 15 countries.
+      Role
+      - Manage AWS infrastructure (EC2, VPC, RDS, S3) using Terraform
+      - Operate Kubernetes clusters and Helm charts
+      - Automate server configuration with Ansible
+      - Build CI/CD pipelines in GitLab CI and Jenkins
+      - Set up monitoring and alerting with Prometheus and Grafana
+      - Write automation scripts in Bash and Python
+      - Handle on-call incidents and write post-mortems
+      Must have
+      - 3+ years in DevOps/SRE
+      - Solid Linux administration
+      - AWS certification preferred
+      Nice to have
+      - Experience with Azure
+      Office time: 10am-7pm, 5 days a week
+    type: long_posting
+    relevant: ["esco:skill:DevOps", "onet:tool:Amazon Web Services AWS software",
+               "onet:tool:Amazon Elastic Compute Cloud EC2", "onet:tool:IBM Terraform", "onet:tool:Kubernetes",
+               "onet:tool:Ansible software", "esco:skill:Ansible", "onet:tool:GitLab", "onet:tool:Jenkins CI",
+               "esco:skill:Jenkins (tools for software configuration management)", "onet:tool:Prometheus",
+               "onet:tool:Grafana Labs Grafana Cloud", "onet:tool:Bash", "onet:tool:Python",
+               "esco:skill:Python (computer programming)", "onet:tool:Linux", "onet:tool:Microsoft Azure software",
+               "esco:skill:cloud technologies"]
+  - q: |
+      Senior Officer, Information Security (Bank)
+      Job responsibilities:
+      1. Develop and review information security policies in line with ISO 27001 and central bank ICT security guidelines
+      2. Perform vulnerability assessment with Nessus and Qualys and track remediation
+      3. Coordinate penetration testing using Burp Suite, Nmap and Metasploit
+      4. Review firewall rules and access control on core banking systems
+      5. Monitor security alerts and lead incident response
+      6. Manage user access reviews in Active Directory
+      7. Conduct security awareness training for employees
+      Educational requirements: B.Sc/M.Sc in CSE/EEE/IT. CISSP, CISA or CEH certification preferred.
+      Experience: 4-6 years in information security, preferably in banking.
+      Age: maximum 35 years.
+    type: long_posting
+    relevant: ["onet:occupation:Information Security Analysts", "esco:occupation:ICT security administrator",
+               "esco:occupation:ICT security manager", "esco:occupation:ICT security consultant",
+               "esco:skill:define security policies", "esco:skill:apply information security policies",
+               "esco:skill:ICT security standards", "esco:skill:perform security vulnerability assessments",
+               "onet:tool:Tenable Nessus", "esco:skill:Nessus", "onet:tool:Qualys Cloud Platform",
+               "onet:tool:Portswigger BurP Suite", "onet:tool:Nmap", "onet:tool:Metasploit",
+               "esco:skill:penetration testing tool", "esco:skill:define firewall rules", "onet:tool:Firewall software",
+               "esco:skill:use access control software", "onet:tool:Microsoft Active Directory"]
+  - q: |
+      Database Administrator (PostgreSQL/MySQL)
+      Responsibilities:
+      - Install, configure and upgrade PostgreSQL and MySQL databases on Linux
+      - Design and test backup and recovery procedures
+      - Tune slow queries and indexes; monitor database performance
+      - Set up replication and high availability
+      - Manage database users, roles and security
+      - Migrate data from legacy systems
+      - Write Bash scripts to automate maintenance
+      Requirements:
+      - Graduate in CSE
+      - 3 years experience as DBA
+      - Oracle experience is an added advantage
+      Deadline: 30 January
+    type: long_posting
+    relevant: ["esco:occupation:database administrator", "onet:occupation:Database Administrators", "onet:tool:PostgreSQL",
+               "esco:skill:PostgreSQL", "onet:tool:MySQL", "esco:skill:MySQL", "onet:tool:Linux",
+               "esco:skill:design database backup specifications", "esco:skill:perform backups",
+               "esco:skill:maintain database performance", "esco:skill:maintain database security",
+               "esco:skill:migrate existing data", "onet:tool:Bash", "onet:tool:Oracle Database",
+               "esco:skill:Oracle Relational Database", "esco:skill:manage database"]
+  - q: |
+      Backend Engineer (Golang)
+      You will join the payments team of a fast-growing fintech.
+      Responsibilities
+      - Design and build high-throughput microservices in Go
+      - Store data in PostgreSQL and cache with Redis
+      - Publish and consume events through Apache Kafka
+      - Expose APIs over REST and GraphQL
+      - Deploy services with Docker and Kubernetes
+      - Write clear technical documentation and participate in design reviews
+      Requirements
+      - 3+ years of backend development experience
+      - Strong understanding of concurrency and distributed systems
+      - Bachelor's in Computer Science
+      Compensation: BDT 150k-250k per month
+    type: long_posting
+    relevant: ["onet:occupation:Software Developers", "esco:occupation:software developer", "onet:tool:Go",
+               "onet:tool:PostgreSQL", "esco:skill:PostgreSQL", "onet:tool:Redis", "onet:tool:Apache Kafka",
+               "onet:tool:RESTful API", "onet:tool:GraphQL", "onet:tool:Docker", "onet:tool:Kubernetes",
+               "esco:skill:provide technical documentation", "esco:skill:use concurrent programming",
+               "esco:skill:distributed computing"]
+  - q: |
+      AI Engineer (LLM Applications)
+      Job summary: Build AI features such as chatbots and document search for our enterprise clients.
+      Key responsibilities:
+      * Develop LLM-based applications with Python, LangChain and Hugging Face models
+      * Build retrieval pipelines with vector databases
+      * Fine-tune and evaluate models with PyTorch
+      * Train classic ML models with scikit-learn for tabular data
+      * Apply natural language processing techniques to Bangla and English text
+      * Deploy models as APIs and track experiments
+      Qualifications:
+      * BSc/MSc in CSE, EEE or Mathematics
+      * 1-3 years experience in machine learning
+      * Published research is a plus
+    type: long_posting
+    relevant: ["esco:occupation:data scientist", "onet:tool:Python", "esco:skill:Python (computer programming)",
+               "onet:tool:LangChain", "onet:tool:Hugging Face", "onet:tool:Vector database software",
+               "onet:tool:PyTorch", "onet:tool:Scikit-learn", "esco:skill:natural language processing",
+               "esco:skill:utilise machine learning", "esco:skill:principles of artificial intelligence"]
+  - q: |
+      Business Intelligence Analyst
+      Responsibilities
+      - Build and maintain Power BI dashboards and reports for sales and finance
+      - Develop ETL packages in SQL Server Integration Services (SSIS)
+      - Create paginated reports with SSRS
+      - Write complex T-SQL queries and stored procedures
+      - Maintain the data warehouse and star schema models
+      - Present insights to senior management and gather reporting requirements from stakeholders
+      Requirements
+      - BBA/MBA in MIS or BSc in CSE
+      - 2+ years in BI or reporting
+      - Advanced Excel skills
+    type: long_posting
+    relevant: ["esco:occupation:data analyst", "onet:occupation:Data Warehousing Specialists",
+               "onet:tool:Microsoft Power BI", "onet:tool:Microsoft SQL Server Integration Services SSIS",
+               "esco:skill:SQL Server Integration Services", "onet:tool:Microsoft SQL Server Reporting Services SSRS",
+               "onet:tool:Transact-SQL", "onet:tool:Microsoft SQL Server", "esco:skill:SQL Server",
+               "esco:skill:data warehouse", "esco:skill:business intelligence", "esco:skill:communicate analytical insights",
+               "esco:skill:analyse business requirements", "onet:tool:Microsoft Excel",
+               "esco:skill:data extraction, transformation and loading tools", "esco:skill:develop reporting software"]
+  - q: >-
+      Web Developer (WordPress) for a digital marketing agency in Chattogram. You will build and maintain client
+      websites on WordPress, customise themes and plugins in PHP, and write clean HTML, CSS and JavaScript (jQuery)
+      for responsive pages. You will also improve page speed, apply on-page SEO, set up Google Analytics tracking,
+      and manage hosting, domains and email accounts through cPanel. Requirements: at least 1 year of WordPress
+      experience, a portfolio of live websites, and basic Photoshop skills for editing images. Freshers with good
+      portfolios are encouraged to apply. Salary: 25,000-40,000 BDT.
+    type: long_posting
+    relevant: ["esco:occupation:web developer", "onet:occupation:Web Developers", "esco:occupation:webmaster",
+               "onet:tool:WordPress", "onet:tool:PHP", "esco:skill:PHP", "onet:tool:Hypertext markup language HTML",
+               "onet:tool:Cascading style sheets CSS", "esco:skill:CSS", "onet:tool:JavaScript", "esco:skill:JavaScript",
+               "onet:tool:jQuery", "esco:skill:maintain responsive design", "esco:skill:conduct search engine optimisation",
+               "onet:tool:Google Analytics", "esco:skill:manage email hosting service", "onet:tool:Adobe Photoshop",
+               "esco:skill:Adobe Photoshop", "onet:tool:Content management systems CMS"]
+  - q: |
+      IT Project Manager
+      Responsibilities:
+      - Plan and deliver software projects using Agile/Scrum
+      - Run sprint planning, daily stand-ups and retrospectives
+      - Track tasks in JIRA and keep documentation in Confluence
+      - Prepare project schedules in Microsoft Project and manage budgets
+      - Identify risks and manage scope changes with clients
+      - Report progress to stakeholders and senior management
+      Requirements:
+      - 5+ years in software industry, at least 2 as project manager
+      - PMP or Scrum Master certification preferred
+      - Excellent English communication
+      - MBA is an added advantage
+    type: long_posting
+    relevant: ["onet:occupation:Information Technology Project Managers", "esco:skill:ICT project management",
+               "esco:skill:manage ICT project", "esco:skill:Agile project management", "esco:skill:Agile development",
+               "onet:tool:Atlassian JIRA", "onet:tool:Atlassian Confluence", "onet:tool:Microsoft Project",
+               "esco:skill:manage budgets", "esco:skill:perform risk analysis", "esco:skill:perform project management",
+               "esco:skill:project management", "esco:skill:present reports", "esco:skill:manage schedule of tasks"]
+  # Gloss: Recruitment notice. Post: Computer Operator cum IT Support, a private hospital in Rajshahi. Duties:
+  # 1. letters, reports, presentations in MS Word, Excel, PowerPoint; 2. Bangla (Bijoy/Avro) and English typing,
+  # at least 30 words per minute; 3. fix small problems with computers, printers, scanners; 4. look after LAN and
+  # internet connection; 5. keep files in email and Google Drive. Requirements: graduate, computer course
+  # certificate required. Experience 1-2 years. Age 22-32.
+  - q: |
+      নিয়োগ বিজ্ঞপ্তি
+      পদের নাম: কম্পিউটার অপারেটর কাম আইটি সাপোর্ট
+      প্রতিষ্ঠান: একটি বেসরকারি হাসপাতাল, রাজশাহী
+      কাজের বিবরণ:
+      ১. MS Word, Excel ও PowerPoint-এ চিঠি, রিপোর্ট ও প্রেজেন্টেশন তৈরি
+      ২. বাংলা (বিজয়/অভ্র) ও ইংরেজি টাইপিং, মিনিটে কমপক্ষে ৩০ শব্দ
+      ৩. কম্পিউটার, প্রিন্টার ও স্ক্যানারের ছোটখাটো সমস্যা সমাধান
+      ৪. LAN ও ইন্টারনেট সংযোগ দেখাশোনা
+      ৫. ইমেইল ও Google Drive-এ ফাইল সংরক্ষণ
+      যোগ্যতা: স্নাতক পাস, কম্পিউটার কোর্স সার্টিফিকেট আবশ্যক
+      অভিজ্ঞতা: ১-২ বছর
+      বয়স: ২২-৩২ বছর
+    type: long_posting
+    lang: bn
+    relevant: ["onet:occupation:Computer User Support Specialists", "esco:occupation:ICT technician",
+               "onet:tool:Microsoft Word", "onet:tool:Microsoft Excel", "onet:tool:Microsoft PowerPoint",
+               "onet:tool:Microsoft Office software", "esco:skill:perform ICT troubleshooting",
+               "esco:skill:repair ICT devices", "esco:skill:maintain information network hardware",
+               "esco:skill:provide ICT support", "onet:tool:Google Workspace software", "esco:skill:have computer literacy"]

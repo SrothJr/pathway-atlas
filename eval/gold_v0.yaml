@@ -16,6 +16,9 @@ synthetic: true
 #   2026-12-09 v0   28 cases. After the first run, 3 answers a human would accept were added (SQL: operate
 #                   relational database management system; AWS: CloudFormation; PHP posting: GitHub).
 #                   Rule: only add answers that are right regardless of which model surfaced them.
+#   2026-12-09 v0.1 +8 long postings (type long_posting, 10-20 lines, BD-style sections, degree/salary lines),
+#                   written for the Lesson 11 split-vs-whole test. Relevance judged from card titles before any
+#                   search. Old cases unchanged, so per-type numbers for skill/occupation/posting are comparable.
 cases:
   # --- single skill / tool lookups ---------------------------------------------------------------
   - q: "Must be comfortable with Git and pull requests."
@@ -131,3 +134,188 @@ cases:
     relevant: ["esco:occupation:ICT technician", "esco:occupation:ICT help desk agent", "esco:skill:perform ICT troubleshooting",
                "onet:occupation:Computer User Support Specialists", "onet:occupation:Computer Network Support Specialists",
                "esco:skill:troubleshoot", "esco:skill:handle helpdesk problems"]
+
+  # --- long postings (type long_posting), dev ------------------------------------------------------
+  - q: |
+      .NET Developer (Mid Level)
+      Job Responsibilities
+      - Develop and maintain web applications and REST APIs using C# and ASP.NET Core
+      - Write efficient T-SQL queries, stored procedures and views in Microsoft SQL Server
+      - Use LINQ and Entity Framework for data access
+      - Manage code in Git and work with Azure DevOps pipelines
+      - Participate in code reviews and fix production bugs
+      Educational Requirements
+      - B.Sc in Computer Science & Engineering from a reputed university
+      Experience Requirements
+      - 3 to 5 years
+      Additional Requirements
+      - Good knowledge of object-oriented programming and design patterns
+      - Familiarity with Visual Studio
+      - Able to work under pressure
+      Salary: Tk 60,000 - 90,000 (monthly). Benefits: festival bonus 2, lunch facility.
+    type: long_posting
+    relevant: ["esco:skill:C#", "onet:tool:C#", "esco:skill:ASP.NET", "onet:tool:Microsoft ASP.NET",
+               "onet:tool:Microsoft .NET Framework", "onet:tool:Transact-SQL", "onet:tool:Microsoft SQL Server",
+               "esco:skill:SQL Server", "esco:skill:LINQ", "onet:tool:Git", "onet:tool:Microsoft Azure DevOps Services",
+               "onet:tool:RESTful API", "esco:skill:conduct ICT code review", "esco:skill:debug software",
+               "esco:skill:use object-oriented programming", "esco:skill:use software design patterns",
+               "onet:tool:Microsoft Visual Studio", "esco:skill:Visual Studio .NET",
+               "esco:occupation:software developer", "onet:occupation:Software Developers"]
+  - q: |
+      System Administrator
+      We are looking for a System Administrator to manage the IT infrastructure of our head office and 12 branches.
+
+      Key responsibilities:
+      1. Administer Windows Server and Active Directory (users, groups, group policy)
+      2. Maintain Linux servers (Ubuntu, Red Hat) and write Bash or PowerShell scripts to automate routine tasks
+      3. Manage virtual machines on VMware or Hyper-V
+      4. Plan and run daily backups and test restore procedures
+      5. Configure firewall rules and VPN access for branch offices
+      6. Monitor server performance and resolve incidents within SLA
+      7. Maintain documentation of systems and network diagrams
+
+      Requirements:
+      * Bachelor's degree in CSE/EEE
+      * Minimum 3 years of experience in system administration
+      * MCSA or RHCSA certification will be an added advantage
+      * Must be willing to travel to branches
+      Application deadline: 15 January
+    type: long_posting
+    relevant: ["esco:occupation:ICT system administrator", "onet:occupation:Network and Computer Systems Administrators",
+               "onet:tool:Microsoft Windows Server", "onet:tool:Microsoft Active Directory", "onet:tool:Linux",
+               "onet:tool:Red Hat Enterprise Linux", "onet:tool:Bash", "onet:tool:Microsoft PowerShell",
+               "esco:skill:manage ICT virtualisation machines", "esco:skill:perform backups",
+               "esco:skill:system backup best practice", "esco:skill:define firewall rules", "onet:tool:Firewall software",
+               "esco:skill:monitor system performance", "esco:skill:administer ICT system",
+               "esco:skill:provide technical documentation", "esco:skill:use scripting programming"]
+  - q: |
+      Data Engineer
+      About the role: You will build and run the data platform that powers reporting for our e-commerce business.
+      What you will do
+      • Design and maintain batch and streaming data pipelines (ETL/ELT)
+      • Process large datasets with Apache Spark (PySpark) and schedule jobs with Apache Airflow
+      • Ingest event streams from Apache Kafka
+      • Model data in our cloud data warehouse (Snowflake) and optimise SQL queries
+      • Ensure data quality with automated checks and monitoring
+      • Work with analysts to understand reporting needs
+      What we are looking for
+      • Strong Python and SQL
+      • Experience with AWS (S3, EC2, Redshift) is a plus
+      • Understanding of data modelling and data warehousing concepts
+      • 2+ years in a data engineering role
+      • Graduate in CSE, Statistics or a related subject
+      We offer: competitive salary, yearly increment, hybrid work (3 days office).
+    type: long_posting
+    relevant: ["onet:tool:Apache Spark", "onet:tool:PySpark", "onet:tool:Apache Airflow", "onet:tool:Apache Kafka",
+               "onet:tool:Snowflake", "onet:tool:Structured query language SQL", "onet:tool:Python",
+               "esco:skill:Python (computer programming)", "onet:tool:Amazon Web Services AWS software",
+               "onet:tool:Amazon Elastic Compute Cloud EC2", "onet:tool:Amazon Redshift",
+               "esco:skill:data extraction, transformation and loading tools", "esco:skill:create data models",
+               "esco:skill:data warehouse", "esco:skill:implement data warehousing techniques",
+               "esco:skill:implement data quality processes", "onet:occupation:Data Warehousing Specialists"]
+  - q: |
+      SQA Engineer (Automation)
+      Responsibilities:
+      - Write test plans and test cases from user stories
+      - Build and maintain automated UI tests using Selenium WebDriver with Java and TestNG
+      - Automate mobile app testing with Appium
+      - Test REST APIs with Postman and REST Assured
+      - Run load and performance tests with Apache JMeter
+      - Log, track and verify defects in JIRA
+      - Integrate test suites into the Jenkins CI pipeline
+      Requirements:
+      - B.Sc. in CSE
+      - 2 years experience in software testing
+      - ISTQB certification preferred
+      - Good analytical and communication skills
+    type: long_posting
+    relevant: ["onet:occupation:Software Quality Assurance Analysts and Testers", "esco:occupation:software tester",
+               "esco:occupation:ICT test analyst", "onet:tool:Selenium", "onet:tool:Oracle Java",
+               "esco:skill:Java (computer programming)", "onet:tool:TestNG", "onet:tool:Appium", "onet:tool:Postman",
+               "onet:tool:REST Assured", "onet:tool:Apache JMeter", "onet:tool:Atlassian JIRA", "onet:tool:Jenkins CI",
+               "esco:skill:plan software testing", "esco:skill:develop ICT test suite",
+               "esco:skill:develop automated software tests", "esco:skill:tools for ICT test automation",
+               "esco:skill:report test findings"]
+  - q: |
+      UI/UX Designer
+      We need a creative UI/UX Designer for our fintech mobile app.
+      Responsibilities
+      - Conduct user research and interviews to understand customer needs
+      - Create user flows, wireframes and interactive prototypes in Figma
+      - Design clean user interfaces for Android and iOS following platform guidelines
+      - Prepare marketing graphics using Adobe Photoshop and Illustrator
+      - Run usability testing sessions and improve designs from feedback
+      - Hand off designs to developers and maintain a design system
+      Requirements
+      - Portfolio is a must
+      - 1-3 years experience; freshers with strong portfolio can apply
+      - Basic HTML and CSS knowledge is a plus
+      Working hours: 9am-6pm, Sunday-Thursday.
+    type: long_posting
+    relevant: ["esco:occupation:user interface designer", "esco:occupation:user experience analyst",
+               "onet:occupation:Web and Digital Interface Designers", "onet:tool:Figma", "onet:tool:Adobe Photoshop",
+               "esco:skill:Adobe Photoshop", "onet:tool:Adobe Illustrator", "esco:skill:Adobe Illustrator",
+               "esco:skill:create website wireframe", "esco:skill:create prototype of user experience solutions",
+               "esco:skill:design user interface", "esco:skill:execute ICT user research activities",
+               "esco:skill:measure software usability", "onet:tool:Hypertext markup language HTML",
+               "onet:tool:Cascading style sheets CSS", "esco:skill:CSS"]
+  - q: |
+      iOS Developer
+      Job Context: Our team is building a ride-sharing app used across Bangladesh.
+      Job Responsibilities:
+      1) Develop native iOS applications in Swift using Xcode
+      2) Integrate RESTful APIs and handle JSON data
+      3) Use Core Data or local storage for offline mode
+      4) Write unit tests and fix crashes reported in production
+      5) Publish releases to the App Store and manage version control with Git
+      Employment Status: Full-time
+      Educational Requirements: Bachelor of Science (BSc) in Computer Science
+      Experience Requirements: At least 2 years
+      Additional Requirements: Knowledge of Objective-C is an advantage. Experience with Google Maps SDK preferred.
+      Job Location: Dhaka (Gulshan)
+    type: long_posting
+    relevant: ["esco:occupation:mobile application developer", "onet:occupation:Software Developers", "onet:tool:Swift",
+               "esco:skill:Swift (computer programming)", "esco:skill:Xcode", "onet:tool:Apple iOS", "esco:skill:iOS",
+               "onet:tool:RESTful API", "onet:tool:JavaScript Object Notation JSON",
+               "esco:skill:perform software unit testing", "onet:tool:Git", "esco:skill:Objective-C",
+               "esco:skill:mobile device software frameworks"]
+  - q: >-
+      Hardware & Network Support Engineer, garments group (Gazipur factory). The candidate will provide day-to-day
+      IT support to around 400 users across the factory and office. He or she will install, repair and troubleshoot
+      desktop computers, laptops and printers, set up Windows and Microsoft Office, and maintain the LAN and Wi-Fi
+      network including switches and access points. The engineer will also look after the CCTV system and the PABX
+      telephone system, keep an inventory of IT equipment, and record every support request in the ticketing
+      system. Candidates should have a diploma or BSc in CSE/EEE, 2-4 years of experience in a similar role, and
+      must be ready to work in shifts. Salary negotiable; accommodation provided for the right candidate.
+    type: long_posting
+    relevant: ["esco:occupation:ICT technician", "onet:occupation:Computer User Support Specialists",
+               "onet:occupation:Computer Network Support Specialists", "esco:occupation:ICT help desk agent",
+               "esco:skill:perform ICT troubleshooting", "esco:skill:repair ICT devices", "esco:skill:provide ICT support",
+               "onet:tool:Microsoft Windows", "onet:tool:Microsoft Office software",
+               "esco:skill:maintain information network hardware", "esco:skill:ICT networking hardware",
+               "esco:skill:manage closed-circuit television system", "esco:skill:operate private branch exchange",
+               "esco:skill:use ICT ticketing system", "esco:skill:support ICT system users"]
+  # Gloss: MIS Executive at a textile group. Duties: collect and check daily production/sales data in Excel; monthly
+  # reports with pivot tables and VLOOKUP; Power BI dashboards; SQL queries to pull data from the ERP database;
+  # present reports to management. Requirements: graduate in any subject (BBA/CSE preferred), 2-3 years
+  # experience, Bangla and English typing. Salary negotiable.
+  - q: |
+      পদের নাম: MIS Executive
+      প্রতিষ্ঠান: একটি স্বনামধন্য টেক্সটাইল গ্রুপ
+      দায়িত্বসমূহ:
+      - প্রতিদিনের উৎপাদন ও বিক্রয় ডেটা Excel-এ সংগ্রহ ও যাচাই করা
+      - Pivot table, VLOOKUP ব্যবহার করে মাসিক রিপোর্ট তৈরি করা
+      - Power BI দিয়ে ড্যাশবোর্ড বানানো
+      - SQL query লিখে ERP ডেটাবেস থেকে তথ্য বের করা
+      - ম্যানেজমেন্টের কাছে রিপোর্ট উপস্থাপন করা
+      যোগ্যতা:
+      - যেকোনো বিষয়ে স্নাতক (BBA/CSE অগ্রাধিকার)
+      - ২-৩ বছরের অভিজ্ঞতা
+      - বাংলা ও ইংরেজি টাইপিংয়ে দক্ষ
+      বেতন: আলোচনা সাপেক্ষে
+    type: long_posting
+    lang: bn
+    relevant: ["esco:occupation:data analyst", "onet:tool:Microsoft Excel", "onet:tool:Microsoft Power BI",
+               "onet:tool:Structured query language SQL", "esco:skill:present reports",
+               "esco:skill:deliver visual presentation of data", "esco:skill:perform data analysis",
+               "esco:skill:query languages", "esco:skill:business intelligence"]
