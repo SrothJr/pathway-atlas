@@ -11,3 +11,4 @@ Short explainers written as we learn (embeddings, chunking, hybrid search, MCP, 
 - [../lessons/13-compare-occupations/README.md](../lessons/13-compare-occupations/README.md): coverage by exact match, link confidence, Job Zones, precision over recall.
 - [../lessons/14-http/README.md](../lessons/14-http/README.md): Streamable HTTP, stateless, loopback, DNS rebinding, atomic writes.
 - [../lessons/15-prerequisites/README.md](../lessons/15-prerequisites/README.md): prerequisite graphs, DAG, topological sort, edge types, which open edges exist.
+- [../lessons/16-graph-store/README.md](../lessons/16-graph-store/README.md): SQLite edge table, constraints, atomic build, cycle and id checks.

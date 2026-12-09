@@ -13,6 +13,10 @@ def main() -> None:
     fetch = sub.add_parser("fetch", help="download a source into data/raw/ (gitignored)")
     fetch.add_argument("source", choices=["onet", "esco"])
     sub.add_parser("build-cards", help="turn data/raw/ into data/processed/cards.jsonl (gitignored)")
+    sub.add_parser("build-graph", help="build the prerequisite graph data/processed/graph.sqlite (gitignored)")
+    gs = sub.add_parser("graph-show", help="print graph edges with titles (for review)")
+    gs.add_argument("--source", choices=["hand-written", "esco", "onet"])
+    gs.add_argument("--contains", help="only lines containing this text (case-insensitive)")
     ev = sub.add_parser("eval-retrieval", help="score dense retrieval against a gold set")
     ev.add_argument("-m", "--model", action="append", help="embedding model (repeatable); default: all known")
     ev.add_argument("--gold", type=Path, default=Path("eval/gold_v0.yaml"))
@@ -90,6 +94,19 @@ def main() -> None:
             hits = [{**h, "score": h["rerank_score"]} for h in rerank(args.query, hits, args.rerank)]
         for h in hits[: args.k]:
             print(f"{h['score']:.3f}  {h['kind']:10} {h['title']}  [{h['source_id']}] {h['url']}")
+        return
+
+    if args.command == "build-graph":
+        from pathway_atlas.graph import build
+
+        for k, v in build(CARDS, RAW_DIR).items():
+            print(f"  {k}: {v}")
+        return
+
+    if args.command == "graph-show":
+        from pathway_atlas.graph import show
+
+        print("\n".join(show(CARDS, args.source, args.contains)))
         return
 
     if args.command == "build-cards":

@@ -1,5 +1,21 @@
 # Status log (newest first)
 
+## Session 6b (2026-12-10): prerequisite graph store
+Done:
+- Lesson 16 (docs/lessons/16-graph-store/): SQLite terms, toy_sqlite.py (constraints, recursive query; constraints
+  can't see cycles), try_bad_edges.py (7 broken inputs, all rejected, no file written).
+- `src/pathway_atlas/graph.py` + CLI `build-graph`, `graph-show [--source] [--contains]`. Output
+  data/processed/graph.sqlite (gitignored). Atomic build (tmp file + rename, tmp removed on failure).
+- Edges: 32 hand-written core (data/graph/prerequisites.yaml), 30 of 49 ESCO "needs" kept
+  (data/graph/esco_needs_review.yaml; ESCO #20/#42 are a real 2-cycle, dropped), 63 O*NET stepping stones (rule).
+- Both YAML files are `reviewed_by: claude-draft`: owner to review (`graph-show --source hand-written|esco`).
+Next (new session):
+- Owner reviews the two edge files (set reviewed_by: owner); answers Lesson 15-16 check questions.
+- `check_prerequisites` MCP tool: link target + known skills (twins via prep.py), walk prerequisites, return
+  missing ones in order (topological), with source/confidence/reviewed_by per edge; job-level stepping stones.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 6 (2026-12-10): Phase 4 started, prerequisite concepts + edge survey
 Done:
 - Lesson 15 (docs/lessons/15-prerequisites/): graph, directed edge, edge types (prerequisite vs is-a vs related),

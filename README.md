@@ -22,6 +22,7 @@ Needs WSL/Linux, [uv](https://docs.astral.sh/uv/), Docker, and Ollama with `bge-
 ```bash
 uv run pathway-atlas fetch esco && uv run pathway-atlas fetch onet   # downloads into data/raw/ (not committed)
 uv run pathway-atlas build-cards                                     # -> data/processed/cards.jsonl
+uv run pathway-atlas build-graph                                     # -> data/processed/graph.sqlite (prerequisites)
 docker compose up -d                                                 # Qdrant on localhost:6333
 uv run pathway-atlas index                                           # dense + BM25 vectors into Qdrant
 uv run pathway-atlas search "Linux command line" --kind tool

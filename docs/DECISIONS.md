@@ -123,3 +123,8 @@
   `hand-written`. Never: broaderSkill / optional / related turned into prerequisites. (4) AI-proposed edges are
   acceptable in principle to the owner if a human approves each one and it stays labeled AI-generated; deferred
   to a later step (generated offline only, never inside an MCP tool).
+- 2026-12-10 Graph store (Lesson 16): SQLite file data/processed/graph.sqlite (gitignored, derived), one `edges`
+  table (before_id, after_id, type prerequisite|stepping_stone, source, confidence, reason, reviewed_by). Our edge
+  files are committed: data/graph/prerequisites.yaml (hand-written) and data/graph/esco_needs_review.yaml (card ids
+  + our keep/drop review, no ESCO text). O*NET stepping stones are computed by rule (related + higher Job Zone).
+  Build fails, writing nothing, on cycles, unknown ids, duplicates, missing reasons, occupation prerequisites.

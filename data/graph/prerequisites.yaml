@@ -1,0 +1,78 @@
+# Hand-written prerequisite edges for core ICT skills. OUR OWN WORK (not from any third-party source).
+# Labeled source=hand-written in the graph. Each edge: learn `before` first, then `after`.
+# confidence: high = almost every course teaches it in this order; medium = usual order, but people do skip it.
+# Ids are card ids from data/processed/cards.jsonl (check with `uv run pathway-atlas graph-show --source hand-written`).
+# A prerequisite here means "helps a lot to know first", not "impossible without".
+# reviewed_by: claude-draft until the owner approves; then owner.
+reviewed_by: claude-draft
+edges:
+  # programming basics -> first languages
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:python, confidence: high,
+     reason: "general programming ideas (variables, loops, functions) are taught first or alongside a first language"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:javascript, confidence: high,
+     reason: "same: programming basics before or with a first language"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:oracle-java, confidence: high,
+     reason: "same: programming basics before or with a first language"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:c-sharp, confidence: high,
+     reason: "same: programming basics before or with a first language"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:c-plus-plus, confidence: high,
+     reason: "same: programming basics before or with a first language"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:php, confidence: high,
+     reason: "same: programming basics before or with a first language"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: "esco:skill:5be3d306-6cf1-4b49-aa1d-01651dd4ba4c",
+     confidence: medium, reason: "object-oriented modelling assumes you can already write programs"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:selenium, confidence: medium,
+     reason: "Selenium tests are written in a programming language"}
+  # web front end
+  - {before: onet:tool:hypertext-markup-language-html, after: onet:tool:cascading-style-sheets-css, confidence: high,
+     reason: "CSS styles HTML elements, so HTML comes first"}
+  - {before: onet:tool:javascript, after: onet:tool:typescript, confidence: high,
+     reason: "TypeScript is JavaScript with types; JavaScript first"}
+  - {before: onet:tool:javascript, after: onet:tool:jquery, confidence: high,
+     reason: "jQuery is a JavaScript library"}
+  - {before: onet:tool:hypertext-markup-language-html, after: onet:tool:jquery, confidence: medium,
+     reason: "jQuery mostly changes HTML pages"}
+  - {before: onet:tool:javascript, after: onet:tool:react, confidence: high,
+     reason: "React is a JavaScript library"}
+  - {before: onet:tool:hypertext-markup-language-html, after: onet:tool:react, confidence: high,
+     reason: "React components produce HTML"}
+  - {before: onet:tool:cascading-style-sheets-css, after: onet:tool:react, confidence: medium,
+     reason: "styling React apps uses CSS"}
+  - {before: onet:tool:javascript, after: onet:tool:node-js, confidence: high,
+     reason: "Node.js runs JavaScript on a server"}
+  # back end frameworks
+  - {before: onet:tool:python, after: onet:tool:django, confidence: high,
+     reason: "Django is a Python web framework"}
+  - {before: onet:tool:structured-query-language-sql, after: onet:tool:django, confidence: medium,
+     reason: "Django apps use a database; knowing SQL helps understand its ORM"}
+  - {before: onet:tool:hypertext-markup-language-html, after: onet:tool:django, confidence: medium,
+     reason: "Django templates produce HTML"}
+  - {before: onet:tool:oracle-java, after: onet:tool:spring-framework, confidence: high,
+     reason: "Spring is a Java framework"}
+  - {before: onet:tool:oracle-java, after: onet:tool:spring-boot, confidence: high,
+     reason: "Spring Boot is a Java framework"}
+  - {before: onet:tool:oracle-java, after: onet:tool:oracle-java-2-platform-enterprise-edition-j2ee, confidence: high,
+     reason: "Java EE builds on core Java"}
+  - {before: onet:tool:oracle-java, after: onet:tool:junit, confidence: high,
+     reason: "JUnit tests Java code"}
+  # databases
+  - {before: onet:tool:structured-query-language-sql, after: onet:tool:mysql, confidence: high,
+     reason: "MySQL is used through SQL"}
+  - {before: onet:tool:structured-query-language-sql, after: onet:tool:postgresql, confidence: high,
+     reason: "PostgreSQL is used through SQL"}
+  - {before: "esco:skill:ab1e97ed-2319-4293-a8b7-072d2648822f", after: onet:tool:mongodb, confidence: medium,
+     reason: "general database ideas (records, indexes, queries) help before a specific NoSQL database"}
+  # operating system, shell, containers
+  - {before: onet:tool:linux, after: onet:tool:bash, confidence: high,
+     reason: "Bash is the usual Linux command shell; basic Linux use comes first"}
+  - {before: onet:tool:linux, after: onet:tool:shell-script, confidence: high,
+     reason: "shell scripts automate Linux commands"}
+  - {before: onet:tool:linux, after: onet:tool:docker, confidence: medium,
+     reason: "containers are Linux processes; Docker is much easier with Linux basics"}
+  - {before: onet:tool:docker, after: onet:tool:kubernetes, confidence: high,
+     reason: "Kubernetes runs and manages containers"}
+  # version control
+  - {before: onet:tool:git, after: onet:tool:github, confidence: high,
+     reason: "GitHub hosts Git repositories"}
+  - {before: onet:tool:git, after: onet:tool:gitlab, confidence: high,
+     reason: "GitLab hosts Git repositories"}

@@ -1,0 +1,302 @@
+# ESCO hasEssentialSkill edges (skill A needs skill B) inside our slice, reviewed as prerequisites.
+# Generated list of card ids + OUR review (decision, kind, note in our own words). No ESCO text stored here;
+# titles are shown by `uv run pathway-atlas graph-show --source esco`.
+# decision: keep = loaded as a prerequisite edge (before -> after); drop = not loaded.
+# kind: learn_first | step_of | part_of | topic | related | reverse  (see docs/lessons/16-graph-store/)
+# reviewed_by: claude-draft until the owner approves; then owner.
+reviewed_by: claude-draft
+edges:
+  - n: 1
+    before: esco:skill:d6c29154-9cc1-48a4-a2de-3d1d0d7f0831
+    after: esco:skill:0dcbf7c5-bedf-4485-b16b-23df54443864
+    decision: drop
+    kind: topic
+    note: a strategy is not needed before writing content
+  - n: 2
+    before: esco:skill:0ab03c6c-281b-48f4-83e0-10eeb27a1bae
+    after: esco:skill:2164e860-7f20-48bc-b98c-5d9f8a561550
+    decision: keep
+    kind: learn_first
+    note: know the tools before designing a network
+  - n: 3
+    before: esco:skill:d6e3395b-5ab6-4fba-969a-3df634e904c5
+    after: esco:skill:2164e860-7f20-48bc-b98c-5d9f8a561550
+    decision: keep
+    kind: learn_first
+    note: cable limits are basic knowledge for network design
+  - n: 4
+    before: esco:skill:6fa1c2c0-a012-4ca0-9642-e01569ba322c
+    after: esco:skill:2857540c-180b-4208-9127-e94a01871966
+    decision: keep
+    kind: learn_first
+    note: integration knowledge comes before aligning software with architectures
+  - n: 5
+    before: esco:skill:c453cf81-6197-428e-84c6-70c773b63f27
+    after: esco:skill:2857540c-180b-4208-9127-e94a01871966
+    decision: keep
+    kind: learn_first
+    note: architecture frameworks are the base for alignment work
+  - n: 6
+    before: esco:skill:5898d99a-62a4-4e10-a2e3-0d815ce44248
+    after: esco:skill:2a3a96a3-709e-4d60-81f6-d247d6933f13
+    decision: drop
+    kind: part_of
+    note: counter-measures are part of managing security, learned together
+  - n: 7
+    before: esco:skill:d6c29154-9cc1-48a4-a2de-3d1d0d7f0831
+    after: esco:skill:37a438f3-e28c-4e32-83c5-299f047c1dc9
+    decision: drop
+    kind: topic
+    note: strategy is a topic, not a first step for content tools
+  - n: 8
+    before: esco:skill:22b8039c-c890-4610-9228-5527e3b98f12
+    after: esco:skill:3be6b84a-fa78-42b9-a8df-150cdb40b9d7
+    decision: drop
+    kind: reverse
+    note: setting QA objectives applies a quality policy, so the order is backwards
+  - n: 9
+    before: esco:skill:e043aeeb-78f5-4049-afbf-12bba52225bc
+    after: esco:skill:3fb8b724-1d52-4d11-b8b8-1776f558d1f0
+    decision: keep
+    kind: learn_first
+    note: know hardware architectures before planning hardware placement
+  - n: 10
+    before: esco:skill:ed3f3dba-3a35-4ed5-b113-67f4d10ef4c8
+    after: esco:skill:485cdafb-3c7f-4104-ab1c-773e6131a39a
+    decision: keep
+    kind: learn_first
+    note: research methods come before doing research
+  - n: 11
+    before: esco:skill:3ff589b7-68df-4ea5-ae41-b395bdb2378f
+    after: esco:skill:69cfc5ed-6569-4aca-a4cc-fd782ba51d9c
+    decision: keep
+    kind: learn_first
+    note: security standards are the base for risk management
+  - n: 12
+    before: esco:skill:11eebd42-44ab-401d-8a2c-bdb9fc9beb50
+    after: esco:skill:69cfc5ed-6569-4aca-a4cc-fd782ba51d9c
+    decision: keep
+    kind: learn_first
+    note: a security strategy frames risk management
+  - n: 13
+    before: esco:skill:c4272323-cce6-4535-ac71-4f6841f4f89a
+    after: esco:skill:6a7792a9-888a-46ad-afc9-2c0d94c8fde6
+    decision: keep
+    kind: learn_first
+    note: understand how an organisation is structured before modelling its processes
+  - n: 14
+    before: esco:skill:95ee5e38-5c1e-4cd2-a21d-6921390025a9
+    after: esco:skill:7364cc39-b9c0-449f-9416-57723e2fd9c4
+    decision: keep
+    kind: learn_first
+    note: usability engineering is the base of user-centred design
+  - n: 15
+    before: esco:skill:42cb7669-c371-4903-9c0b-13db67b2e4bb
+    after: esco:skill:7a17d7ce-01a2-4746-bbcc-22ffe22fa16e
+    decision: drop
+    kind: topic
+    note: emerging technologies are the subject of trend monitoring, not a step before it
+  - n: 16
+    before: esco:skill:cbe2c304-1e7d-489a-97d9-a7d3e37a9db6
+    after: esco:skill:7f0b1a66-ebaf-4c8a-b606-4c1844eb692e
+    decision: drop
+    kind: step_of
+    note: applying systems theory is part of quality work, not a separate earlier step
+  - n: 17
+    before: esco:skill:cdd8b6b2-2fd9-453c-8d62-8a1dc6efcd49
+    after: esco:skill:7f0b1a66-ebaf-4c8a-b606-4c1844eb692e
+    decision: keep
+    kind: learn_first
+    note: systems theory is background for system quality
+  - n: 18
+    before: esco:skill:5898d99a-62a4-4e10-a2e3-0d815ce44248
+    after: esco:skill:8088750d-8388-4170-a76f-48354c469c44
+    decision: drop
+    kind: part_of
+    note: counter-measures are part of cyber security
+  - n: 19
+    before: esco:skill:327d15c8-29ff-4ad4-a4fe-6536d777a45f
+    after: esco:skill:85c11255-469f-41bd-a6d1-382bc4a87783
+    decision: keep
+    kind: learn_first
+    note: know document types before interpreting technical texts
+  - n: 20
+    before: esco:skill:ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe
+    after: esco:skill:90be83d9-56f1-46a4-a6bc-96c51f6c9025
+    decision: drop
+    kind: related
+    note: mutual pair with #42 (a 2-cycle); these are related, not ordered
+  - n: 21
+    before: esco:skill:cdd8b6b2-2fd9-453c-8d62-8a1dc6efcd49
+    after: esco:skill:9190d87f-9792-42e0-bb7f-64294a656bcd
+    decision: keep
+    kind: learn_first
+    note: systems theory is background for performance monitoring
+  - n: 22
+    before: esco:skill:6a536b36-c5c7-4d10-bf67-a4fb0f8549b2
+    after: esco:skill:9ff9db9d-d14b-426e-83f3-e7449af6c79f
+    decision: drop
+    kind: related
+    note: audit techniques are not needed to start managing data
+  - n: 23
+    before: esco:skill:d0c6d77e-cb25-4770-bf77-2073fc5f7523
+    after: esco:skill:a47d194d-0ffd-4aaa-b695-fbbe0255000e
+    decision: keep
+    kind: learn_first
+    note: know ICT infrastructure before designing information systems
+  - n: 24
+    before: esco:skill:c453cf81-6197-428e-84c6-70c773b63f27
+    after: esco:skill:a47d194d-0ffd-4aaa-b695-fbbe0255000e
+    decision: keep
+    kind: learn_first
+    note: architecture frameworks come before system design
+  - n: 25
+    before: esco:skill:b8c01891-e3df-4a4b-948d-95b45e1788f5
+    after: esco:skill:b0096dc5-2e2d-4bc1-8172-05bf486c3968
+    decision: drop
+    kind: topic
+    note: one platform's frameworks are not a general first step for interface design
+  - n: 26
+    before: esco:skill:7364cc39-b9c0-449f-9416-57723e2fd9c4
+    after: esco:skill:b0096dc5-2e2d-4bc1-8172-05bf486c3968
+    decision: keep
+    kind: learn_first
+    note: user-centred methods come before designing interfaces
+  - n: 27
+    before: esco:skill:0ab03c6c-281b-48f4-83e0-10eeb27a1bae
+    after: esco:skill:bb562019-5222-45db-a16c-730edbb1d27c
+    decision: keep
+    kind: learn_first
+    note: know network management tools before writing network design policies
+  - n: 28
+    before: esco:skill:d6c29154-9cc1-48a4-a2de-3d1d0d7f0831
+    after: esco:skill:be40c4c3-a855-4d67-9ca5-6f4428c34b0d
+    decision: drop
+    kind: topic
+    note: a strategy is not needed before writing content
+  - n: 29
+    before: esco:skill:3e23db60-0c3d-498a-a6ac-ffbed0ecb033
+    after: esco:skill:be64bb4c-84ac-4c83-8cc7-fc8593e15136
+    decision: keep
+    kind: learn_first
+    note: know the accessibility standards before testing against them
+  - n: 30
+    before: esco:skill:94dd823c-148e-4614-a6e8-99249b16357d
+    after: esco:skill:bec4359e-cb92-468f-a997-8fb28e32fba9
+    decision: keep
+    kind: learn_first
+    note: general project management before specific methodologies
+  - n: 31
+    before: esco:skill:a3ce2bf7-5562-4639-9b52-fdb4850a3904
+    after: esco:skill:c2296e2e-5fef-4f24-a24f-e5b3792268be
+    decision: keep
+    kind: learn_first
+    note: problem management techniques come before giving ICT support
+  - n: 32
+    before: esco:skill:29154735-107a-4daa-a050-537f7707f34e
+    after: esco:skill:cc7370dd-69fa-4c67-a96f-d4d135d38700
+    decision: drop
+    kind: related
+    note: content QA is a different task from data quality assessment
+  - n: 33
+    before: esco:skill:54c9c155-9293-4329-8ed2-2e76e8b519d4
+    after: esco:skill:cc7370dd-69fa-4c67-a96f-d4d135d38700
+    decision: drop
+    kind: step_of
+    note: defining criteria is a step of the assessment
+  - n: 34
+    before: esco:skill:713fb616-118e-40bc-9366-4a69879a49d5
+    after: esco:skill:cc7370dd-69fa-4c67-a96f-d4d135d38700
+    decision: drop
+    kind: step_of
+    note: quality processes are a step of the assessment
+  - n: 35
+    before: esco:skill:47ca0da1-cae5-4395-ae6b-fd97b9ff48d3
+    after: esco:skill:cf3e976d-2c3e-495c-a874-f9e8a66d3b48
+    decision: keep
+    kind: learn_first
+    note: best practice comes before performing backups
+  - n: 36
+    before: esco:skill:c0e2f74c-51f0-4020-9756-d190848cf181
+    after: esco:skill:d6c29154-9cc1-48a4-a2de-3d1d0d7f0831
+    decision: drop
+    kind: step_of
+    note: integrating content is a step, not a prerequisite of strategy
+  - n: 37
+    before: esco:skill:c7cc6dc5-d56b-4323-8e5c-47c4022f615f
+    after: esco:skill:d83cba15-8511-4d07-b89a-9fde0d1d8241
+    decision: keep
+    kind: learn_first
+    note: QA methods come before performing quality audits
+  - n: 38
+    before: esco:skill:0da6cab1-0ee9-4391-a299-f71fbf21db56
+    after: esco:skill:da042121-959d-451b-b4d0-3bbf07c1bc67
+    decision: keep
+    kind: learn_first
+    note: routing knowledge comes before bandwidth analysis
+  - n: 39
+    before: esco:skill:d6c29154-9cc1-48a4-a2de-3d1d0d7f0831
+    after: esco:skill:dfb9cec6-3ae3-408a-9d57-c44361bf7aaf
+    decision: drop
+    kind: topic
+    note: a strategy is not needed before making multimedia content
+  - n: 40
+    before: esco:skill:c0e2f74c-51f0-4020-9756-d190848cf181
+    after: esco:skill:e74f4f21-8d45-412c-b5c3-652e6167ee32
+    decision: drop
+    kind: step_of
+    note: integrating content is a step of the process
+  - n: 41
+    before: esco:skill:85f46538-ae70-498a-bfbc-b8ddafe96c7d
+    after: esco:skill:ea412de3-9d7a-4943-8d8c-c6d3c7495d0e
+    decision: keep
+    kind: learn_first
+    note: know the levels of testing before integration testing
+  - n: 42
+    before: esco:skill:90be83d9-56f1-46a4-a6bc-96c51f6c9025
+    after: esco:skill:ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe
+    decision: drop
+    kind: related
+    note: mutual pair with #20 (a 2-cycle); these are related, not ordered
+  - n: 43
+    before: esco:skill:bd698bbe-7003-4508-b422-46c2ff4d5e95
+    after: esco:skill:f60c9e52-95fc-4ca1-a73c-18a491153b63
+    decision: keep
+    kind: learn_first
+    note: strategy concepts come before strategic decisions
+  - n: 44
+    before: esco:skill:ed3f3dba-3a35-4ed5-b113-67f4d10ef4c8
+    after: esco:skill:f88cb903-83a2-44a3-98a8-e72180ec37a9
+    decision: keep
+    kind: learn_first
+    note: research methods come before planning research
+  - n: 45
+    before: esco:skill:d0c6d77e-cb25-4770-bf77-2073fc5f7523
+    after: esco:skill:f9e788df-d68a-4f92-92c7-80e135fc35ff
+    decision: keep
+    kind: learn_first
+    note: general infrastructure before specific networking hardware
+  - n: 46
+    before: esco:skill:553e1d2d-abf1-4b37-8ac4-c5c78a8edbc0
+    after: esco:skill:f9e788df-d68a-4f92-92c7-80e135fc35ff
+    decision: drop
+    kind: topic
+    note: proxy servers are one kind of network component, not a first step
+  - n: 47
+    before: esco:skill:7364cc39-b9c0-449f-9416-57723e2fd9c4
+    after: esco:skill:fd33c66c-70c4-40e6-b87c-5495bd3bf26e
+    decision: keep
+    kind: learn_first
+    note: user-centred methods come before designing a user interface
+  - n: 48
+    before: esco:skill:fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5
+    after: esco:skill:fda917eb-0d6a-4371-8c93-2a10bf950966
+    decision: keep
+    kind: learn_first
+    note: data models come before semantic integration
+  - n: 49
+    before: esco:skill:03ff0d53-573a-47a0-a0ad-1995815a4339
+    after: esco:skill:fda917eb-0d6a-4371-8c93-2a10bf950966
+    decision: keep
+    kind: learn_first
+    note: information structure comes before semantic integration
