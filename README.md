@@ -128,10 +128,12 @@ Stop (frees the GPU and memory for other users of the machine):
 
 ```bash
 docker compose down         # stop Qdrant (data stays in qdrant_storage/)
-for m in qwen3.6:35b bge-m3 qwen3-reranker-0.6b; do  # unload models from Ollama's memory (Ollama itself keeps
-  curl -s localhost:11434/api/generate -d "{\"model\":\"$m\",\"keep_alive\":0}" >/dev/null  # running; they
-done                                                   # reload on the next request). Or `ollama stop <model>`.
-curl -s localhost:11434/api/ps                         # "models":[] = nothing loaded
+# Unload models from Ollama's memory. Ollama itself keeps running; models reload on the next request.
+for m in qwen3.6:35b qwen3-reranker-0.6b; do
+  curl -s localhost:11434/api/generate -d "{\"model\":\"$m\",\"keep_alive\":0}" >/dev/null
+done
+curl -s localhost:11434/api/embed -d '{"model":"bge-m3","input":[],"keep_alive":0}' >/dev/null  # embedding model
+curl -s localhost:11434/api/ps              # "models":[] = nothing loaded (or `ollama stop <model>` on Windows)
 ```
 
 ### Troubleshooting
