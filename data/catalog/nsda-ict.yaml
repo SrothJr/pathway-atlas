@@ -1,0 +1,3188 @@
+# NSDA (National Skills Development Authority, Bangladesh) - ICT sector document link catalog
+#
+# Purpose: an index of official NSDA ICT-sector documents (competency standards,
+# competency-based curricula, learning materials (CBLM), course accreditation /
+# assessment documents) so Pathway Atlas can point users to the official source.
+#
+# Metadata and official links only; document text is NOT stored (NSDA requires
+# written permission for reproduction). Titles and codes are short factual
+# identifiers copied from document covers or listing pages; no content summaries.
+#
+# Accessed: 2026-12-09. sha256 is of the file as downloaded on that date (for
+# change detection); the files themselves were deleted after reading the cover.
+#
+# Sources:
+#   - nsda.gov.bd CBLM listing: https://nsda.gov.bd/pages/static-pages/6922e14f933eb65569e2b744
+#     (each occupation links to a /pages/files/<id> page holding the PDFs; that page is found_on)
+#   - National Skills Portal public TAM list: https://www.skillsportal.gov.bd/#/tam-list
+#     (NSDA's portal; the list is served by https://tam.skillsportal.gov.bd/api/tam-mains-search,
+#     downloads by https://tam.skillsportal.gov.bd/api/file-download?fileUrl=...)
+#   - nsda.gov.bd downloads page: https://nsda.gov.bd/pages/static-pages/6922dd02933eb65569e13246
+#   - Index of occupations (names and levels only): https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/9345835a2008484dbdb919175436aa32.docx
+#
+# Field notes:
+#   doc_type "assessment" covers Course Accreditation Documents (CAD) and Self-Assessment Guides (SAG).
+#   code is the code as printed on the cover (null if none could be read); when the
+#   skills portal lists a different code, notes says so.
+#   title is as on the cover where the cover has an extractable text layer; otherwise
+#   (scanned covers, Bangla legacy-font covers) it is built from the listing and notes says so.
+#   level is the level printed on the cover (or the listing level when the cover is unreadable).
+
+publisher: National Skills Development Authority
+sector: ICT
+accessed: 2026-12-09
+
+documents:
+  - id: cs-ict-2daacf-l2-en-v1
+    title: "Competency Standard: 2D Animation Asset Creating for Freelancing, Level 2"
+    occupation: "2D Animation Asset Creating for Freelancing"
+    level: 2
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/a3673533-5d9a-49db-a35d-7908248e9381.pdf"
+    sha256: "f74ea3df997867729b1fa727ad4420dca295c0cb6e130bfc0184568a39d2140b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-2DAACF-L2-EN-V1"
+  - id: cs-ict-2daf-l4-en-v1
+    title: "Competency Standard: 2D Animation for Freelancing, Level 4"
+    occupation: "2D Animation for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/e9fe737e-ebb0-4c4a-a9ed-e433b973468e.pdf"
+    sha256: "a06d3fa2a040c7e116927a797d1694c8bb0bbd9855c91de413e3bd543a239892"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-2DAF-L4-EN-V1"
+  - id: cs-ict-3daacf-l2-en-v1
+    title: "Competency Standard: 3D Animation Asset Creating for Freelancing, Level 2"
+    occupation: "3D Animation Asset Creating for Freelancing"
+    level: 2
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/1503106e-35b3-4ce9-9974-5534269f1749.pdf"
+    sha256: "b1f4e8ee1ff2270d70e5c70f0fdbff899f038376aa51c566828509afda98ed92"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-3DAACF-L2-EN-V1"
+  - id: cs-ict-3dacmf-l3-en-v1
+    title: "Competency Standard: 3D Animation Characters Modelling for Freelancing, Level 3"
+    occupation: "3D Animation Characters Modelling for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/2a08e1e5-7f73-4669-a967-b532dc06f338.pdf"
+    sha256: "22b1198e8a043a473d8e9ef5e360ee162b91c79c536bc33971d679d1ecc6d261"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-3DACMF-L3-EN-V1"
+  - id: cs-ict-3dapvf-l3-en-v1
+    title: "Competency Standard: 3D Animation Product Visualization for Freelancing, Level 3"
+    occupation: "3D Animation Product Visualization for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/e102d6ab-fa8c-4c28-88bd-16a540b2e9eb.pdf"
+    sha256: "b1be63639ca1b8693e986f738f1aa47298e4092ecf0c5a8c3c46fe3e84e1dc98"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-3DAPVF-L3-EN-V1"
+  - id: cs-ict-3dcaf-l4-en-v1
+    title: "Competency Standard: 3D Characters Animation for Freelancing, Level 4"
+    occupation: "3D Characters Animation for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/35fac9e5-5a28-48ff-a23a-887d77be1fcd.pdf"
+    sha256: "74d7b5565c4cf3537b5b790c28de3820cdf0f97aeb9712f3e5eb3870cd6e3f6a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-3DCAF-L4-EN-V1"
+  - id: cs-ict-aiit-l6-en-v1
+    title: "COMPETENCY STANDARD for AI in Immersive Technology Level: 06"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-AIIT-L6-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-09-29/f153e581-9a40-4ba1-94cd-6589c2b83d6e.pdf"
+    sha256: "819ab70e6b04b11794c645d84509174350d085cf9527f732a43c166728325456"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-aiaws-l4-en-v1
+    title: "COMPETENCY STANDARD AI-Assisted Workplace Solutions Level: 04 Information and Communication Technology"
+    occupation: "AI-Assisted Workplace Solutions"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-AIAWS-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-11-30/daff6588-31b6-4465-8e93-14151f9d09e9.pdf"
+    sha256: "adbdf86cdab2356e60280e0e5e696d913a0503f4cdd49812df2136df1ed1266b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-acwf-l4-en-v1
+    title: "Competency Standard: Academic Content Writing for Freelancing, Level 4"
+    occupation: "Academic Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/e65c6447-1c3e-47db-8aab-e4992f0684d5.pdf"
+    sha256: "64b824284eb35c82edce2880679821576d30c46e561a50104aeb8a864139dadd"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-ACWF-L4-EN-V1"
+  - id: cs-ict-acwf-l5-en-v1
+    title: "Competency Standard: Academic Content Writing for Freelancing, Level 5"
+    occupation: "Academic Content Writing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/cb0811de-8a65-496a-9c75-0b9f1a2f93a3.pdf"
+    sha256: "846daec1f8a4ecf9dd669683d0d3bc59b91f764f19b2f7fcdb57a0208c2f35e2"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-ACWF-L5-EN-V1"
+  - id: cs-ict-af-l4-en-v1
+    title: "Competency Standard: Accounting for Freelancing, Level 4"
+    occupation: "Accounting for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/56e7dd99-5f24-42b4-8359-a52e464ab8b7.pdf"
+    sha256: "f9d17695c6968a11390ee467d8776186762888522cd031b895bafd1dd0958a35"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-AF-L4-EN-V1"
+  - id: cs-ict-af-l5-en-v1
+    title: "Competency Standard: Accounting for Freelancing, Level 5"
+    occupation: "Accounting for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/cc607e78-360f-4fa1-bf4a-e31309df38cc.pdf"
+    sha256: "9f3f3f63de5244332f22aacc540fcea05cbed8e9c02b2d9ef788954ac00ed40a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-AF-L5-EN-V1"
+  - id: cs-ict-acsc-l5-en-v1
+    title: "COMPETENCY STANDARD Advanced Customer Service in Contact Center Level: 05"
+    occupation: "Advanced Customer Service in Contact Center"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-ACSC-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-09-29/b3f68aab-3567-49ce-9d22-446adc7f703a.pdf"
+    sha256: "0ec94ef8eb18c75871686fbfc20eb55d87323b5a97e6034f95bf4fbb00b6375e"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-amad-l4-en-v1
+    title: "COMPETENCY STANDARD Android Mobile Application Development Level: 04"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-MAD-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/21a0d0f9-840e-420e-b817-a39adf789f4c.pdf"
+    sha256: "b87e359f532ea5dc76b7d706c7b76dce4922a52c7435e84686193caaa56faf67"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-AMAD-L4-EN-V1"
+  - id: cs-ict-bom-l6-en-v1
+    title: "COMPETENCY STANDARD BPO Operations Management Level: 06"
+    occupation: "BPO Operations Management"
+    level: 6
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-BOM-L6-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-09-29/bb0bba0e-9d26-46a3-9a03-c73a018f0ef8.pdf"
+    sha256: "26b930dc219ed5caa48b490226ac1b56a2d68aad3cb8b678b6f700e826c9cc08"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-cctvim-l3-en-v1
+    title: "COMPETENCY STANDARD CCTV Camera Installation and Maintenance Level: 03"
+    occupation: "CCTV Camera Installation and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-CCTVCIM-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-06-26/270fe4a5-f8ce-4135-8203-cccd9ba7f7ff.pdf"
+    sha256: "040b4bb2a95f6f12e179b842774316c7795ed06367b8f5cde9a886ab8afda768"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-CCTVIM-L3-EN-V1"
+  - id: cs-ict-c2daf-l3-en-v1
+    title: "Competency Standard: Classical 2D Animation for Freelancing, Level 3"
+    occupation: "Classical 2D Animation for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/e92f1811-0bc5-40b4-9705-f26f658fdb63.pdf"
+    sha256: "2caed019e8ffa13ad83dd757e948a9f4889c691ff08b62cf600bbf3035c1df44"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-C2DAF-L3-EN-V1"
+  - id: cs-ict-ccwf-l3-en-v1
+    title: "Competency Standard: Commercial Content Writing for Freelancing, Level 3"
+    occupation: "Commercial Content Writing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/91a3f152-1f79-4846-9be7-f3a7a9b81bbd.pdf"
+    sha256: "e2961427953133fa4ab235c21801479939db77fd7a7d94f9e125fe058fad0a82"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-CCWF-L3-EN-V1"
+  - id: cs-ict-ccwf-l4-en-v1
+    title: "Competency Standard: Commercial Content Writing for Freelancing, Level 4"
+    occupation: "Commercial Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/0ed7799a-b081-4387-80ed-e90b72b9f3a2.pdf"
+    sha256: "9e6af47531792ea6f763cdf08f19e49d8ffe74b964586db1eff40edbdc86c21b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-CCWF-L4-EN-V1"
+  - id: cs-ict-ccwf-l5-en-v1
+    title: "Competency Standard: Commercial Content Writing for Freelancing, Level 5"
+    occupation: "Commercial Content Writing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/fd052646-1560-4017-b5bb-df2ae0d51b85.pdf"
+    sha256: "05ba46ea3da575b95a1c09a2ab46b3567223520519d91a6b94f358fd59139fb2"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-CCWF-L5-EN-V1"
+  - id: cs-ict-co-l2-en-v1
+    title: "COMPETENCY STANDARD Computer Operation Level: 02"
+    occupation: "Computer Operation"
+    level: 2
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-CO-L2-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-23/45d93302-6908-4113-a6a8-2219a8ca6bc9.pdf"
+    sha256: "9500efab50cd86190906e7c2c36854c71b796d3c2f4009c1ea702eaf14d239c9"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-co-l3-en-v2
+    title: "COMPETENCY STANDARD Computer Operation Level: 03"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-CO-L3-EN-V2"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-12-17/18824255-dca7-4de1-838d-9ca6ecf40c0c.pdf"
+    sha256: "07a60fc8eaaea69e2ccc333e83c64be804522bb5c05262d55747b4fda112fc22"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-cbcwf-l3-en-v1
+    title: "Competency Standard: Creative and Business Content Writing for Freelancing, Level 3"
+    occupation: "Creative and Business Content Writing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/c9e9e64c-458a-451b-8c19-2b3092184af7.pdf"
+    sha256: "2383fe88d133d075716bbf7ed1088466d6672f8f16d2f8736f62874ce9c9b35b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-CBCWF-L3-EN-V1"
+  - id: cs-ict-cbcwf-l4-en-v1
+    title: "Competency Standard: Creative and Business Content Writing for Freelancing, Level 4"
+    occupation: "Creative and Business Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/8510d967-1f6d-4730-803e-b1427448469d.pdf"
+    sha256: "3891665734f83420923cd617f6caa2d12b29de75a27a52645cb6af779eb24d07"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-CBCWF-L4-EN-V1"
+  - id: cs-ict-cbcwf-l5-en-v1
+    title: "Competency Standard: Creative and Business Content Writing for Freelancing, Level 5"
+    occupation: "Creative and Business Content Writing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/2ece446c-6b59-41c0-b5ef-3d901a3a523e.pdf"
+    sha256: "4cf5210a7892e8883552cff21c79e1e698de6b4a9f82743e4c31fcd3199e13f0"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-CBCWF-L5-EN-V1"
+  - id: cs-ict-dsabd-l4-en-v1
+    title: "COMPETENCY STANDARD DATA SCIENCE - ANALYTICS AND BIG DATA Level: 04"
+    occupation: "Data Science-Analytics and Big Data"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-DSABD-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/7bc8852f-6941-42b0-ace8-aa5f9aaa83be.pdf"
+    sha256: "a05fe9a3619ce04c9fdce9e8389cc357923acb6874902bf84ad9c16f1309c2b9"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-dmsm-l3-en-v1
+    title: "COMPETENCY STANDARD Desktop Motherboard Servicing and Maintenance Level: 03"
+    occupation: "Desktop Motherboard Servicing and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-DMSM-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-12-17/efbc58c7-632f-4d8d-a709-465c86792f5b.pdf"
+    sha256: "3e4a3f6d5550d1bbd247cab20a8316ddd598b9734c0c59f08cf847a6a00cd494"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-dmf-l3-en-v1
+    title: "Competency Standard: Digital Marketing for Freelancing, Level 3"
+    occupation: "Digital Marketing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/15834c7d-1ad1-4a78-b864-a88a38e51601.pdf"
+    sha256: "cd69783c938fb4baedbf5ca8133bdc9c525a44b7af419169ed26e356ecbd258b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-DMF-L3-EN-V1"
+  - id: cs-ict-dmf-l4-en-v1
+    title: "Competency Standard: Digital Marketing for Freelancing, Level 4"
+    occupation: "Digital Marketing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/ecd04945-1ad3-4ebb-b230-42620943a755.pdf"
+    sha256: "622baf0a64a0adfc1b98f34afb3e2047b051f735e118624c8046fc2c04c40e04"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-DMF-L4-EN-V1"
+  - id: cs-ict-dmf-l5-en-v1
+    title: "Competency Standard: Digital Marketing for Freelancing, Level 5"
+    occupation: "Digital Marketing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/cbf7f29c-d530-4680-bdc7-675867c844ad.pdf"
+    sha256: "0321943e968a9c363bff4ac4a22d5bec7638c61d550b9a534729d4787b8fe849"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-DMF-L5-EN-V1"
+  - id: cs-ict-dmf-l6-en-v1
+    title: "COMPETENCY STANDARD FOR DIGITAL MARKETING Level: 6"
+    occupation: "Digital Marketing for Freelancing"
+    level: 6
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-DM-L6-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-12-14/c4006148-35f6-45d9-a694-d79d4bfbe298.pdf"
+    sha256: "b6e1d32349693d35517536be18c27fd3ad07d40eada9a0333b0bc81199ca0e4b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-DMF-L6-EN-V1"
+  - id: cs-ict-faso-l3-en-v1
+    title: "COMPETENCY STANDARD FOR Finance and Accounting Services Outsourcing Level: 03"
+    occupation: "Finance and Accounting Services Outsourcing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "I08S001L3V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-06-30/4295481a-39c9-492d-8069-8f82c06f2fa4.pdf"
+    sha256: "1ab10bb1d709ef469c887a3448a3a17881bc6b2cc737dfaf7ca9d2e24db9ffa8"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-FASO-L3-EN-V1"
+  - id: cs-ict-gi-l3-en-v1
+    title: "COMPETENCY STANDARD FOR GEOSPATIAL INTELLIGENCE Level: 3"
+    occupation: "Geospatial Intelligence"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-GI-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-05-25/1335a1af-99b5-42fc-b9c4-705459fd2fe3.pdf"
+    sha256: "a50630fce169a822bfc4b9d88e5c73a72140869002c185c04524492594af3f24"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-gd-l2-en-v1
+    title: "COMPETENCY STANDARD Graphic Design Level: 02"
+    occupation: "Graphic Design"
+    level: 2
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-GD-L2-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-28/19378250-e0da-4f22-92d1-7d0289ff1560.pdf"
+    sha256: "0eb0dd720168b91e92b256001e73b8ba6b4057bae487ba00909aa39f547ee824"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-gd-l3-en-v4
+    title: "COMPETENCY STANDARD Graphic Design Level: 03"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-GD-L3-EN-V2"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-04-23/455bdeb4-2083-4734-91c8-6b4dbbbc3fcf.pdf"
+    sha256: "5e50bf0da5849199ee6fd9ca3f8a5a5278b4667cefd16b664305dcf5095e865f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-GD-L3-EN-V4"
+  - id: cs-ict-gd-l4-en-v1
+    title: "COMPETENCY STANDARD Graphic Design Level: 04"
+    occupation: "Graphic Design"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-GD-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-09-24/4870acd5-94a3-4d17-88a7-22c2dff943bc.pdf"
+    sha256: "fe1224993f95406b860e9f2c363cdab27d1e42e700d21538cef227adb54f5f94"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-gdf-l3-en-v4
+    title: "COMPETENCY STANDARD Graphic Design for Freelancing Level: 03"
+    occupation: "Graphic Design for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-GDF-L3-EN-V2"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-04-23/6ef11106-dfab-425f-b576-bba6022a21ce.pdf"
+    sha256: "2171a809e2442c6a5c1fc82c0889e33e18b431a6b486493ffd974b982aed2be3"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-GDF-L3-EN-V4"
+  - id: cs-ict-gdf-l4-en-v2
+    title: "COMPETENCY STANDARD Graphic Design for Freelancing Level: 04"
+    occupation: "Graphic Design for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-GDF-L4-EN-V2"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-06-03/bd469fcc-33c4-46f7-b043-89fd4cf6f67e.pdf"
+    sha256: "872331ab96c2201b75ffda313c0fafac0c3317c30d11d614ff9de3bfaccb8f4a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-gdf-l5-en-v1
+    title: "COMPETENCY STANDARD Graphic Design for Freelancing Level: 05"
+    occupation: "Graphic Design for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-GDF-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-01-16/98267144-066d-42d9-ad7a-760268a86e43.pdf"
+    sha256: "b75a62cc2d6024b03fb44dd3aedadb7dbd4529a1646f2265f5daed0399780274"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-hfif-l5-en-v1
+    title: "Competency Standard: Hacking Forensic Investigation for Freelancing, Level 5"
+    occupation: "Hacking Forensic Investigation for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/635798ac-a76e-44d6-b6ad-3364d602c131.pdf"
+    sha256: "6e1b3b86ced6ebda72fad7a2a783ec71c7ebbf813f0528cd9c9eeef9e85dd927"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-HFIF-L5-EN-V1"
+  - id: cs-ict-itss-l3-en-v1
+    title: "COMPETENCY STANDARD IT Support Service Level: 03"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-ITSS-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/bfd969df-6839-4888-9392-55010c3b792b.pdf"
+    sha256: "07f4ca1b019eea81e5bdd47efe93ec0a5a93ff0b346632d3dd2423b20ca009f4"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-itss-l4-en-v1
+    title: "COMPETENCY STANDARD IT Support Service Level: 04"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-ITSS-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/27794fb1-49fe-41f0-9fbd-5b6d432a07e6.pdf"
+    sha256: "c6668a074d05d4d387a247e1b14715642c2a68123aba3596740e2edb0ad0a539"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-itss-l5-en-v1
+    title: "COMPETENCY STANDARD IT Support Service Level: 05"
+    occupation: "IT Support Service"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-ITSS-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/21c0624a-d65b-4ba8-9ee2-e2e6af242d83.pdf"
+    sha256: "8dfced6b166e3efb50116946a5ce8533f82423ac229c65635ba6d91a44968d32"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-itss-l6-en-v1
+    title: "COMPETENCY STANDARD IT Support Service Level: 06"
+    occupation: "IT Support Service"
+    level: 6
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-ITSS-L6-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/b5ff9dab-8079-4180-aa31-de655f24619c.pdf"
+    sha256: "83e91904cce04e9754b976a3e7cbe8f3a74b05a10a2ae51af95a623681d4bdff"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-jcwf-l4-en-v1
+    title: "Competency Standard: Journalistic Content Writing for Freelancing, Level 4"
+    occupation: "Journalistic Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/e6d8aef0-a43b-42d3-8507-e2ff6344dbe4.pdf"
+    sha256: "068febd89aa9c59ae91732c2487a8dfc55a74f544ae82db68f7409b9d033d1a1"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-JCWF-L4-EN-V1"
+  - id: cs-ict-lsm-l3-en-v1
+    title: "COMPETENCY STANDARD Laptop Servicing and Maintenance Level: 03"
+    occupation: "Laptop Servicing and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-LSM-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-28/f7b6da2c-81d8-4b25-bf24-bbfaac8dbd87.pdf"
+    sha256: "f95d5650a16974ed5c732ac34de7003b525e7c9be1f9fae46ff8b2a65cb2d7ef"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-ms-l4-en-v1
+    title: "COMPETENCY STANDARD FOR Medical Scribing Level: 04"
+    occupation: "Medical Scribing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "I08S002L4V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-06-29/aab27b80-40ae-412d-abca-b75747ed25a6.pdf"
+    sha256: "137bd7204f5981f4d269da947cf9c7648f1d72ef6fec3e96da864cf1aa0cab56"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-MS-L4-EN-V1"
+  - id: cs-ict-na-l5-en-v1
+    title: "COMPETENCY STANDARD NETWORK ADMINISTRATION Level: 05"
+    occupation: "Network Administration"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-NA-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/1cdd5f50-71e6-403b-8ca1-b71ad7c605ce.pdf"
+    sha256: "dfb3e80a205c8ca089a64a33abdb72f3b7fc47f18b6ed3076ccbe6065901a44f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-nssf-l4-en-v1
+    title: "Competency Standard: Network and System Security for Freelancing, Level 4"
+    occupation: "Network and System Security for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/5f4bf45a-36a0-4beb-8a42-84c25e55fff8.pdf"
+    sha256: "b7218e2058c1018c780342f885c2112a43dad6f43c8c4fb48028cd96adec089f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-NSSF-L4-EN-V1"
+  - id: cs-ict-nssf-l5-en-v1
+    title: "Competency Standard: Network and System Security for Freelancing, Level 5"
+    occupation: "Network and System Security for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/9bdfdee1-fbb8-4bf7-a142-470e6ffaf2e2.pdf"
+    sha256: "b1cf46a5d592f944fd8b00f582954eee63d48fb4bb14d0dc05ce9c5fb9146cd5"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-NSSF-L5-EN-V1"
+  - id: cs-ict-ptf-l4-en-v1
+    title: "Competency Standard: Penetration Testing for Freelancing, Level 4"
+    occupation: "Penetration Testing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/f34c5523-113b-4480-b69a-a8b05e1d1791.pdf"
+    sha256: "2016fc0cca65fb1600ef8dd34bac43c8ed7eb9dd4dddc4bbdba494050d92b310"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-PTF-L4-EN-V1"
+  - id: cs-ict-ptf-l5-en-v1
+    title: "Competency Standard: Penetration Testing for Freelancing, Level 5"
+    occupation: "Penetration Testing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/8ccb4ded-bb7f-45e7-8b7b-7cab6ede3d24.pdf"
+    sha256: "9c4c76f79f08fcd63233ca4fa211876819d6afb3842a1bd0978720a140cd5612"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-PTF-L5-EN-V1"
+  - id: cs-ict-psm-l3-en-v1
+    title: "COMPETENCY STANDARD Printer Servicing and Maintenance Level: 03"
+    occupation: "Printer Servicing and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-PSM-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-03-25/62df3184-1828-4c9a-907b-d484350c9c2a.pdf"
+    sha256: "cde91fd46fb5162849d8a095e6dece635867a6846fd0901bcbb2ff15a2858edd"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-psp-l3-en-v1
+    title: "COMPETENCY STANDARD Problem Solving with Python Level: 03"
+    occupation: "Problem Solving with Python"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-PSP-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/6a9d25f3-096f-412d-bc8b-82e28e9e79cd.pdf"
+    sha256: "7ffa3fd2f1ce01ce4645e47448756a8a83cdb53cd74839ad94753ae0756faf66"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-pbs-l3-en-v1
+    title: "COMPETENCY STANDARD FOR Professional Back Office Services Level: 03"
+    occupation: "Professional Back-office Service"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "I08S003L3V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-06-30/4e9551dc-d21f-47d6-860a-46a900975217.pdf"
+    sha256: "928f3332662954f539f58593af1a34ebbaa9fb2a733e99f1de07b4777a7697a8"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-PBS-L3-EN-V1"
+  - id: cs-ict-pcs-l3-en-v1
+    title: "COMPETENCY STANDARD Professional Customer Services Level: 03"
+    occupation: "Professional Customer Services"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-PCS-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/e09af85c-d252-4cad-aa59-20e7d429b3ee.pdf"
+    sha256: "3ebba00fb3685e999537229ecb404df620f28157c77c360f7da1aa65bf5d049a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-pdcm-l3-en-v1
+    title: "COMPETENCY STANDARD Professional Digital Content Management Level: 03"
+    occupation: "Professional Digital Content Management"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-PDCM-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/637e478a-793a-47e4-bceb-78094c6d3106.pdf"
+    sha256: "5abf26350a0544d899830f355018903eedd4b6c1803dfe750d54e2e517d6dead"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-pdcm-l3-en-v1-nsda-copy
+    title: "COMPETENCY STANDARD Professional Digital Content Management Level: 03"
+    occupation: "Professional Digital Content Management"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-PDCM-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/c7f8292b00e44edc9d397195027c4e7c.pdf"
+    sha256: "e3f5f2eb8c2c43cd2d43a4be0d059b59e2b268a81d8c339e6da6783605884e03"
+    publisher: National Skills Development Authority
+    found_on: "search"
+    access: local_only
+    notes: "same code as the skills portal copy but a different file (different sha256); link was supplied to us, page where it appears on nsda.gov.bd not found"
+  - id: cs-ict-seo-l4-en-v1
+    title: "COMPETENCY STANDARD Search Engine Optimization Level: 04 Information and Communication Technology"
+    occupation: "Search Engine Optimization"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-SEO-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-02-10/9e634681-363f-426c-a565-3b976f7a71c9.pdf"
+    sha256: "d7005679a0cb280a82a426b6c5a65bfc1e2d91bb25fb4502dd72839384831f04"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-sa-l5-en-v1
+    title: "COMPETENCY STANDARD SERVER ADMINISTRATION Level: 05"
+    occupation: "Server Administration"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-SA-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/397856f4-385e-4eed-9e86-4698d82cca4a.pdf"
+    sha256: "b564369e97de8b1b7ce83a104b137648faa978f8cb924e70232c47934f969ca3"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-sda-l5-en-v1
+    title: "COMPETENCY STANDARD Software Design and Architecture Level: 05"
+    occupation: "Software Design and Architecture"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-OU-ICT-SDA-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-09-29/e25aea3b-e459-4adf-b3ca-1e8dad606eee.pdf"
+    sha256: "8051078e5dc5d063d3da59113c509d139a6949dd53fee4405cf46848171a1641"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CS-ICT-SDA-L5-EN-V1"
+  - id: cs-ict-sqa-l3-en-v1
+    title: "COMPETENCY STANDARD FOR SOFTWARE QUALITY ASSURANCE Level: 3"
+    occupation: "Software Quality Assurance"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-SQA-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-08/22a7b77f-45a1-4188-b67f-7d2c8f652895.pdf"
+    sha256: "c16775f349c898e4c0063f5ddb7446bc69e6c05288f1a8eb59285f88fd027cb1"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-ssf-l4-en-v1
+    title: "Competency Standard: Software Security for Freelancing, Level 4"
+    occupation: "Software Security for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/c1182d3d-4a05-42d4-9cf4-acec6043aba1.pdf"
+    sha256: "dd7e8ef8ab6a623255fadc992620b73b839d46740d04dbab4b99ed1042425942"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-SSF-L4-EN-V1"
+  - id: cs-ict-ssf-l5-en-v1
+    title: "Competency Standard: Software Security for Freelancing, Level 5"
+    occupation: "Software Security for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/0d0c2b5c-78e7-4218-a203-31f13acfcc86.pdf"
+    sha256: "395295f7324c22ecc2e883dedaf30e467e741c54eae7d1f43accd79a7477141a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-SSF-L5-EN-V1"
+  - id: cs-ict-wddn-l4-en-v1
+    title: "COMPETENCY STANDARD Web Application Development with ASP.Net Level: 04"
+    occupation: "Web Application Development with ASP.Net"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-WDDN-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/2bbd6c76-54f9-47ae-abfd-e4a7072cb7fd.pdf"
+    sha256: "9bce90a82487ae537f0bad68d99fd768540cbbb854fcae3bd4f67c787fd8b535"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-wadp-l4-en-v1
+    title: "COMPETENCY STANDARD Web Application Development with Python Level: 04"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-WADP-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-10-09/b0de92fe-10e6-49bf-b131-ae005127967a.pdf"
+    sha256: "e42beb9ea9ae78f6c048fd6c8dd273d5e9c5d8cde2f7af4c03a0b8f0f73a7e48"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-wd-l3-en-v2
+    title: "COMPETENCY STANDARD Web Design Level: 03"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-WD-L3-EN-V2"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-01-19/3037ea6c-4b12-4359-94be-e18e88453beb.pdf"
+    sha256: "fd1691b11b3f6e36787a6d826f7f3c0135f620483591d1bc4dcdc1e4d277b90a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cs-ict-wddf-l3-en-v1
+    title: "Competency Standard: Web Design and Development for Freelancing, Level 3"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/64e2ef78-e8f3-46aa-b8e1-d760f2bf7f42.pdf"
+    sha256: "1c11779add3e79d045dc212ae4bb9f3e10e7102d4bca23513b31e081de406de2"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-WDDF-L3-EN-V1"
+  - id: cs-ict-wddf-l4-en-v1
+    title: "Competency Standard: Web Design and Development for Freelancing, Level 4"
+    occupation: "Web Design and Development for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "competency_standard"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-06/8ec0abb4-0c31-4321-bc04-d1041641db8e.pdf"
+    sha256: "a73d406504951fc2362cd876b6b9f7c8d2f803860b29de907897dbecfce8d944"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "cover has no text layer (likely scanned); title built from skills portal listing; no code read from cover; skills portal code CS-ICT-WDDF-L4-EN-V1"
+  - id: cs-ict-wddf-l5-en-v1
+    title: "COMPETENCY STANDARD Web Design and Development for Freelancing Level: 05"
+    occupation: "Web Design and Development for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "competency_standard"
+    code: "CS-ICT-WDDF-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-01-16/82ddc78f-d87e-4d56-840b-1f44869d1db6.pdf"
+    sha256: "93ce48b920e8ba139f4f29b2db894783a427dec00599c5688f8e444143dc2f41"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-aiit-l6-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR AI in Immersive Technology Level: 06"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-AIIT-L6-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-09/a186656b-e712-4ef8-8a00-86c09b3c4193.pdf"
+    sha256: "8363c3f29e53202e2c2c4cd2a8452cafe32377406f866e32efb1251c3aa302ea"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-af-l4-bn-v1
+    title: "Competency Based Curriculum: Accounting for Freelancing, Level 4"
+    occupation: "Accounting for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-AFF-L4-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-14/1eea8995-a798-4fb4-8aeb-8ba0bcf6aab3.pdf"
+    sha256: "33493e1e35a3f9e12721132cbf7f81770478e2dc7ede83cf5800ac5491164af0"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English); skills portal lists code CBC-ICT-AF-L4-BN-V1"
+  - id: cbc-ict-amad-l4-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR Android Mobile Application Development Level: 04"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-AMAD-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-09/95e58396-944c-4956-896b-b03b2bd143bf.pdf"
+    sha256: "33b17475aa11061abf5396e8a171e5218599e18d5d78d34be5e677ab163f6155"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-cctvim-l3-en-v1
+    title: "Competency Based Curriculum (CBC) CCTV Camera Installation and Maintenance Level-3"
+    occupation: "CCTV Camera Installation and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-CCTVCIM-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-12-24/8e06639b-7897-4069-9e9f-dc2bff740640.pdf"
+    sha256: "a1482d365506d972a6c0ec20d7341b666e06dbe32bc34507970110c56244a0d6"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CBC-ICT-CCTVIM-L3-EN-V1"
+  - id: cbc-ict-ccwf-l3-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR COMMERCIAL CONTENT WRITING FOR FREELANCING Level: 03"
+    occupation: "Commercial Content Writing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-CCW-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-09/c0d480d5-13ea-4131-8fad-54e4d8441f7f.pdf"
+    sha256: "f41d1c853a39ea59582a7d21a65f904644a95982237541876de56959a1afeb42"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CBC-ICT-CCWF-L3-EN-V1"
+  - id: cbc-ict-co-l2-en-v1
+    title: "Competency Based Curriculum (CBC) Computer Operation Level-2"
+    occupation: "Computer Operation"
+    level: 2
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-CO-L2-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-12-24/8379f833-c9b0-4e9b-9b85-4194378df1f1.pdf"
+    sha256: "76964df5e7bbacffc60b777db014b9794ce83c2429013b2bd63ff42702226f2f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-co-l3-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR Computer Operation Level: 03"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-CO-L3-EN-V2"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-03-24/94e7c10e-f270-4757-a9af-8e3b02c68bc1.pdf"
+    sha256: "14020df7fbef175f57cb294b1451417b8d3d8012118fcb3888f7090cfbf5d466"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CBC-ICT-CO-L3-EN-V1"
+  - id: cbc-ict-dsabd-l4-bn-v1
+    title: "Competency Based Curriculum: Data Science-Analytics and Big Data, Level 4"
+    occupation: "Data Science-Analytics and Big Data"
+    level: 4
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-DSABD-L5-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-15/54fef9de-7fb7-4754-a621-b4432730c0d4.pdf"
+    sha256: "ae5fd2b28f89010213a421375ced44fe17060f242c623275a009a38e1520f780"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English); skills portal lists code CBC-ICT-DSABD-L4-BN-V1"
+  - id: cbc-ict-dmf-l3-bn-v1
+    title: "Competency Based Curriculum: Digital Marketing for Freelancing, Level 3"
+    occupation: "Digital Marketing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-DM-L3-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-14/dbd5c593-31a6-4e6b-b483-587b048ab9f5.pdf"
+    sha256: "9e7db5693fd6c3649d12164dc6f3256b2c9f17fb0976e6af7d335ec8f9a50ffe"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English); skills portal lists code CBC-ICT-DMF-L3-BN-V1"
+  - id: cbc-ict-dmf-l6-en-v
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR DIGITAL MARKETING Level: 06"
+    occupation: "Digital Marketing for Freelancing"
+    level: 6
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-DM-L6-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-08/71341de7-f09e-4202-8c41-d501b7445d52.pdf"
+    sha256: "72e809d62acc82cbb389fd02cccfdb51c8c609a1e891cdd1323a0553360c5f53"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CBC-ICT-DMF-L6-EN-V"
+  - id: cbc-ict-gd-l3-bn-v1
+    title: "Competency Based Curriculum: Graphic Design, Level 3"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-GD-L3-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-15/30fce053-de82-4bba-8fb8-eb551d7c8640.pdf"
+    sha256: "8e22c8742e687b23057b5c74c03ac35215365f400ce4375f69d92676c9b15866"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English)"
+  - id: cbc-ict-gdf-l3-bn-v1
+    title: "Competency Based Curriculum: Graphic Design for Freelancing, Level 3"
+    occupation: "Graphic Design for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-GDF-L3-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-14/977a39f4-10e1-4c56-8097-227a120cbbd1.pdf"
+    sha256: "28a4d5d7041976a0d89a1c07c4b86e08bcb8105528fb65b9499dc09f87284090"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English)"
+  - id: cbc-ict-gdf-l5-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR GRAPHIC DESIGN FOR FREELANCER Level: 05"
+    occupation: "Graphic Design for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-GDF-L5-BN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-15/4ca38a16-278e-4c1d-a2a9-8292f6e246bb.pdf"
+    sha256: "1d16fbec1dd0fff9bbc84177879ef23fb8b6611f693a759d93de927f222d9c4b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CBC-ICT-GDF-L5-EN-V1"
+  - id: cbc-ict-itss-l3-bn-v1
+    title: "Competency Based Curriculum: IT Support Service, Level 3"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-ITSS-L3-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-02-07/2fe99725-385c-4b98-ac0e-6b0e3eb6e206.pdf"
+    sha256: "c7281c13394e0cb1e44ac80921579b835a4c8f54cfe5cd6db6d1e9f9492a3f02"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English)"
+  - id: cbc-ict-itss-l4-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR IT SUPPORT SERVICES Level: 04"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-ITSS-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-09/945e32b9-f2da-485c-ae76-6677cd321064.pdf"
+    sha256: "90c605cd8e9a40c39ab058a5378a79c782db3505e31d973da43d8fefbf1aed0f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-itss-l5-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR IT SUPPORT SERVICES Level: 05"
+    occupation: "IT Support Service"
+    level: 5
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-ITSS-L5-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-09/8d9fba33-6b44-46de-b177-0d3a75d5ed57.pdf"
+    sha256: "70a60612931c3db0c5d4213eb1f0a1aa39de04a155b86297a2ae678bf7d22e76"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-itss-l6-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR IT SUPPORT SERVICES Level: 06"
+    occupation: "IT Support Service"
+    level: 6
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-ITSS-L6-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-09/4ba31d8c-d5d5-4e4a-a116-f9d1ecaf525a.pdf"
+    sha256: "ec58b5407f132988b894c3c26b9a440c034cfc57b350e64574374551c6b10699"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-lsm-l3-en-v1
+    title: "Competency Based Curriculum (CBC) Laptop Servicing and Maintenance Level-3"
+    occupation: "Laptop Servicing and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-LSM-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-20/e5f4c249-8c38-438b-b567-bcb8208e01f1.pdf"
+    sha256: "19b7b0687ef8c3f5651fc6f2ced8d5af8b8e08bccc2aa3376c0630de10596707"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-na-l5-bn-v1
+    title: "Competency Based Curriculum: Network Administration, Level 5"
+    occupation: "Network Administration"
+    level: 5
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-NA-L5-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-15/70b8e5c3-6206-4344-94dc-73c17cb2cb88.pdf"
+    sha256: "91870738bebd790da7686f3b1dc3ac629970a0fea7772642db165080b12eab31"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English)"
+  - id: cbc-ict-pbs-l3-en-v1
+    title: "Competency Based Curriculum (CBC) Professional BackOffice Services Level-3"
+    occupation: "Professional Back-office Service"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-PBS-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-02-10/b3a412c8-eabf-4545-ae5d-6b552ae2fb73.pdf"
+    sha256: "f7f369e3f52a055cd15b8d00b4302c37646070b2538a046c5b3e2d19e7dd6a2e"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-pcs-l3-en-v1
+    title: "Competency Based Curriculum (CBC) Professional Customer Services Level-3"
+    occupation: "Professional Customer Services"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-PCS-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-12-28/40d4e0a5-5b93-4909-8542-d9c37029074a.pdf"
+    sha256: "4e65183fa5b6470ee0d820837db19e7c7e8a2707c12912817fce43dc6d840b8e"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-wadp-l4-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR Web Application Development with Python Level: 04"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-WADP-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-09/d66d9fb0-c4d8-4269-aa87-090285a07da7.pdf"
+    sha256: "2a92b88cbd52e14883273ea7e18be38f6b1693bd8ba39957aabef58b83379243"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+  - id: cbc-ict-wd-l3-bn-v1
+    title: "Competency Based Curriculum: Web Design, Level 3"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-WD-L3-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-14/74b04611-cf53-4385-ac18-429b672cd9b1.pdf"
+    sha256: "2b2312c72ce76e9f488aaf3d58bcc571ff4d804d1d7ae786b62219a4ab9a9601"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English)"
+  - id: cbc-ict-wddf-l3-bn-v1
+    title: "Competency Based Curriculum: Web Design and Development for Freelancing, Level 3"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CBC-ICT-WDD-L3-BN-V1"
+    language: "bn"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-14/0247a9ed-4358-4c57-a058-dbdfcc142a4b.pdf"
+    sha256: "5bce3dbedef8b800356c9092567c06d45fc65ec890b3dc6d499478b436ba1c5e"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding that does not extract cleanly; title built from skills portal listing (English); skills portal lists code CBC-ICT-WDDF-L3-BN-V1"
+  - id: cbc-ict-wddf-l5-en-v1
+    title: "COMPETENCY BASED CURRICULUM (CBC) FOR WEB DESIGN AND DEVELOPMENT FOR FREELANCING Level: 05"
+    occupation: "Web Design and Development for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "curriculum"
+    code: "CS-IC-L5-009-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-10-08/cfcd749c-a0ab-4f72-aa84-43d2b9404fab.pdf"
+    sha256: "f8a10dca1b0a535b14f0fc6ef1a71e63ff34aaa107cb5d7cfdf8852beb9e2229"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "skills portal lists code CBC-ICT-WDDF-L5-EN-V1"
+  - id: cblm-ai-in-immersive-technology-l6-m01
+    title: "Competency Based Learning Material (CBLM) AI in Immersive Technology Level-6 Module: Apply Math Skills for Machine Learning"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "cblm"
+    code: "OU-ICT-AIIT-01-L6-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/15414b67da654861868177fc8cf4ba46.pdf"
+    sha256: "758973a44f63780fa0312bd69cb9775a50106820569cd81a46fe70b4698edc6b"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9df933eb65569e00b7e"
+    access: local_only
+  - id: cblm-ai-in-immersive-technology-l6-m02
+    title: "Competency Based Learning Material (CBLM) AI in Immersive Technology Level-6 Module: Develop programs using Python"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "cblm"
+    code: "OU-ICT-AIIT-02-L6-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/cdf40a41dc30405b8005fd6e75bd3f68.pdf"
+    sha256: "9dac0e750bd863fe2a3367756a4136f6740a5f5f724f3b33a49c743d7ae51b24"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9df933eb65569e00b7e"
+    access: local_only
+  - id: cblm-ai-in-immersive-technology-l6-m03
+    title: "Competency Based Learning Material (CBLM) AI in Immersive Technology Level-6 Module: Projects on Artificial Intelligence (AI) and Machine Learning (ML)"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "cblm"
+    code: "OU-ICT-AIIT-03-L6-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/0a01d01601e348c7a6f84c0c0d3b843f.pdf"
+    sha256: "657200719d8fabb3d54831646180374c387bd9719df63981fddf1a05b8b808aa"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9df933eb65569e00b7e"
+    access: local_only
+  - id: cblm-ai-in-immersive-technology-l6-m04
+    title: "Competency Based Learning Material (CBLM) AI in Immersive Technology Level-6 Module: Implement of Deep Learning"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "cblm"
+    code: "OU-ICT-AIIT-04-L6-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/a5c6d8a327df4b3fa5bfc2d2d4c271b4.pdf"
+    sha256: "348b00c45095721fd34be065590b73525867c8e52844fcb6914ea353879ed96e"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9df933eb65569e00b7e"
+    access: local_only
+  - id: cblm-ai-in-immersive-technology-l6-m05
+    title: "Competency Based Learning Material (CBLM) AI in Immersive Technology Level-6 Module: Work with Immersive Technology"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "cblm"
+    code: "OU-ICT-AIIT-05-L6-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/fe70db9bee2142299a11e442249b443c.pdf"
+    sha256: "6abae9fbba15d8844b4c257f12183709154e665dae03cfc933fe328b470a46a2"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9df933eb65569e00b7e"
+    access: local_only
+  - id: cblm-accounting-for-freelancing-l4-m01
+    title: "Competency Based Learning Material (CBLM) Accounting for Freelancing Level-4 Module: Executing a Project"
+    occupation: "Accounting for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-AF-001-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/e604b78b52e9448bab367f6ae31c5684.pdf"
+    sha256: "3036586c25da3ec0ba5b9a16749f82d2ef740f46b5a0a7c36141f36930eec515"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9d8933eb65569e008dd"
+    access: local_only
+  - id: cblm-accounting-for-freelancing-l4-m02
+    title: "Competency Based Learning Material (CBLM) Accounting for Freelancing Level-4 Module: Using Spreadsheets"
+    occupation: "Accounting for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-AF-002-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/bd96f946b4c1433ba3ab6b95aab25914.pdf"
+    sha256: "637511c8071c353c4083e577671bc98471a024219d642d31c9e6c75a6e39ae3f"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9d8933eb65569e008dd"
+    access: local_only
+  - id: cblm-accounting-for-freelancing-l4-m03
+    title: "Competency Based Learning Material (CBLM) Accounting for Freelancing Level-4 Module: Performing accounting using accounting software packages"
+    occupation: "Accounting for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OUAF003L4V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/0a2983681b1a4546ae1e26ecebefe31f.pdf"
+    sha256: "2f1714c900f913b1a28dab2e33828ed13530a101a6a261b86d981d736ae5873b"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922d9d8933eb65569e008dd"
+    access: local_only
+  - id: cblm-android-mobile-application-development-l4-m01
+    title: "Competency Based Learning Material (CBLM) Android Mobile Application Development Level-4 Module: Working with Kotlin Basics"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-AMAD-01-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/77e2f7e6698b4f3794351eb2b50847d1.pdf"
+    sha256: "32df635ba11ab65f0a6328b808b79e9999fda887ac1fe268d2a077d4f688fc9d"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da7c933eb65569e04d95"
+    access: local_only
+  - id: cblm-android-mobile-application-development-l4-m02
+    title: "Competency Based Learning Material (CBLM) Android Mobile Application Development Level-4 Module: Working with OOP (Object Oriented Programming) and Designing Pattern"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-AMAD-02-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/fc12d7729c8b468da85c2bc2f790a9ff.pdf"
+    sha256: "eecbe3bf3770386f29efd38cc93dc034be3803f91e91ed8cbeefd9b519b972a6"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da7c933eb65569e04d95"
+    access: local_only
+  - id: cblm-android-mobile-application-development-l4-m03
+    title: "Competency Based Learning Material (CBLM) Android Mobile Application Development Level-4 Module: Working with Android Basic"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-AMAD-03-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/6299444dec594b8ab26293a4d906f2da.pdf"
+    sha256: "4cfab023f4c08469aa93aabf96f4d722b3ea322c29ffbc38deac00c56d0bcc73"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da7c933eb65569e04d95"
+    access: local_only
+  - id: cblm-android-mobile-application-development-l4-m04
+    title: "Competency Based Learning Materials (CBLM) Android Mobile Application Development Level-4 Module: Managing Database"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-AMAD-04-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/1790d52e80a64dfc9a45041b26fe0b1e.pdf"
+    sha256: "3bd6a0abfb939a2b2470880db66b99bbd6dcefb6be98d5aaea89358558df92df"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da7c933eb65569e04d95"
+    access: local_only
+  - id: cblm-android-mobile-application-development-l4-m05
+    title: "Competency Based Learning Material (CBLM) Android Mobile Application Development Level-4 Module: Performing Application Programming Interface Integration"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-AMAD-05-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/c42c32910a89428aa2f22e4a587788f8.pdf"
+    sha256: "09587a63149a9ddd9233264103109941e22b945f4192a769dd6c0a1d5be475b2"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da7c933eb65569e04d95"
+    access: local_only
+  - id: cblm-android-mobile-application-development-l4-m06
+    title: "Competency Based Learning Material (CBLM) Android Mobile Application Development Level-4 Module: Implementing Background Service and Application Deployment"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-AMAD-06-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/efb3311e3f624f96a11dcd75837b7164.pdf"
+    sha256: "3a541e4dfac32250c3c523abbe9cb62dcba8b9bb0d4d50ebc83e458baf3e7c0b"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da7c933eb65569e04d95"
+    access: local_only
+  - id: cblm-android-mobile-application-development-l4-m07
+    title: "Competency Based Learning Materials (CBLM) Android Mobile Application Development Level-4 Module: Performing Project Work with Android"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-AMAD-07-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/b33c698008b34dc289e7ca58323823c7.pdf"
+    sha256: "3ae199ed12dc0feb864b1876dcb8fec2add52562510f7f0f28d9a6a0c2431b90"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da7c933eb65569e04d95"
+    access: local_only
+  - id: cblm-computer-operation-l3-m01
+    title: "Competency Based Learning Materials (CBLM) Computer Operation Level-3 Module: Operating a Personal Computer"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-CO-01-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/0ebaaacdb012473a82bcb55c957fb41b.pdf"
+    sha256: "9d91b84b2b81f74810f5f9c7dbb20460226db6c0020341d34e56b371eebed70e"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dadf933eb65569e070c1"
+    access: local_only
+  - id: cblm-computer-operation-l3-m02
+    title: "Competency Based Learning Materials (CBLM): Computer Operation, Level 3 - Module: Preparing a Document using Word Processor"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: null
+    language: "bn"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/7f61189ef6e94af582096626143ad16c.pdf"
+    sha256: "c5f6f1c2589ac6e5bcfeaf35e3e033287dadbf8198bbafb191e64af915392fce"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dadf933eb65569e070c1"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding; title built from listing and the English module name printed on the cover"
+  - id: cblm-computer-operation-l3-m03
+    title: "Competency Based Learning Materials (CBLM): Computer Operation, Level 3 - Module: Preparing a spreadsheet"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: null
+    language: "bn"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/ca7affcd7e58422283425c7a12a4eeac.pdf"
+    sha256: "f25576ee300f7523db2a9cf4752d60f63100309a01c3d4ef3885bdea451b7ca9"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dadf933eb65569e070c1"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding; title built from listing and the English module name printed on the cover"
+  - id: cblm-computer-operation-l3-m04
+    title: "Competency Based Learning Materials (CBLM): Computer Operation, Level 3 - Module: Preparing a Presentation"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: null
+    language: "bn"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/fad42a96e04f44ef907dd2fdf276404b.pdf"
+    sha256: "9568027576334ad5ec692556e139a894d2f9494e04a80d949e06c210b2a5fb4c"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dadf933eb65569e070c1"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding; title built from listing and the English module name printed on the cover"
+  - id: cblm-computer-operation-l3-m05
+    title: "Competency Based Learning Materials (CBLM): Computer Operation, Level 3 - 05.V1-CBLM_Use Internet and Access Resources"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: null
+    language: "bn"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/bc6d8a40d9bf41dca544b1a7d61fbb60.pdf"
+    sha256: "71d31f166d1486de90e232ac2fb52975cbef5bd17c3eaecce7f0afd16b553cfd"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dadf933eb65569e070c1"
+    access: local_only
+    notes: "Bangla version; Bangla cover uses a legacy font encoding; title built from the nsda.gov.bd listing and the download label"
+  - id: cblm-computer-operation-l3-m06
+    title: "Competency Based Learning Materials (CBLM) Computer Operation Level-3 Module: Performing Basic Maintenance and Troubleshooting"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: null
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/379af62578a940bca1a8d824ca75bef4.pdf"
+    sha256: "70649bbdc6feea8347454574fc52d360a1c05d1bf78203f6aa272644d17bb797"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dadf933eb65569e070c1"
+    access: local_only
+  - id: cblm-digital-marketing-l3-m01
+    title: "Competency Based Learning Material (CBLMs) Digital Marketing Level- 03 Module: Interpreting Concepts of Digital Marketing"
+    occupation: "Digital Marketing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-DM-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/ec1514f2efd64c8aa0125d83e312c4dd.pdf"
+    sha256: "058b221a427e5b9c5ed3a52029e4263e133a2316089fab38e5af7dc8f24412d4"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da93933eb65569e05767"
+    access: local_only
+  - id: cblm-digital-marketing-l3-m02
+    title: "Competency Based Learning Material (CBLM) Digital Marketing for Freelancing Level-3 Module: Applying Social Media Marketing"
+    occupation: "Digital Marketing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-DMF-02-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/c9adff2606924d60bbf2a58c7cd6204c.pdf"
+    sha256: "8e27a1697056f169fac68735818372ff9a78ffb1543407de3b255ddac3890e84"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da93933eb65569e05767"
+    access: local_only
+  - id: cblm-digital-marketing-l3-m03
+    title: "Competency Based Learning Material (CBLM) Digital Marketing for Freelancing Level-3 Module: Interpreting Search Engine Marketing"
+    occupation: "Digital Marketing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-DMF-03-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/27e4893fd8bd4043928ad83881c657d9.pdf"
+    sha256: "3c03b8559ef8df093e8637636c78d126cf215d167dd997758162ad8ec549290f"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da93933eb65569e05767"
+    access: local_only
+  - id: cblm-digital-marketing-l3-m04
+    title: "Competency Based Learning Material (CBLM) Digital Marketing for Freelancing Level-3 Module: Practicing Basic Search Engine Optimization"
+    occupation: "Digital Marketing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-DMF-04-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/626dcdb3db6c49ed9e2aa8d06f42788d.pdf"
+    sha256: "27f2029005e68594a42f00981e481ca938d94fd8ca287d7b3b364ff5457cd178"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da93933eb65569e05767"
+    access: local_only
+  - id: cblm-graphic-design-l3-m01
+    title: "Competency Based Learning Materials (CBLM) Graphic Design Level-3 Module: Applying Graphic Design Concepts and Guidelines"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-GD-01-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/759226edfdea47d788db6703756c0ee8.pdf"
+    sha256: "553bc1e51e070af2cd4c5ff8bb9529f81c2fab0fb77d6450fe3c84238597f113"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da40933eb65569e034df"
+    access: local_only
+  - id: cblm-graphic-design-l3-m02
+    title: "Competency Based Learning Materials (CBLM) Graphic Design Level-3 Module: Create Professional Designs using Illustration Software"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-GD-02-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/c35ac81d053c4030a9a672e3633d53e1.pdf"
+    sha256: "6ab5a1566a43b2ba7c13c263c02404ce6694270e9dc9254e37816b32f04b1a38"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da40933eb65569e034df"
+    access: local_only
+  - id: cblm-graphic-design-l3-m03
+    title: "Competency Based Learning Materials (CBLM) Graphic Design Level-3 Module: Separate and Compose Images"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-GD-03-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/6060eb428cd447bcbf6cbdabe46671c3.pdf"
+    sha256: "5a204f8b53d66dd1dd5ddb2c8db22fb9e0ae97db66732446b4460ae45da21354"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da40933eb65569e034df"
+    access: local_only
+  - id: cblm-graphic-design-l3-m04
+    title: "Competency Based Learning Material (CBLM) Graphic Design Level-3 Module: Creating Mock Up and Print"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-GD-04-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/2fd5690609124f93aa9e1e6523297ad5.pdf"
+    sha256: "c71a40ddb238fdb57689f11e58552acfeb386df38b25b5b3d869b1ae6786ba2b"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da40933eb65569e034df"
+    access: local_only
+  - id: cblm-graphic-design-l3-m05
+    title: "Competency Based Learning Materials (CBLM) Graphic Design Level-3 Module: Developing Materials for Output"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-GD-05-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/f84ea1d6babb43c68348632d69086eb6.pdf"
+    sha256: "23ccce7b9af3a03805490480e37e1486020c19ebf478bef45a0865a318c6c036"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da40933eb65569e034df"
+    access: local_only
+  - id: cblm-it-support-service-l3-m01
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-3 Module: Interpreting IT Support Services Fundamentals"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-01-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/b165d8fb773b4b33be1511aef985db05.pdf"
+    sha256: "e55d20156d7bc0a46c573b7836adc3eb9d4ef295828abf865d51da45256ddbbc"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da66933eb65569e0440f"
+    access: local_only
+  - id: cblm-it-support-service-l3-m02
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-3 Module: Performing PC Assembling"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-02-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/ae91133064974c888e76733332f96a6e.pdf"
+    sha256: "674f6594e3f88a7ffc8a07ba4e17790bfc74cf1b45af0ed442599db2c1f707ee"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da66933eb65569e0440f"
+    access: local_only
+  - id: cblm-it-support-service-l3-m03
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-3 Module: Installing and Using Operating System and Optimize Utilities"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-03-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/edb22fa978524bbc813d6bfcf763e5fd.pdf"
+    sha256: "b399d39539d0c92d661cfd1d514f3f52beb2f31f0219404242aa106dd057becd"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da66933eb65569e0440f"
+    access: local_only
+  - id: cblm-it-support-service-l3-m04
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-3 Module: Performing Basic Networking"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-04-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/7bf3f941a99e4165b81e01196624549a.pdf"
+    sha256: "22c32e71e5d8b7b8aed55873a4f4af7324fe4177b93139c4bd79d200db1866c8"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da66933eb65569e0440f"
+    access: local_only
+  - id: cblm-it-support-service-l3-m05
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-3 Module: Installing and Configuring Application and Utility Software"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-05-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/ec10463c3ce24bc78923e7b59a0bda48.pdf"
+    sha256: "1805e0c67adbd037abd0a42f7677f9b0640f9c9e105856dc091bea7c4c04bbfb"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da66933eb65569e0440f"
+    access: local_only
+  - id: cblm-it-support-service-l3-m06
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-3 Module: Performing Basic Data Backup and Recovery"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-06-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/4aaa37765f4a40cf9cc6c114ec637fff.pdf"
+    sha256: "d4540d7e9e8f21204e725df5933af66b31d2f65bb8dcae49365985df57bf8413"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da66933eb65569e0440f"
+    access: local_only
+  - id: cblm-it-support-service-l3-m07
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-3 Module: Maintaining and Troubleshooting Personal Computer"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-07-L3-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/2ae15dadd8b04923928b3d44aa799b0e.pdf"
+    sha256: "708285283f91bbe36a2f993213755e0fa9a2094a730ed91ae43c7dd8a182b2d5"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da66933eb65569e0440f"
+    access: local_only
+  - id: cblm-it-support-service-l4-m01
+    title: "Competency Based Learning Material (CBLM) IT Support Services Level-4 Module: Performing SOHO Networking"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-01-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/a98d0475835344a085e4fdc04a1116bd.pdf"
+    sha256: "8b3715c89038d97c0873957b80a5dae00203e2328491ef5739c8824d87eea5c1"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da52933eb65569e03add"
+    access: local_only
+  - id: cblm-it-support-service-l4-m02
+    title: "Competency Based Learning Material (CBLM) IT Support Service Level-4 Module: Setting-up and Expanding Networks"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-ITSS-02-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/27e3eae7d3d4457080e80d505ba6b861.pdf"
+    sha256: "1f3d44abb4631f3714e08deb75c644cba7060f4f0e9c37e64c90b7e2b77cb3ba"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da52933eb65569e03add"
+    access: local_only
+  - id: cblm-it-support-service-l4-m03
+    title: "Competency Based Learning Material (CBLM) IT Support Services Level-4 Module: Performing Advanced Networking"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-03-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/7fc4b37943384653a8323d726c6243a7.pdf"
+    sha256: "834c1e421d6bb55847bb52af22ae4dd1b6a77152be7798ca27a7fe0cb1680222"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da52933eb65569e03add"
+    access: local_only
+  - id: cblm-it-support-service-l4-m04
+    title: "Competency Based Learning Materials (CBLM) IT Support Service Level-4 Module: Troubleshooting Network"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-ITSS-04-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/485ec81ee6ec4647906351db344ec081.pdf"
+    sha256: "0efe1650c260161d4b2ee6c68cc3040999558694b4039869c6dddd52125463c4"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da52933eb65569e03add"
+    access: local_only
+  - id: cblm-it-support-service-l4-m05
+    title: "Competency Based Learning Material (CBLM) IT Support Service Level-4 Module: Maintaining Network Security"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-ITSS-05-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/9777f37f3203413fa7aa43067b91b9dc.pdf"
+    sha256: "dc705718c4420cd7c841fd914b037b3cffbc6de5607d9ddf2f35071b9bc8e276"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922da52933eb65569e03add"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m01
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Developing Dynamic Web Pages"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-02-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/4aba3ed1a0f8422c97cdfbf251aeaf18.pdf"
+    sha256: "e1280ec892ba9ed61a6cafbd36dbf98fe4fb8cbfdd98a890df759040a7397dc6"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m02
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Using Django Model"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-03-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/225875cc62e84f38930b599cd33d81b1.pdf"
+    sha256: "af319a1b903fce3e2926518794260fc06b3c756c0626174649c589f06bed554d"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m03
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Creating API Using Django REST Framework"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-07-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/f02ac5555d684b25aea5afc57d0a51ff.pdf"
+    sha256: "b3456390fc37ff3c9396f154c42a03517f61e6d1ae336a9ec5504e43bfe03d30"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m04
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Enabling Django Framework Environment"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-01-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/f6450dd95c774621bb5d351df6a5c348.pdf"
+    sha256: "da9ca533cded7a722d362fd3ee31b6e611e1faa3955e922c9c4fb468c423a2bc"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m05
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Processing Forms"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-04-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/e3d7e46438a449de87a714a15d76e21f.pdf"
+    sha256: "d6f49610b7cd317489b19c7a2709737ae79cb5138a9d22d32c5e0f620f59e3e5"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m06
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Customizing UI"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-05-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/e1a547b2d8c84820a7cefc44ae2c91e4.pdf"
+    sha256: "9c27d4ddd10a3fe98eb6c661e746f4673524bfc89ac4b5ee5043643aa3028512"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m07
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Applying User Management"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-04-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/1a5b3279bcf144d7929a473328d7b9d9.pdf"
+    sha256: "ecd1dc2de7cd4c754c174b054addd21c33f3e26fa99b13b787af6559fb682070"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-application-development-with-python-l4-m08
+    title: "Competency Based Learning Material (CBLM) Web Application Development with Python Level-4 Module: Creating Final project"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-OU-ICT-WADP-07-L4-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/dc6b21ac52814e439f264d6085d18041.pdf"
+    sha256: "5025ab7ca71567781b878e518435648364ac552da3e114c33b4aedbd5de8180f"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db3d933eb65569e090d9"
+    access: local_only
+  - id: cblm-web-design-l3-m01
+    title: "Competency Based Learning Material (CBLM) Web Design Level-3 Module: Setup Web Design Environment"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WD-01-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/3b626ef9fccf48c19272da927cdbf62d.pdf"
+    sha256: "e33f1992f8ba6c81d3cb1788f6d5f2dc88b6873aa16faab8ade4b51c2a9f32bd"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db62933eb65569e09d9c"
+    access: local_only
+  - id: cblm-web-design-l3-m02
+    title: "Competency Based Learning Material (CBLM) Web Design Level-3 Module 2: Working with HTML"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WD-02-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/326c618e2fe3477eaf5904ffffdb1d53.pdf"
+    sha256: "3ee1080043471773b3ba1252ff47d8f45571459cd6e1d0edd20b52c0eccc48df"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db62933eb65569e09d9c"
+    access: local_only
+  - id: cblm-web-design-l3-m03
+    title: "Competency Based Learning Materials (CBLMs) Web Design Level-3 Module 3: Working with CSS"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WD-03-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/d7e7eefebf1140f5b8f647f94b456d12.pdf"
+    sha256: "ae09892342af48d59c8c2136990a8ad518c6e6ac8c4e66476a3d8c7339c5a050"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db62933eb65569e09d9c"
+    access: local_only
+  - id: cblm-web-design-l3-m04
+    title: "Competency Based Learning Materials (CBLMs) Web Design Level-3 Module 4: Performing Design to HTML"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WD-04-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/80c3eb46884d45b3addd02ce01649b54.pdf"
+    sha256: "2bfd0c1ea1f6055f2a2daae9b6e04f39b8504d0b59dea929ed3f9a0e2c97aeb8"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db62933eb65569e09d9c"
+    access: local_only
+  - id: cblm-web-design-l3-m05
+    title: "Competency Based Learning Materials (CBLMs) Web Design Level-3 Module 5: Working With basic JavaScript & jQuery"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WD-05-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/862f4eb396e546d0ba333027a201952b.pdf"
+    sha256: "6eefa6da85850cebce12ee9af346b8ef29ae415d82b8393bc497810b3f0b0b93"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db62933eb65569e09d9c"
+    access: local_only
+  - id: cblm-web-design-l3-m06
+    title: "Competency Based Learning Materials (CBLMs) Web Design Level-3 Module 6: Working with Front-end Framework"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WD-06-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/97f0efe9e9a449b99370ce9cb5309720.pdf"
+    sha256: "fc5201ee6a3473fa424d83c351e260b1a4464d904d4db80f1e303f28295d07d7"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db62933eb65569e09d9c"
+    access: local_only
+  - id: cblm-web-design-l3-m07
+    title: "Competency Based Learning Materials (CBLMs) Web Design Level-3 Module 7: Working with CMS"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WD-07-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/0a1d24755aac47c6977dbdcc5e629765.pdf"
+    sha256: "de1ff078ad6b487a51c694cf82a5edb5d67e6eee26fd8f1841e5beceecb0d76c"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922db62933eb65569e09d9c"
+    access: local_only
+  - id: cblm-web-design-and-development-for-freelancing-l3-m01
+    title: "Competency-Based Learning Materials (CBLMs) Web Design and Development For Freelancing Level-3 Module: Setup Web Design Environment"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WDDF-01-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/d87615d4bfce409bb7136dcacc4ee2ea.pdf"
+    sha256: "ecf578900e132ce18b5c459d21144e75c34a95cfa1d45b0def35a5af54f3f1f6"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dbda933eb65569e0d023"
+    access: local_only
+  - id: cblm-web-design-and-development-for-freelancing-l3-m02
+    title: "Competency Based Learning Materials (CBLMs) Web Design and Development For Freelancing Level-3 Module: Creating and Editing Website using HTML"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WDDF-02-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/2bf58a92bda748e996424af7f6fd74df.pdf"
+    sha256: "82e84af5b4e76da7f89eca9807a1a69cb300f30dd30c0d90bf43963f58679c21"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dbda933eb65569e0d023"
+    access: local_only
+  - id: cblm-web-design-and-development-for-freelancing-l3-m03
+    title: "Competency Based Learning Materials (CBLMs) Web Design and Development for Freelancing Level-3 Module 3: Use Image Editing Software"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WDF-03-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/1dfc1fbc6dd74080bf4824674b7d1f23.pdf"
+    sha256: "91b74f917d3aeb688d78dce257054d9865a560dc71aed677d4b9a4e1b1a3fb12"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dbda933eb65569e0d023"
+    access: local_only
+  - id: cblm-web-design-and-development-for-freelancing-l3-m04
+    title: "Competency Based Learning Materials (CBLMs) Web Design and Development for Freelancing Level-3 Module 4: Design styles with CSS and CSS framework"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WDF-04-L3-EN-V1.1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/9e82c1874a58446f8048c85d584e1aed.pdf"
+    sha256: "9de3493318d64853f038ba1b63a1936072ed3053b65cf8f735dc62208b66d4f0"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dbda933eb65569e0d023"
+    access: local_only
+  - id: cblm-web-design-and-development-for-freelancing-l3-m05
+    title: "Competency Based Learning Materials (CBLMs) Web Design and Development for Freelancing Level-3 Module 5: Develop website using JavaScript"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "cblm"
+    code: "CBLM-ICT-WDF-05-L3-EN-V1"
+    language: "en"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/b85905ade1d846e5968ab7e26b7f250b.pdf"
+    sha256: "9968d505a16329a798500fd07d2754122edaaa0634acff52c0ee821c2cc07a87"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/files/6922dbda933eb65569e0d023"
+    access: local_only
+  - id: cad-ict-2daacf-l2-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in 2D Animation Asset Creating for Freelancing NSQF Level - 2"
+    occupation: "2D Animation Asset Creating for Freelancing"
+    level: 2
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/f67fa7c3-7ad6-4ea5-93da-5e3717da6858.pdf"
+    sha256: "88210764d4c5724584ed927b491fd29c3264cbceb01f332cafb740657c3e39b5"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-2DAACF-L2-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-2daacf-l4-en-v
+    title: "DEMO (placeholder file)"
+    occupation: "2D Animation Asset Creating for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-04-13/ea502efc-14d1-4d33-b757-636114b39b10.pdf"
+    sha256: "ef4c8b67788f962c9c97cce0ed9eb4f628e8d403dce1750b6a50b0347e28bed7"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "CONCERN: file is a one-page placeholder whose only text is DEMO, not a real document; portal code also lacks a version number; no code read from cover; skills portal code CAD-ICT-2DAACF-L4-EN-V; Course Accreditation Document (CAD)"
+  - id: cad-ict-2daf-l4-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in 2D Animation for Freelancing (2D Animation) NSQF Level - 4"
+    occupation: "2D Animation for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/4989cf84-8c0e-4f75-bcc8-1d35721f73fa.pdf"
+    sha256: "360ec1d39f2fd9114f6dca73795607d474e3e0aa4569ee9234912dc6371f1f24"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-2DAF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-3daacf-l2-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in 3D Animation Asset Creating for Freelancing NSQF Level - 2"
+    occupation: "3D Animation Asset Creating for Freelancing"
+    level: 2
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/0af96dcb-975a-4e56-8012-9500ed8fce35.pdf"
+    sha256: "bee0c0c557d7d57f6bd54defbc2d2725866b2c09cab226b055ccecf784d304b7"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-3DAACF-L2-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-3dacmf-l3-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in 3D Animation Characters Modelling for Freelancing NSQF Level - 3"
+    occupation: "3D Animation Characters Modelling for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/680f5d0a-46c3-4b5f-86f2-e58814f0f007.pdf"
+    sha256: "964e7c3fd60041a89679887bf80d643ac6e232d5b402a6c55724810a6232af9b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-3DACMF-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-3dapvf-l3-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in 3D Animation Product Visualization for Freelancing NSQF Level - 3"
+    occupation: "3D Animation Product Visualization for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/3480babb-a432-4c11-a612-289843f2f30c.pdf"
+    sha256: "2d7f38416c2a82ec1afd555108ab73f9f1fa8db044bba69b49bf5e13083a4d11"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-3DAPVF-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-3dcaf-l4-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in 3D Character Animation for Freelancing NSQF Level - 4"
+    occupation: "3D Characters Animation for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/6fd33323-8049-4394-bc18-cbb5e5e33f70.pdf"
+    sha256: "f182d478d9ec063434772ec5538a6462b8b5f0b0b8f6d22c49415636e6566ba7"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-3DCAF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-aiit-l6-en-v1
+    title: "Course Accreditation Document (CAD) AI in Immersive Technology Level – 6"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-09-26/5896e7ba-c140-48af-bed8-4e8997b2a09c.pdf"
+    sha256: "31d739e13f86a51da1a18b94d781d82f9fe8b60110d7f12fa469423b449012b2"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-AIIT-L6-EN-V1; Course Accreditation Document (CAD)"
+  - id: sag-ict-aiit-l6-en-v1
+    title: "Self-Assessment Guide: Certificate in AI in Immersive Technology, Level-6"
+    occupation: "AI in Immersive Technology"
+    level: 6
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-05-25/04511eca-c27f-4155-b2a6-73001126f6d8.pdf"
+    sha256: "feb34e0fd198eac11d49db098d01cc518fa62251f2768bfaea8b020af30823ac"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code SAG-ICT-AIIT-L6-EN-V1; Self-Assessment Guide (SAG)"
+  - id: cad-ict-aiaws-l4-en-v1
+    title: "Course Accreditation Document (CAD) AI Assisted Workplace Solutions NSC Level - 4"
+    occupation: "AI-Assisted Workplace Solutions"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: "CAD-ICT-AIAWS-L4-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-12-09/577481fa-e3fd-4c78-9076-c1ff89507ec9.pdf"
+    sha256: "4cd5a73a1d891869f8fa520acc8020a9e1f3acf156e6b965c8db0c0d0d058fe5"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Course Accreditation Document (CAD)"
+  - id: cad-ict-acwf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Academic Content Writing freelancing NSQF Level - 4"
+    occupation: "Academic Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/2540b363-ab36-4b11-9496-4ab67ce922a0.pdf"
+    sha256: "42416ee508ce0c869c73ffcd150a636ff8c96e9ea0186ea193e6eb5c5ad9938c"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-ACWF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-acwf-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Academic Content Writing for freelancing NSQF Level - 5"
+    occupation: "Academic Content Writing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/c001304b-42cb-4e2f-b7ce-a3bd18c6037a.pdf"
+    sha256: "279e6fa68f1c38a30195c46fdb5137287b1465c7b3f029c9e9dc23f760187fdd"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-ACWF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-af-l4-en-v1
+    title: "National Skills Qualification Framework NSQF/BNQF Course Accreditation Documents for National Skills Certificate in Accounting for Freelancing NSQF/BNQF Level - 4"
+    occupation: "Accounting for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/34ff468a-c8a2-4f21-9382-a02f4dda55cd.pdf"
+    sha256: "f115b9a8514ca55bc8efd87eac8dc0dabc97bd49198cfae309235e8184fbdad5"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-AF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: sag-ict-af-l4-en-v1
+    title: "Self-Assessment Guide: Certificate in Accounting for Freelancing, Level-4"
+    occupation: "Accounting for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-05-25/6aa32370-e890-4757-a082-9ebd3028c4a0.pdf"
+    sha256: "9a40b627b086b1b74864b3cbdeb161e0c0c562cbac3dd837bc60b8ae8f894598"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code SAG-ICT-AF-L4-EN-V1; Self-Assessment Guide (SAG)"
+  - id: cad-ict-af-l5-en-v1
+    title: "National Skills Qualification Framework NSQF/BNQF Course Accreditation Documents for National Skills Certificate in Accounting for Freelancing NSQF/BNQF Level - 5"
+    occupation: "Accounting for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/1b2917ad-feb7-4e7f-bbd0-dde8c673b371.pdf"
+    sha256: "817c49abf379506648c2686621f87cfa4b8afb80e0bae35107812f930f4754a0"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-AF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-acsc-l5-en-v1
+    title: "Course Accreditation Document (CAD) Advanced Customer Service in Contact Centre Level – 5"
+    occupation: "Advanced Customer Service in Contact Center"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-09-26/8ad3990e-d63e-4727-99a9-0297ff609c29.pdf"
+    sha256: "71081cbb07b229ad1e2a4218cdf5081dc1b1261b754b6050fcd4eb3970a872d9"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-ACSC-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-amad-l4-en-v1
+    title: "Course Accreditation Document (CAD) Android Mobile Application Development Level – 4"
+    occupation: "Android Mobile Application Development"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-10-19/83834587-e522-4c12-9116-8a5587d22531.pdf"
+    sha256: "1d13882746b624612e11a543253124c2eb38ee1b69d0a021be4000b5d9635750"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-AMAD-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-bom-l6-en-v1
+    title: "Course Accreditation Document (CAD) BPO Operation Management Level – 6"
+    occupation: "BPO Operations Management"
+    level: 6
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-09-26/5756743d-5dea-400d-bac5-e53b1e4faebf.pdf"
+    sha256: "4b50698886c779c4da92bcc310ef2efa506ec718a0b635255abe77567d6dc5c9"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-BOM-L6-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-cctvim-l3-en-v1
+    title: "Course Accreditation Document (CAD) CCTV Camera Installation and Maintenance Level – 3"
+    occupation: "CCTV Camera Installation and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-06-26/9a5be935-5c83-4b30-be98-a25d6c0e3205.pdf"
+    sha256: "5f8f0865015e513c427784a48a9a5abc9b36fd16ba79471c37029a1dace0d4c6"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CCTVIM-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-c2daf-l3-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in Classical 2D Animation for Freelancing NSQF Level - 3"
+    occupation: "Classical 2D Animation for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/102183b0-c84b-41da-984d-da09f3279326.pdf"
+    sha256: "9f2fcdb3cb751323299cee0da4ce132df8977829970e703a896d3922eeed55e1"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-C2DAF-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-ccwf-l3-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Commercial Content Writing for Freelancing (Social Media Content) NSQF Level - 3"
+    occupation: "Commercial Content Writing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/42a0a359-7dc4-478a-ae1f-c2c9a8ab6559.pdf"
+    sha256: "330c9486853a91e80a3cc3828f1fc53bcacf3efeb4d2777917f20bcf6efac1d5"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CCWF-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-ccwf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Commercial Content Writing for Freelancing (SEO Content) NSQF Level - 4"
+    occupation: "Commercial Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/da725d67-bfc5-416f-9736-c7f2bb2f8bdf.pdf"
+    sha256: "5c9ba76c8b1e1ecd048487cd50ff07cedbdcf7c1518a6a2cdacc1b977cac3b90"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CCWF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-ccwf-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Commercial Content Writing for Freelancing (Affiliate Marketing Content) NSQF Level - 5"
+    occupation: "Commercial Content Writing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/b2a93f9b-afe8-4a07-865c-c741eae8ed61.pdf"
+    sha256: "baa6a1fa44d3f0d7303f3448a26c5bb4ae88c72ccc026cc47ceabf06f5076d34"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CCWF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-co-l2-en-v1
+    title: "Course Accreditation Document (CAD) Computer Operation Level – 2"
+    occupation: "Computer Operation"
+    level: 2
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-02-02/e285730c-b20b-4abc-b915-5c83cd9f6109.pdf"
+    sha256: "be9982d279b070986b393b7793ae2de1816552ddec39f95a0a84466528d6761d"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CO-L2-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-co-l3-en-v2
+    title: "Course Accreditation Document (CAD) Computer Operation Level – 3"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-12-17/dd1c48f8-41e6-4ef4-bcab-d6596f6eacac.pdf"
+    sha256: "9dc01862a5aaba73cd137855f1d3227ae52b13817423370065eeb6877f46be6b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CO-L3-EN-V2; Course Accreditation Document (CAD)"
+  - id: sag-ict-co-l3-en-v1
+    title: "Self-Assessment Guide: Certificate in Computer Operation, Level-3"
+    occupation: "Computer Operation"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2024-04-02/9aa9fc6a-96e7-4abe-89aa-263ef329301c.docx"
+    sha256: "37149cc008c2110a3a1dee82e2bb7aea5e3bda080a08f913b3ad5ce6f5a9ebfb"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code SAG-ICT-CO-L3-EN-V1; Self-Assessment Guide (SAG); file is .docx, not PDF"
+  - id: cad-ict-cbcwf-l3-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Creative and Business Content Writing for Freelancing (Administrative Content) NSQF Level - 3"
+    occupation: "Creative and Business Content Writing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/5e679f82-7bc0-448a-9733-342340160cca.pdf"
+    sha256: "29fd58dff40baff11a69cd18208047050d1884b4c3c52422d9abef6090e7a0d6"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CBCWF-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-cbcwf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Creative and Business Content Writing for Freelancing (Creative Content) NSQF Level - 4"
+    occupation: "Creative and Business Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/2b35347f-72e6-43ba-94ac-44d11b495f5f.pdf"
+    sha256: "054b2a0c4bacd104f0c43d3fdfaa8cd7397d25f07484e288360665b9a4846c05"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CBCWF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-cbcwf-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Creative and Business Content Writing for Freelancing (Business Content) NSQF Level - 5"
+    occupation: "Creative and Business Content Writing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/8207dbee-1e56-400a-8069-1fa93cbdd18e.pdf"
+    sha256: "511a15764b8a5c1c930ec32fb9a26f955fdf8d5f1655039e5ebfa8745e6510b1"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-CBCWF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-dsabd-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents for National Skill Certificate in Data Science - Analytics and Big Data NSQF (BNQF) Level - 4"
+    occupation: "Data Science-Analytics and Big Data"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-07-03/a6bce386-093a-4efe-a62f-45fddf78a4d2.pdf"
+    sha256: "3eb485cbe00562c9eed7b777b9018905e86de4a19506b20284a5d887afc9f0ca"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-DSABD-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-dmsm-l3-en-v1
+    title: "Course Accreditation Document (CAD) Desktop Motherboard Servicing and Maintenance Level – 3"
+    occupation: "Desktop Motherboard Servicing and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-12-30/5f5e1549-78aa-4a99-851a-1125ff1934ee.pdf"
+    sha256: "b3f8bc87775f9c0b6a65ebb786b72bf07edfc93ac524cad9fc4e8d557420fe55"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-DMSM-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-dmf-l3-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Digital Marketing NSQF Level - 3"
+    occupation: "Digital Marketing for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-02-13/ad91f5e4-2ab0-4274-a87c-9a717b37962f.pdf"
+    sha256: "07b7c7fc29414074540c81077c12293e8a1a54c37875ef62c16c7423c9ad2bcc"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-DMF-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-dmf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Digital Marketing NSQF Level - 4"
+    occupation: "Digital Marketing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-03-22/d391f5ef-fbc9-428a-86cf-f2e608d1dbb7.pdf"
+    sha256: "3d24e133859ad9393882256962212dec461f56841d3df5e8c127d7c039c89851"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-DMF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-dmf-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Digital Marketing NSQF Level - 5"
+    occupation: "Digital Marketing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-05/f4c7d534-c8d8-4c6a-9a97-3c08f9e8853b.pdf"
+    sha256: "4c80378321c68cc80478be53f57e592b0e5a29997e63cfaedfa0a81a106db83d"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-DMF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-dmf-l6-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Digital Marketing for Freelancing NSQF Level - 6"
+    occupation: "Digital Marketing for Freelancing"
+    level: 6
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/0544ed76-ed9c-42d9-93fd-7fc1976a9f11.pdf"
+    sha256: "e6880ae70c4460af063c3ee3f07c0725c7f394bd73ab7e9852101ec0387cc6c2"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-DMF-L6-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-faso-l3-en-v1
+    title: "National Technical and Vocational Qualifications Framework Course Accreditation Documents for National Skill Certificate in Finance and Accounting Services Outsourcing NTVQF Level - 3"
+    occupation: "Finance and Accounting Services Outsourcing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-17/c3e35a03-395f-4f40-a303-454296bed4ab.pdf"
+    sha256: "fea1c4ca47df8493b7dda7619f1093d1167bccfed26077586ec628f01b3923ae"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-FASO-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-gi-l3-en-v1
+    title: "Course Accreditation Document (CAD) Geospatial Intelligence Level - 3"
+    occupation: "Geospatial Intelligence"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: "CAD-ICT-GI-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-05-25/c062a6f0-8fe0-4458-9183-1cae2c55dd85.pdf"
+    sha256: "2191f398a7c8ac726ff96558bdac7e154bfaa1de8f5fd77fae617f397922c46a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Course Accreditation Document (CAD)"
+  - id: cad-ict-gd-l2-en-v1
+    title: "Course Accreditation Document (CAD) Graphic Design Level – 2"
+    occupation: "Graphic Design"
+    level: 2
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-28/33b64a27-b29e-4c92-9daf-2dddd7ea01e6.pdf"
+    sha256: "ca1d9089a22416960b330ab88e2a1b9a119eb3335975b9c801de5f31e64d5ae9"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-GD-L2-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-gd-l3-en-v4
+    title: "Course Accreditation Document (CAD) Graphic Design Level – 3"
+    occupation: "Graphic Design"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-04-23/0466ab60-4362-4ccf-be69-472243ced75b.pdf"
+    sha256: "3cfa165948a26e8642c961d8cf4bdb0f1ef6f1745fab9af42ceccd182976c808"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-GD-L3-EN-V4; Course Accreditation Document (CAD)"
+  - id: cad-ict-gd-l4-en-v1
+    title: "Course Accreditation Document (CAD) Graphic Design Level – 4"
+    occupation: "Graphic Design"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-28/092e839c-d2be-457b-b9f2-964b22595a96.pdf"
+    sha256: "2bd30459f22ed05f23d7eea89153ceab355e10b654037ec2c43ad0a05b336a22"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-GD-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-gdf-l3-en-v4
+    title: "Course Accreditation Document (CAD) Graphic Design for Freelancing Level – 3"
+    occupation: "Graphic Design for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-04-23/1f48d170-e835-476b-adce-1fcef98dd22b.pdf"
+    sha256: "e271abd132ab3b55f924f20008b095e5af0f20190ada805c716883c8d41cf4eb"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-GDF-L3-EN-V4; Course Accreditation Document (CAD)"
+  - id: cad-ict-gdf-l4-en-v2
+    title: "Course Accreditation Document (CAD) Graphics Design for Freelancing Level: 4"
+    occupation: "Graphic Design for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: "CAD-ICT-GDF-L4-EN-V2"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-06-04/b27a0b8e-0647-4e52-bf65-8aaff06b1dce.pdf"
+    sha256: "cc5bccdb00049faff2b63deb6715039b93c56ed225ee125e7b99894f187e86d6"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Course Accreditation Document (CAD)"
+  - id: cad-ict-gdf-l5-en-v1
+    title: "National Skills Qualification Framework NSQF/BNQF Course Accreditation Documents for National Skills Certificate in Graphics Design for Freelancing NSQF/BNQF Level - 5"
+    occupation: "Graphic Design for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/4e45f6e9-bfd9-453c-b34d-22f467433a4c.pdf"
+    sha256: "683985426777d7c9e08ff8ab4ef16c6c808d1fa975279b23445480d2fc283eab"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-GDF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-hfif-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Hacking Forensic Investigation for Freelancing NSQF Level – 5"
+    occupation: "Hacking Forensic Investigation for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-10/8a6ce6cd-2d04-4da1-8eaa-14992893e78a.pdf"
+    sha256: "e5506acb543cf9100fbc919da5ed3e79c21c0fc7885df473baaeb84042ddd464"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-HFIF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-itss-l3-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents for National Skill Certificate in IT Support Service NSQF (BNQF) Level - 3"
+    occupation: "IT Support Service"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-07-04/1ca277c8-5e48-4770-bf63-9ff179ad86e1.pdf"
+    sha256: "7326d410d69a4f8bad12dc0c7f6d3ff6d4f4d53fb3fbdb86ef5080fac01403c2"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-ITSS-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-itss-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents for National Skill Certificate in IT Support Service NSQF (BNQF) Level - 4"
+    occupation: "IT Support Service"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-07-05/526165b7-d5fc-444b-8faf-038b2a3a74f4.pdf"
+    sha256: "0c433afc85bb1e71a8a757c2a49f81e67f79e291d4a4f5675c9d4fe8a1ef76dd"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-ITSS-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-itss-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents for National Skill Certificate in IT Support Service NSQF (BNQF) Level - 5"
+    occupation: "IT Support Service"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-07-05/5ab0dbd7-d270-4353-bb8f-00ffa5001dd7.pdf"
+    sha256: "0803acaacb9b4cc4c46de4d91c5aeb8e9647a91c30fa10f9fb39bcb3b9447c7f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-ITSS-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-itss-l6-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents for National Skill Certificate in IT Support Service NSQF (BNQF) Level - 6"
+    occupation: "IT Support Service"
+    level: 6
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-07-05/6417ab2d-2f76-435c-be10-0e4f162679a3.pdf"
+    sha256: "ce2f9e768c157ad168d9f5ed68fce76ba807b4de6caa50156a4328ec2e83ec68"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-ITSS-L6-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-jcwf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Journalistic Content Writing for Freelancing NSQF Level - 4"
+    occupation: "Journalistic Content Writing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/c66309bb-676a-4de1-9e46-1833cee5ed0c.pdf"
+    sha256: "a2cb03d29dd9ba9d227735a8b572240674838f5c1c366c380af651ac2b41f184"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-JCWF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-lsm-l3-en-v1
+    title: "Course Accreditation Document (CAD) Laptop Servicing and Maintenance Level – 3"
+    occupation: "Laptop Servicing and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-28/cb95d19a-9d6b-4763-a618-15aa1d448994.pdf"
+    sha256: "2e1f0ccc8c36e7742a1293776df20cca819d974a1e7d327c8a3073e5dbf31b22"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-LSM-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-ms-l4-en-v1
+    title: "National Technical and Vocational Qualifications Framework Course Accreditation Documents for National Skill Certificate in Medical Scribing (ICT Sector), NTVQF Level - 4"
+    occupation: "Medical Scribing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-16/80a946f2-bef0-4a0b-b067-785f0f652899.pdf"
+    sha256: "4aeb1dbdeacd2d23549e8e048017918b3c21cfb3e384f1cff097f183e198c059"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-MS-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-na-l5-en-v1
+    title: "Course Accreditation Document (CAD) Network Administration Level - 5"
+    occupation: "Network Administration"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-08-28/68614299-9533-4382-83ab-24924a261698.pdf"
+    sha256: "5d202a44105e89c197f0d7404ade81b23b3b62e941516fd85539675e09e57e3a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-NA-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-nssf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Network and System Security for Freelancing NSQF Level – 4"
+    occupation: "Network and System Security for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/2c790d7a-4119-4884-b8c4-8791e12d7bf6.pdf"
+    sha256: "5a75325e1e1856a3f273af0addeb4e092aafd4cbb267cbc6260819d5ecf0fddb"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-NSSF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-nssf-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Network and System Security for Freelancing NSQF Level – 5"
+    occupation: "Network and System Security for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/1c12c2f0-1410-4f94-8507-9cebe14904a7.pdf"
+    sha256: "b477140326a8e9e2ac33f8b65f44f5b65060b685db01e3d8930d55064e58bb77"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-NSSF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-ptf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Penetration Testing for Freelancing NSQF Level – 4"
+    occupation: "Penetration Testing for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/16b36d4d-2ebc-4160-8ce9-438ac04e440d.pdf"
+    sha256: "9ade5e894a9d7aae67c5299871211309a942fb1f59b0a971de518b1585f6294f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-PTF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-ptf-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Penetration Testing for Freelancing NSQF Level – 5"
+    occupation: "Penetration Testing for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-09/959e5d91-ab8f-49df-9d03-36a5ea9092f5.pdf"
+    sha256: "6e2f713946bfec1e34d6d82b087974c2271f0e2f73547ef32dcc27974a1b7496"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-PTF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-psm-l3-en-v1
+    title: "Course Accreditation Document (CAD) Printer Servicing and Maintenance Level – 3"
+    occupation: "Printer Servicing and Maintenance"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-03-25/7f154f47-89c5-4413-9799-b0f1e825869b.pdf"
+    sha256: "0151e8e76040eb5a79705b2a6c0d847146f4c8525ece16ddc7b6a0b9843ecc9e"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-PSM-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-psp-l3-en-v1
+    title: "Course Accreditation Document (CAD) Problem Solving with Python Level – 3"
+    occupation: "Problem Solving with Python"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-01-09/e91db2fa-bcee-409b-82f6-f3ebe33c2939.pdf"
+    sha256: "4a6d860104b37e7131b2afdea6965832a3ffa0fd2fb2302b2e501d4ad99e118a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-PSP-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-pbs-l3-en-v1
+    title: "National Technical and Vocational Qualifications Framework Course Accreditation Documents for National Skill Certificate in Professional Back Officer Services (ICT Sector), NTVQF Level - 3"
+    occupation: "Professional Back-office Service"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-16/212dff8a-dbe7-4039-90f1-df10c29f260b.pdf"
+    sha256: "691007b0b5a4faae0cf1b39ba6ac7215e524f8915e00cad409159f874ca193ac"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-PBS-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-pcs-l3-en-v1
+    title: "Course Accreditation Document (CAD) Professional Customer Services Level – 3"
+    occupation: "Professional Customer Services"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-10-19/a721bf29-4090-42a3-8438-b2f1336f11e9.pdf"
+    sha256: "b913a5bd1c8c0f4512e68db86cb4fff83bbc50482c476a96c2ab4f1e10663694"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-PCS-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-pdcm-l3-en-v1
+    title: "Course Accreditation Document (CAD) Professional Digital Content Management Level – 3"
+    occupation: "Professional Digital Content Management"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-10-19/5ab1130b-4967-4c96-a8d9-0db3ed1ffd4e.pdf"
+    sha256: "473c3cf92dfdf8bc8fbfb1c2f433842198e085682d696a662584ca427ce5fc05"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-PDCM-L3-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-seo-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Search Engine Optimization NSC Level - 4"
+    occupation: "Search Engine Optimization"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-02-16/03f304f3-2588-4419-851e-6f9f094f52db.pdf"
+    sha256: "9fc01bb769e08fb93e0a9cec4ac22fe9df7e0c721b2f765ff1cf7d20d77c4f04"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-SEO-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-sa-l5-en-v1
+    title: "Course Accreditation Document (CAD) Server Administration Level - 5"
+    occupation: "Server Administration"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-08-28/4e8f466b-8fdd-4e09-ae1c-fd1c5c3ed002.pdf"
+    sha256: "4993743f5cbfa5abecbed8e4dec2753555a88dd319df69b560a9da5d39902876"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-SA-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-sda-l5-en-v1
+    title: "Course Accreditation Document (CAD) Software Design and Architecture Level – 5"
+    occupation: "Software Design and Architecture"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-09-26/443a765a-aaef-4a10-b9e1-f99468fa726e.pdf"
+    sha256: "81202b661f14b129cfa8b14aad6e66d231fec1b32ee259c9f1b3af07d0aedaa5"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-SDA-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-sqa-l3-en-v1
+    title: "Course Accreditation Document (CAD) SOFTWARE QUALITY ASSURANCE Level - 3"
+    occupation: "Software Quality Assurance"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: "CAD-ICT-SQA-L3-EN-V1"
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2025-07-08/fa416eef-10c1-4248-a0b5-74b63465e1f9.pdf"
+    sha256: "10682148767397e113058c14cfc755542f981cc330c481fb575144e9de50716a"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "Course Accreditation Document (CAD)"
+  - id: cad-ict-ssf-l4-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Software Security for Freelancing NSQF Level – 4"
+    occupation: "Software Security for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-10/d623728a-d5b2-4d2f-b6f2-9cf9f7bb83fd.pdf"
+    sha256: "054d3b6b33d6be619673f7940ddec6d1a58947841d3f1fc617a23f821673da8f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-SSF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-ssf-l5-en-v1
+    title: "National Skills Qualifications Framework Course Accreditation Documents (CAD) for National Skills Certificate in Software Security for Freelancing NSQF Level – 5"
+    occupation: "Software Security for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-10/360e652a-ac51-483b-a0b5-4c7d1bc5dae7.pdf"
+    sha256: "d808f1a1991e75d75f5b290d498aa31762091daaf1afc5dcd430be4bcc044a14"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-SSF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-wddn-l4-en-v1
+    title: "Course Accreditation Document (CAD) Web Application Development with ASP.Net Level – 4"
+    occupation: "Web Application Development with ASP.Net"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-10-23/640f2597-1288-49e7-b659-d772f1996b39.pdf"
+    sha256: "dc36af2930b48d5648e1140e7a31205fde26917b97eaf13be75ffe7fc44d482f"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-WDDN-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-wadp-l4-en-v1
+    title: "Course Accreditation Document (CAD) Web Application Development with Python Level – 4"
+    occupation: "Web Application Development with Python"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2023-01-08/fbb03da4-172a-4fdb-94fd-13720a1d4820.pdf"
+    sha256: "b534446445b0d78370fcc2ed2744d90321ef1f7232a71fa9f98c57152db9bf22"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-WADP-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-wd-l3-en-v2
+    title: "Course Accreditation Document (CAD) Web Design Level – 3"
+    occupation: "Web Design"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-01-19/3849a62a-ecdd-4ea0-aede-2c6726e2d1e4.pdf"
+    sha256: "1b38466fd98e606beff7e8114f2f731940e3a509f28b9cd6429d073d7721629b"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-WD-L3-EN-V2; Course Accreditation Document (CAD)"
+  - id: cad-ict-wddf-l3-en-v2
+    title: "Bangladesh National Qualification Framework BNQF Course Accreditation Documents for National Skills Certificate in Web Design and Development NSC/BNQF Level-3"
+    occupation: "Web Design and Development for Freelancing"
+    level: 3
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2026-04-30/f467dbc0-ecef-45a4-9f49-d6a060761da5.pdf"
+    sha256: "b6b7327dd3aff63cb758ef25e8add8eeb9a40082c012e938e60e0b7094d047ce"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-WDDF-L3-EN-V2; Course Accreditation Document (CAD)"
+  - id: cad-ict-wddf-l4-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in Web Design and Development for Freelancing NSQF/BNQF Level-4"
+    occupation: "Web Design and Development for Freelancing"
+    level: 4
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/86aa3d6e-81f4-484b-9ac7-984c2f7a0968.pdf"
+    sha256: "12ad5ff5d7de6b9cd64c4f7a9b97278dffee2a0952fd08b8c0682ceb7f7838de"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-WDDF-L4-EN-V1; Course Accreditation Document (CAD)"
+  - id: cad-ict-wddf-l5-en-v1
+    title: "National Skills Qualification Framework Course Accreditation Documents for National Skills Certificate in Web Design and Development for Freelancing NSQF/BNQF Level-5"
+    occupation: "Web Design and Development for Freelancing"
+    level: 5
+    sector: ICT
+    doc_type: "assessment"
+    code: null
+    language: "en"
+    url: "https://tam.skillsportal.gov.bd/api/file-download?fileUrl=downloadFile/2022-05-08/52aaca4a-d61a-4b55-8ec9-0a0a954d749f.pdf"
+    sha256: "0f55d4a0a6f8ce5ec23c6e436d2afa1706e6e70663c2f48329d46ec26bee0519"
+    publisher: National Skills Development Authority
+    found_on: "https://www.skillsportal.gov.bd/#/tam-list"
+    access: local_only
+    notes: "no code read from cover; skills portal code CAD-ICT-WDDF-L5-EN-V1; Course Accreditation Document (CAD)"
+  - id: guideline-ict-freelancer-skills-certification-2020
+    title: "আইসিটি ফ্রিল্যান্সারদের দক্ষতা সনদায়ন গাইডলাইন, ২০২০"
+    occupation: null
+    level: null
+    sector: ICT
+    doc_type: "other"
+    code: null
+    language: "bn"
+    url: "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nsda/2024/12/ec32ce415c5b49d08d2ca826c915f023.pdf"
+    sha256: "fd6343106e21b14c525008762e9b256634c00139bfd8aa41716e1abe89f6f53e"
+    publisher: National Skills Development Authority
+    found_on: "https://nsda.gov.bd/pages/static-pages/6922dd02933eb65569e13246"
+    access: local_only
+    notes: "Bangla only; guideline on skills certification of ICT freelancers (not occupation-specific); title taken from the download page link text because the PDF uses a legacy Bangla font"
+
+# ICT occupation/level pairs from the NSDA overall index (docx) for which no document URL was found.
+missing: []
+
+# Other sectors' document listing pages seen while browsing (not catalogued here):
+#   Curriculum index (sector table):             https://nsda.gov.bd/pages/static-pages/6922df84933eb65569e227da
+#   Informal sector (curriculum):                https://nsda.gov.bd/pages/static-pages/6922ded4933eb65569e1db2f
+#   RMG & Textile (curriculum):                  https://nsda.gov.bd/pages/static-pages/6922de74933eb65569e1aba9
+#   Construction (curriculum):                   https://nsda.gov.bd/pages/static-pages/6922dc2b933eb65569e0ec11
+#   Light Engineering (curriculum):              https://nsda.gov.bd/pages/static-pages/6922df59933eb65569e21629
+#   Misc / Training & Assessment methodology:    https://nsda.gov.bd/pages/static-pages/6922dd7d933eb65569e1538d
+#   Trainer manual / CBLM, all sectors (Construction, Informal, Light Engineering, RMG & Textile,
+#     Training & Assessment, Agro Food, Plastic, Tourism & Hospitality, Logistic):
+#                                                https://nsda.gov.bd/pages/static-pages/6922e14f933eb65569e2b744
+#   CBT&A (English version), Training & Assessment: https://nsda.gov.bd/pages/static-pages/6b068787ace001488a672cae
+#   Production Supervision in Food Industry L3 (Agro Food CBLM): https://nsda.gov.bd/pages/files/69686b854046bac71c0a7cef
+#   National Skills Portal TAM list (all sectors; filter by industrial sector): https://www.skillsportal.gov.bd/#/tam-list

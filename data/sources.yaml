@@ -1,0 +1,13 @@
+# Data sources (see DATA_POLICY.md and docs/DECISIONS.md). Third-party content is never committed;
+# only metadata. Per-file URLs and sha256 checksums live in the linked catalog files.
+sources:
+  - id: nsda-ict
+    publisher: National Skills Development Authority (NSDA), Bangladesh
+    urls:
+      - https://nsda.gov.bd
+      - https://www.skillsportal.gov.bd/#/tam-list   # list backed by tam.skillsportal.gov.bd/api
+    license: "All rights reserved. Document copyright page: written permission from NSDA required for reproduction."
+    use: "Public layer: metadata only. Full text: local_only, fetched on demand by the user's machine."
+    robots: "nsda.gov.bd and skillsportal.gov.bd serve no robots.txt (checked 2026-12-09)"
+    accessed: 2026-12-09
+    catalog: data/catalog/nsda-ict.yaml   # 231 ICT documents with url + sha256

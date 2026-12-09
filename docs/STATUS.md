@@ -12,8 +12,14 @@ Done:
 - Owner decisions recorded in DECISIONS.md: ICT/software slice, NC sources allowed, no permission letters (NSDA
   link-only), paste-in job postings, Wikimedia contact = repo URL later. NSDA "written permission" clause verified
   in an NSDA ICT CS PDF. Installed poppler-utils (PDF text tools; undo: `sudo apt remove poppler-utils`).
+- NSDA rule revised to two-tier (public metadata / local on-demand full text); fetch tool planned for Phase 3.
+- data/catalog/nsda-ict.yaml: 231 NSDA ICT docs (70 CS, 25 curricula, 62 CBLM, 73 assessment, 1 other), metadata +
+  url + sha256 only, all access: local_only. Spot-checked 2 checksums. Includes AI standards (AI-Assisted Workplace
+  Solutions L4, AI in Immersive Technology L6). Known issues in entry notes (DEMO placeholder, scanned covers,
+  code mismatches). data/sources.yaml started.
+- Freshness finding: ESCO API has no generative-AI / LLM / prompt-engineering skills; plan an own-words
+  "AI-era skills" layer + dated documents + paste-in postings for current demand.
 Next:
-- Owner (optional): collect URLs (not files) of NSDA ICT competency standard PDFs for the link-only catalog.
 - Phase 2 start: write data/sources.yaml entries (ESCO, O*NET ICT subset), then lesson on chunking + metadata.
 Open decisions: repo license (MIT suggested), embedding model (bge-m3 early favourite; decide with gold set),
 whether restating facts from BD govt pages in our own words is OK (survey open question).
