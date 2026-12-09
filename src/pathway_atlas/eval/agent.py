@@ -58,8 +58,8 @@ async def _run_all(cases: list[dict], model: str, run_no: int) -> list[dict]:
         rows.append({"run": run_no, "id": case["id"], "checks": checks,
                      "passed": all(v is not False for v in checks.values()),
                      "seconds": round(time.perf_counter() - t, 1), "tools": [s["tool"] for s in r["steps"]],
-                     "repaired": r["repaired"], "unknown_urls": r["citations"]["unknown_urls"],
-                     "answer": r["answer"]})
+                     "repaired": r["repaired"], "red_removed": r["red_removed"],
+                     "unknown_urls": r["citations"]["unknown_urls"], "answer": r["answer"]})
         failed = [k for k, v in checks.items() if v is False]
         print(f"  {case['id']:4} {'PASS' if not failed else 'FAIL':4} {rows[-1]['seconds']:5.1f}s "
               f"tools={','.join(rows[-1]['tools']) or '-'}{'  failed: ' + ','.join(failed) if failed else ''}",
@@ -94,6 +94,7 @@ def _summary(rows: list[dict], cases: list[dict], repeat: int) -> None:
     totals = [sum(r["passed"] for r in rows if r["run"] == k) for k in range(1, repeat + 1)]
     n = len(cases)
     extra = (f"   repaired {sum(r['repaired'] for r in rows)}, "
+             f"RED lines removed {sum(bool(r.get('red_removed')) for r in rows)}, "
              f"mean {sum(r['seconds'] for r in rows) / len(rows):.1f}s")
     if repeat == 1:
         print(f"  {'CASES':11} {totals[0]:>3}/{n}{extra}")

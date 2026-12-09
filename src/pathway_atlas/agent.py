@@ -48,6 +48,25 @@ Rules:
 - Answer in the user's language, concise, with short headings or lists."""
 
 
+# Lines like "- React", "* SQL", "• Git", "1. Docker": requirement lines of a pasted posting.
+REQ_LINE = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+\S", re.M)
+
+POSTING_NOTE = """
+This message contains a pasted job posting. Call analyze_job_requirements with the posting text first (not
+compare_occupations), then compare its requirements with the skills the user says they have. Put practice tips,
+project ideas and time estimates under a heading ending with "(AI-generated)"."""
+
+
+def looks_like_posting(question: str) -> bool:
+    """Rule-based router (no LLM): 2+ bullet or numbered lines = a pasted posting. The model alone kept choosing
+    compare_occupations for a short titled posting (dev d08), whatever the prompt or tool descriptions said."""
+    return len(REQ_LINE.findall(question)) >= 2
+
+
+def system_prompt(question: str) -> str:
+    return SYSTEM + (POSTING_NOTE if looks_like_posting(question) else "")
+
+
 def _server() -> StdioServerParameters:
     """Our MCP server as a subprocess. The SDK passes only a safe minimal environment (PATH, HOME...), so forward
     the service settings explicitly, or OLLAMA_HOST / QDRANT_URL would silently not reach the tools."""
@@ -100,6 +119,17 @@ def red_names(answer: str) -> list[str]:
     return [n for n in RED_NAMES if n.lower() in low]
 
 
+def red_lines(answer: str) -> list[str]:
+    """The lines of the answer that name a RED source (quoted back to the model in the repair turn)."""
+    return [ln.strip() for ln in answer.splitlines() if red_names(ln)]
+
+
+def strip_red_lines(answer: str) -> str:
+    """Last resort when the repair turn still names a RED source: drop every line that names one. Whole lines go,
+    because a half-cut list item reads worse than a missing one; the run records what was removed."""
+    return "\n".join(ln for ln in answer.splitlines() if not red_names(ln))
+
+
 def _norm(url: str) -> str:
     """http and https, and a trailing slash, name the same resource (ESCO ids are http://, models write https://)."""
     return re.sub(r"^https?://", "", url.rstrip("./"))
@@ -111,12 +141,13 @@ def _log(text: str) -> None:
 
 async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_STEPS, verbose: bool = True) -> dict:
     """Returns {"answer", "steps": [{"tool", "arguments", "is_error", "chars", "seconds"}], "turns", "stopped",
-    "repaired", "citations": {"cited", "unknown_urls"}, "red_names"} (both checked after the repair turn)."""
+    "repaired", "citations": {"cited", "unknown_urls"}, "red_names", "red_removed"} (checked after the repair turn;
+    red_removed = lines the code deleted because they still named a RED source)."""
     log = _log if verbose else (lambda _: None)
     trace, tool_texts = [], []
     async with _connect() as client:
         tools = to_ollama_tools((await client.list_tools()).tools)
-        messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+        messages = [{"role": "system", "content": system_prompt(question)}, {"role": "user", "content": question}]
         for turn in range(1, max_steps + 1):
             t = time.perf_counter()
             msg = await asyncio.to_thread(_chat, model, messages, tools)
@@ -163,11 +194,18 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
                             "results, or no url.")
         if red:
             problems.append("These sources must not be recommended (their terms forbid reuse): " + ", ".join(red)
-                            + ". Remove them; name only resources that appear in a tool result.")
+                            + ". Delete these lines completely, do not reword them:\n"
+                            + "\n".join(f"  {ln}" for ln in red_lines(answer))
+                            + "\nName only resources that appear in a tool result.")
         log(f"[repair] {' '.join(problems)}")
-        messages.append({"role": "user", "content": " ".join(problems) + " Rewrite the full answer."})
+        messages.append({"role": "user", "content": " ".join(problems) + "\nRewrite the full answer."})
         answer = (await asyncio.to_thread(_chat, model, messages, None))["content"]
         turns, repaired = turns + 1, True
         cites, red = check_citations(answer, tool_texts), red_names(answer)
+    red_removed = []
+    if red:  # the model kept a RED name even after repair: remove those lines in code, and say so in the result
+        red_removed = red_lines(answer)
+        log(f"[red] removed {len(red_removed)} line(s) naming {', '.join(red)}")
+        answer = strip_red_lines(answer)
     return {"answer": answer, "steps": trace, "turns": turns, "stopped": stopped, "repaired": repaired,
-            "citations": cites, "red_names": red}
+            "citations": cites, "red_names": red_names(answer), "red_removed": red_removed}

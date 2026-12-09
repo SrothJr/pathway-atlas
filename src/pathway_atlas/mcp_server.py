@@ -299,7 +299,8 @@ def analyze_job_requirements(
     per_requirement: Annotated[int, Field(ge=1, le=5, description="matches per single requirement")] = 3,
 ) -> JobAnalysis:
     """Map a pasted job posting onto the ICT career map: matching occupations, the skills/tools it asks for, and
-    a per-requirement breakdown.
+    a per-requirement breakdown. Use it whenever the user pastes a posting, even a short one (a job title plus a
+    few requirement lines) and even when they also ask what they are missing.
 
     `matches` (whole posting, best first) is the best ranking for a quick overview. `requirements` covers more of
     what the posting asks for (on long postings ~0.73 vs ~0.60 of the right cards): use it for a gap analysis,
@@ -366,7 +367,9 @@ def compare_occupations(
     """Compare target jobs: required skills (ESCO essential), tools in demand (O*NET), preparation needed (O*NET
     Job Zone), what the jobs share, and, if known_skills are given, which requirements the user already covers.
 
-    Use it to choose between career targets or to start a gap analysis from a CV. Pass skills as short names;
+    Use it to choose between career targets named by the user, or for a gap analysis from a CV against named jobs.
+    Not for a pasted job posting (a title followed by requirement lines): use analyze_job_requirements for that,
+    so the posting's own requirements are compared, not a generic job profile. Pass skills as short names;
     check `known_skills` for how each was linked: 'uncertain' links (e.g. a framework not in the map) never count.
     'known: false' means 'no exact match', not 'certainly missing': judge broad ESCO skills from the CV.
     Cite esco_url / onet_url.
