@@ -9,10 +9,14 @@ Done:
 - Lesson 1 check: PASSED (4/4 after one correction: cosine divides by the *product* of lengths, not the sum).
 - Phase 1 survey done: docs/research/phase1-data-survey.md (31 sources: 8 GREEN, 3 YELLOW, 20 RED; incl. LinkedIn,
   Next Jobz, Facebook/Instagram on user request). Spot-checked O*NET (CC BY 4.0) and data.gov.bd (print-only) myself.
+- Owner decisions recorded in DECISIONS.md: ICT/software slice, NC sources allowed, no permission letters (NSDA
+  link-only), paste-in job postings, Wikimedia contact = repo URL later. NSDA "written permission" clause verified
+  in an NSDA ICT CS PDF. Installed poppler-utils (PDF text tools; undo: `sudo apt remove poppler-utils`).
 Next:
-- Owner decisions on survey open questions (slice, NSDA/BTEB permission letters, commercial use, Wikimedia contact).
+- Owner (optional): collect URLs (not files) of NSDA ICT competency standard PDFs for the link-only catalog.
+- Phase 2 start: write data/sources.yaml entries (ESCO, O*NET ICT subset), then lesson on chunking + metadata.
 Open decisions: repo license (MIT suggested), embedding model (bge-m3 early favourite; decide with gold set),
-corpus domain slice.
+whether restating facts from BD govt pages in our own words is OK (survey open question).
 
 ## Session 1 (2026-12-09)
 Done:
