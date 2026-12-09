@@ -1,0 +1,8 @@
+# Practice / learning sources for get_prep_material. LINK-ONLY: we store metadata, never the content.
+# Filled only from docs/research/prep-sources-survey.md; the tool returns entries with verdict GREEN only.
+#
+# Fields: id, title, url, owner, license, license_url, kind (questions | exercises | docs | course), lang,
+#         skills (terms matched as whole words against skill/tool card titles and alternative labels),
+#         accessed (date the license was checked), verdict (GREEN | YELLOW | RED), notes
+version: 0
+sources: []

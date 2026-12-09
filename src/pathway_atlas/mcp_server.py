@@ -17,6 +17,7 @@ from mcp_types import ToolAnnotations
 from pydantic import BaseModel, Field
 
 from pathway_atlas.jobs import analyze_posting
+from pathway_atlas.prep import prep_material
 from pathway_atlas.store import search
 
 Kind = Literal["occupation", "skill", "tool"]
@@ -67,6 +68,59 @@ class JobAnalysis(BaseModel):
     requirements: list[Requirement] = Field(description="per-requirement breakdown, in posting order")
     set_aside: list[str] = Field(description="lines not searched: degree, years of experience, logistics")
     skipped: list[str] = Field(description="requirements beyond the per-call limit, not searched")
+
+
+class CardRef(BaseModel):
+    """A short pointer to a card (call search_resources with the title for the full card)."""
+
+    id: str
+    kind: Kind
+    title: str
+    source_id: str
+
+
+class Evidence(BaseModel):
+    statement: str = Field(description="what the source says, in our words; cite url")
+    card_id: str
+    source_id: str
+    url: str
+
+
+class PracticeSource(BaseModel):
+    title: str
+    url: str
+    owner: str
+    license: str
+    license_url: str
+    kind: str = Field(description="questions | exercises | docs | course")
+    lang: str
+
+
+class JobLink(BaseModel):
+    esco: CardRef | None = Field(description="closest ESCO occupation")
+    onet: CardRef | None = Field(description="closest O*NET occupation")
+
+
+class PrepMaterial(BaseModel):
+    skill: Card | None = Field(description="the card the skill text was linked to (None: nothing found)")
+    twins: list[Card] = Field(description="the same skill/tool in the other source")
+    alternatives: list[CardRef] = Field(description="other candidates, in case the link is wrong")
+    occupation: JobLink | None = Field(description="the job, linked in each source (None: no job given)")
+    importance: dict[str, str] = Field(description="per source: how important the skill is for the job. "
+                                       "ESCO: essential/optional. O*NET: in demand/hot technology (US postings). "
+                                       "Not a proficiency level.")
+    evidence: list[Evidence]
+    related: list[CardRef] = Field(description="similar skills/tools in the map")
+    practice_sources: list[PracticeSource] = Field(description="open-licensed, link-only practice/learning sources")
+    note: str
+
+
+PREP_NOTE = ("Practice questions or explanations you write from this material are AI-generated: label them so. "
+             "This is preparation for the skill, not the employer's real test.")
+
+
+def _ref(hit: dict) -> CardRef:
+    return CardRef(**{f: hit[f] for f in CardRef.model_fields})
 
 
 def _card(hit: dict) -> Card:
@@ -131,6 +185,38 @@ def analyze_job_requirements(
         requirements=[Requirement(requirement=q["requirement"], matches=[_card(h) for h in q["matches"]])
                       for q in r["requirements"]],
         set_aside=r["set_aside"], skipped=r["skipped"])
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False))
+def get_prep_material(
+    skill: Annotated[str, Field(description="a skill or tool name, e.g. 'PostgreSQL' or 'unit testing'")],
+    occupation: Annotated[str | None, Field(description="target job, e.g. 'database administrator'")] = None,
+) -> PrepMaterial:
+    """Material to prepare for one skill: the cited skill cards (definition, from ESCO and/or O*NET), how important
+    the skill is for the target job according to each source, related skills, and links to open-licensed
+    practice sources.
+
+    Use it per gap skill (e.g. from analyze_job_requirements) to write practice questions or a study note.
+    Check `skill`: if it looks wrong, pick from `alternatives` and call again with that title (English titles link
+    best; Bangla input links less reliably). Cite `evidence` urls. Everything you generate from this is
+    AI-generated and must be labeled so; it is skill practice, not the employer's real exam.
+    """
+    skill = skill.strip()
+    if not skill:
+        raise ToolError("skill is empty")
+    try:
+        r = prep_material(skill, (occupation or "").strip() or None)
+    except Exception as exc:
+        raise _backend_error(exc) from exc
+    occ = r["occupation"]
+    return PrepMaterial(
+        skill=_card(r["skill"]) if r["skill"] else None, twins=[_card(t) for t in r["twins"]],
+        alternatives=[_ref(a) for a in r["alternatives"]],
+        occupation=JobLink(**{k: (_ref(v) if v else None) for k, v in occ.items()}) if occ else None,
+        importance=r["importance"], evidence=[Evidence(**e) for e in r["evidence"]],
+        related=[_ref(h) for h in r["related"]],
+        practice_sources=[PracticeSource(**{f: s[f] for f in PracticeSource.model_fields}) for s in r["practice_sources"]],
+        note=PREP_NOTE)
 
 
 def main() -> None:
