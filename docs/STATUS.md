@@ -11,11 +11,11 @@ Done:
 - Conclusion: open data cannot order core ICT skills; the product needs hand-written (or reviewed AI-proposed)
   labeled edges for that part.
 Next (new session):
-- Owner decides edge sources (Lesson 15 section 4) and answers Lesson 15 check questions.
+- Owner decided edge sources: ESCO needs (reviewed) + O*NET stepping stones + hand-written core; AI-proposed
+  edges OK in principle with human approval, deferred (DECISIONS.md). Owner answers Lesson 15 check questions.
 - Then: SQLite edge table (from, to, type, source, confidence, reason), loader with cycle check, first edges
   (filtered ESCO needs + O*NET stepping stones + a small hand-written core set), then check_prerequisites.
-Open decisions: edge sources for the prerequisite graph (esp. whether AI-proposed edges, reviewed and labeled, are
-OK); repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM reranker is
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM reranker is
 acceptable inside MCP tools (default: off), whether YELLOW link-only sources may be listed (default: no).
 
 ## Session 5f (2026-12-10): HTTP transport

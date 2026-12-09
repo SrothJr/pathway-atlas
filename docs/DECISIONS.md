@@ -117,3 +117,9 @@
   stateless, JSON responses, LOOPBACK ONLY (SDK DNS-rebinding protection is automatic there; other hosts are
   refused until auth + rate limits exist). Embedding cache writes are atomic (parallel requests). Hosted-mode
   prerequisites listed in Lesson 14 section 5 (auth, allowed hosts, no on-disk vectors of user queries).
+- 2026-12-10 Prerequisite graph edge sources (Lesson 15): now = (1) ESCO hasEssentialSkill edges kept only after
+  review, source esco, CC BY 4.0; (2) O*NET stepping stones (related job AND higher Job Zone), job -> job, source
+  onet, CC BY 4.0; (3) hand-written edges for core ICT skills, each with a one-line reason, owner-reviewed, labeled
+  `hand-written`. Never: broaderSkill / optional / related turned into prerequisites. (4) AI-proposed edges are
+  acceptable in principle to the owner if a human approves each one and it stays labeled AI-generated; deferred
+  to a later step (generated offline only, never inside an MCP tool).
