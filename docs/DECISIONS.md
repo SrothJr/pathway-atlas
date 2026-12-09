@@ -142,3 +142,11 @@
   coaching sites stay RED. Clearest bank IT source: Bangladesh Bank Assistant Director (ICT), notice 95/2026.
   Phase 5 job prep may use a hand-written exam-facts file (exam, owner, url, own-words topics, marks,
   verified date, skill tags) as context. Not built yet.
+- 2026-12-10 Owner: international software first. Bangla AND Bangladesh-specific context (exam syllabi, NSDA,
+  BD employers) are optional layers, not priorities; software skills, docs and requirements are international.
+  Knowledge sources: public is not the same as openly licensed. Index (store + serve excerpts) only openly
+  licensed docs; others link-only. Checked via GitHub API: huggingface/transformers, course, hub-docs, diffusers,
+  peft = Apache-2.0; anthropics/claude-cookbooks = MIT; anthropics/courses = NOASSERTION (archived);
+  anthropics/prompt-eng-interactive-tutorial = no license (link-only). Anthropic's docs site licence not checked
+  (link-only until checked). Repo licence covers docs inside the repo unless a file says otherwise (check per
+  repo before ingest).
