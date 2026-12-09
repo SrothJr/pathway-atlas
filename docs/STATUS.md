@@ -15,8 +15,18 @@ Next (new session), pick one:
 - Owner: Lesson 15-24 check questions.
 Decided later this session: graph files reviewed (both reviewed_by: owner, graph rebuilt); MIT license; LLM
 reranker = opt-in, off by default, user turns it on from the frontend (CLAUDE.md rule updated).
-YELLOW sources: allowed as link-only cards written in our own words (DECISIONS). Next: license survey of open
-alternatives to RED sources (Exercism, TheAlgorithms, NeetCode, Project Euler), then the YELLOW cards.
+YELLOW sources: allowed as link-only entries in our own words (DECISIONS).
+Then: docs/research/red-alternatives-survey.md (10 GREEN, 4 YELLOW, 1 RED); data/prep_sources.yaml +7 GREEN
+(Exercism problem-specifications, TheAlgorithms, javascript-algorithms, interactive-coding-challenges,
+pgexercises, Rosetta Code, karan/Projects) +10 YELLOW (CS50x, MIT OCW, OpenStax, Odin, freeCodeCamp, Pro Git,
+roadmap.sh, devops-exercises, Project Euler, Advent of Code); tool returns verdict + use; Codewars RED. NeetCode
+not listed. Docstring rewording moved unrelated cases, so it was kept word-for-word. Agent dev 10,9,9; test 9,9,9
+(t09 now passes; t03 always fails no_unknown).
+Next (new session), pick one:
+- Our own questions where no open source exists: HTML/CSS quizzes, aptitude questions (survey gap).
+- Agent: practice tips in postings name RED sites from memory (code strips them); try routing gap skills to
+  get_prep_material. Grow the dev set first (dev is near ceiling).
+- Data: ML/data prerequisite edges (t03). Job prep mode (PLAN Phase 5).
 Open decisions: none.
 
 ## Session 12 (2026-12-10): eval-agent --repeat

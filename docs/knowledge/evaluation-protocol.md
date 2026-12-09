@@ -35,7 +35,10 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
 - The agent (`eval-agent`) is NOT repeatable even at temperature 0 (Lesson 21). Measured with `--repeat 3`
   (Lesson 23): test runs gave 6, 8, 8 in one session; dev gave 8, 8, 8. Always compare agent changes with
   `--repeat 3` (or more) on both sides, in the same session.
-  Current baseline (Lesson 24, posting router): dev 10, 10, 10; test 8, 8, 8 (always fail t03, t09).
+  Baseline (practice sources v2): dev 10, 9, 9 (d02 flaky); test 9, 9, 9 (always fail t03).
+- Tool descriptions are part of the prompt: the agent sends every tool's docstring with every question. Changing one
+  word in get_prep_material's docstring moved d04/d07, which never call that tool (10,10,10 -> 10,8,8). Treat a
+  docstring edit as an agent change: measure it with --repeat 3.
 - Decision rule for agent changes (written before use): a change is **better** only if (a) its worst run is at
   least as good as the old best run, or (b) at least one case moves from "always fail" to "always pass" and no
   case moves the other way. Anything else is a **tie**: keep the simpler version.

@@ -179,5 +179,11 @@
   server-side LLM); the user turns it on from the frontend (a setting/tool parameter once the frontend exists).
 - 2026-12-10 YELLOW sources (prep-sources-survey.md): allowed as link-only entries. We write each course card
   ourselves from facts (topics, level, length, prerequisites, skills it maps to) plus the link; no text copied or
-  closely paraphrased, `excerpt_ok: false`, source and license recorded in data/sources.yaml. Their curricula may
+  closely paraphrased, verdict YELLOW, source and license recorded in data/prep_sources.yaml. Their curricula may
   be used as topic checklists; our own practice questions are written fresh. Provenance is never hidden.
+- 2026-12-10 Practice sources v2: get_prep_material returns GREEN and YELLOW sources, each with `verdict` and a `use`
+  rule (YELLOW: link only, never quote). Added 7 GREEN open alternatives to RED sites and 10 YELLOW courses
+  (red-alternatives-survey.md). NeetCode not listed (repo name trips the RED guard; its list points to LeetCode);
+  its pattern names may serve as a topic checklist. Codewars added to RED_NAMES. The tool's docstring is kept
+  word-for-word, because rewording it moved unrelated dev cases (see evaluation-protocol.md). Baselines: agent dev
+  10,9,9, test 9,9,9.
