@@ -4,7 +4,7 @@
 # decision: keep = loaded as a prerequisite edge (before -> after); drop = not loaded.
 # kind: learn_first | step_of | part_of | topic | related | reverse  (see docs/lessons/16-graph-store/)
 # reviewed_by: claude-draft until the owner approves; then owner.
-reviewed_by: claude-draft
+reviewed_by: owner
 edges:
   - n: 1
     before: esco:skill:d6c29154-9cc1-48a4-a2de-3d1d0d7f0831
