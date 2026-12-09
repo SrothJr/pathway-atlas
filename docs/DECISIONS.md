@@ -94,3 +94,8 @@
   v2 measured once. Rule: if C beats A by >= 0.10 equal-budget recall on v2 (dev agreeing), Phase 5 gap analysis
   uses the per-requirement breakdown as its main input. If B also has recall@10 >= A and MRR drop <= 0.05 on v2,
   candidate: round-robin `matches` for postings with >= 6 requirements. Otherwise keep the current design.
+- 2026-12-09 RESULT of the pre-registered long-posting test (Lesson 11; code frozen at ea967da before the run):
+  v2 (10 long postings, measured once): C vs A equal-budget recall 0.60 -> 0.73 (dev 0.57 -> 0.78) -> Phase 5 gap
+  analysis uses the per-requirement breakdown (`requirements`) as its main input. B: recall@10 0.28 -> 0.33 but
+  MRR 0.74 -> 0.63 (drop > 0.05) -> `matches` stays the whole-posting ranking. Bangla v2 posting worse
+  (0.58 -> 0.42): not tuned on; candidate for the next dev set.

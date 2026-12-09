@@ -110,8 +110,9 @@ def analyze_job_requirements(
     """Map a pasted job posting onto the ICT career map: matching occupations, the skills/tools it asks for, and
     a per-requirement breakdown.
 
-    Use `matches` (whole posting, best first) as the overall answer and `requirements` to explain each line of
-    the posting, e.g. for a gap analysis against what the user already knows. Requirements whose matches look
+    `matches` (whole posting, best first) is the best ranking for a quick overview. `requirements` covers more of
+    what the posting asks for (on long postings ~0.73 vs ~0.60 of the right cards): use it for a gap analysis,
+    requirement by requirement, against what the user already knows. Requirements whose matches look
     unrelated are probably not covered by the map (e.g. certifications like CCNA): say so instead of guessing.
     `set_aside` lists lines that were not searched (degree, years of experience, logistics).
     Splitting is rule-based (no language model), so unusual formatting can produce odd requirement lines.

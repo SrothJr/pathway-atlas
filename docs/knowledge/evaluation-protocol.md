@@ -6,8 +6,9 @@ How we measure changes without fooling ourselves. Applies to every future sessio
 
 | file | role | questions | rule |
 |---|---|---|---|
-| `eval/gold_v0.yaml` | **dev** (tuning) | 28 English | Try ideas, tune knobs, read misses. Its scores are optimistic. |
+| `eval/gold_v0.yaml` | **dev** (tuning) | 36 (28 short + 8 long postings, 1 Bangla) | Try ideas, tune knobs, read misses. Its scores are optimistic. |
 | `eval/gold_v1.yaml` | **test** (held out) | 33 (6 Bangla, 10 postings) | Only *measure*. Never change a setting *because* v1 got better. |
+| `eval/gold_v2.yaml` | **test** (held out) | 10 long postings (1 Bangla) | Same rule. Used once for the Lesson 11 split-vs-whole test. |
 
 Both are synthetic and hand-written. Right answers were judged from card titles before running any search.
 
@@ -20,7 +21,8 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
 ## Workflow for a change (new chunking, model, prompt, tool search...)
 
 1. Tune/compare on v0: `uv run pathway-atlas eval-retrieval ...` and `eval-answers`.
-2. Pick the setting on v0 alone. Write it down (DECISIONS.md) *before* step 3.
+2. Pick the setting on v0 alone. Write it down (DECISIONS.md) *before* step 3. Better: pre-register the
+   comparison and the decision rule before even running dev, and commit the code before the test run (Lesson 11).
 3. Measure once on v1: `--gold eval/gold_v1.yaml`. Report it, even if it's worse.
 4. If v1 disagrees, don't switch on v1's evidence. Note the candidate and re-check it when the dev set grows.
 5. Bug fixes found by reading v1 answers (e.g. wrong answer language) are OK if no v1 score is being optimised.
@@ -39,5 +41,5 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
 More dev questions so knobs can be re-checked: postings with tools not in the corpus (like Flutter), more
 Bangla, mixed Bangla-English postings, CV-style "I know X, Y" questions, BD-specific facts that should
 get "not covered by the sources".
-- Long multi-line postings (10-30 lines, bullets, degree/salary lines): Lesson 10 split-vs-whole was only tested
-  on 1-2 line postings.
+- (Done in Lesson 11: long postings, dev 8 + test v2 10.) Next: more Bangla/mixed long postings (the one Bangla
+  v2 posting lost with splitting), postings written by someone other than the splitter's author.

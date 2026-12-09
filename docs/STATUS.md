@@ -1,5 +1,23 @@
 # Status log (newest first)
 
+## Session 5c (2026-12-09): gold v2 (long postings), split-vs-whole settled
+Done:
+- Pre-registered decision rule in DECISIONS.md before any long-posting search; code frozen (ea967da) before v2.
+- Gold: +8 long postings in v0 (dev, type long_posting, now 36 cases); new `eval/gold_v2.yaml` = held-out test,
+  10 long postings (1 Bangla). All synthetic, judged from titles before search.
+- Splitter fixes from dev misses only: two split levels + sticky set-aside, section headers, no split in
+  "60,000", Bangla set-aside words, ".NET" kept; short postings unchanged.
+- Result (Lesson 11): tool coverage vs whole-posting at equal budget: dev 0.57 -> 0.78, v2 0.60 -> 0.73 ->
+  Phase 5 gap analysis uses `requirements`. Round-robin ranking: v2 MRR 0.74 -> 0.63 -> `matches` stays
+  whole-posting. Tool description updated accordingly.
+Next (new session):
+- Phase 3: next tool (get_prep_material or compare_pathways; check_prerequisites waits for Phase 4).
+- Later dev-set growth: more Bangla/mixed long postings (Bangla v2 posting lost 0.58 -> 0.42), ideally written
+  by someone other than the splitter's author.
+- Owner answers Lesson 2-11 check questions (still open).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off).
+
 ## Session 5b (2026-12-09): analyze_job_requirements
 Done:
 - `src/pathway_atlas/jobs.py`: rule-based posting splitter (title, requirements, set_aside) + analyze_posting.
