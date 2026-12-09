@@ -73,6 +73,8 @@ def _main() -> None:
     eg.add_argument("--gold", type=Path, default=Path("eval/agent_gold_dev.yaml"))
     eg.add_argument("--llm", default=None, help="Ollama model (default: agent.DEFAULT_MODEL)")
     eg.add_argument("--name", default=None, help="results file name under data/cache/agent_eval/")
+    eg.add_argument("--repeat", type=int, default=1, metavar="N",
+                    help="run every case N times; shows pass rates and the spread (the agent is not repeatable)")
     mc = sub.add_parser("mcp", help="run the MCP server (stdio for MCP clients; --http for http://HOST:PORT/mcp)")
     mc.add_argument("--http", action="store_true", help="Streamable HTTP instead of stdio")
     mc.add_argument("--host", default="127.0.0.1", help="loopback only: 127.0.0.1, localhost or ::1")
@@ -95,7 +97,9 @@ def _main() -> None:
         from pathway_atlas.agent import DEFAULT_MODEL
         from pathway_atlas.eval.agent import evaluate
 
-        evaluate(args.gold, args.llm or DEFAULT_MODEL, args.name)
+        if args.repeat < 1:
+            parser.error("--repeat must be 1 or more")
+        evaluate(args.gold, args.llm or DEFAULT_MODEL, args.name, args.repeat)
         return
 
     if args.command == "eval-answers":

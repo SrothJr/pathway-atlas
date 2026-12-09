@@ -1,5 +1,19 @@
 # Status log (newest first)
 
+## Session 12 (2026-12-10): eval-agent --repeat
+Done:
+- `eval-agent --repeat N`: every case N times; summary shows run totals (min/max), per-check sums, and cases grouped
+  always pass / flaky / always fail. jsonl rows carry `run`. Lesson 23; decision rule in evaluation-protocol.md.
+- Baseline (prompt v3 + RED guard, sorted cards): dev 8, 8, 8 (always fail: d02 no_red, d08 tool); test 6, 8, 8
+  (flaky t02, t03, t08; always fail t09 no_unknown).
+Next (new session), pick one:
+- Agent fixes on dev, judged with --repeat 3 + the decision rule: d02 (repair keeps "W3Schools"; candidate: strip
+  RED lines in code or a stricter repair message), d08 (titled posting -> compare_occupations).
+- Data: hand-written ML/data prerequisite edges (t03). Job prep mode (PLAN Phase 5).
+- Owner: review data/graph/*.yaml; Lesson 15-23 check questions.
+Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
+off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 11 (2026-12-10): friendly CLI errors, OLLAMA_HOST/QDRANT_URL, doctor
 Done:
 - config.py (OLLAMA_HOST parsed like Ollama, QDRANT_URL), errors.py (known failures -> one line with the fix;

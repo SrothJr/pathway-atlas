@@ -49,13 +49,14 @@ def score(case: dict, result: dict) -> dict:
     }
 
 
-async def _run_all(cases: list[dict], model: str) -> list[dict]:
+async def _run_all(cases: list[dict], model: str, run_no: int) -> list[dict]:
     rows = []
     for case in cases:
         t = time.perf_counter()
         r = await run(case["q"], model, verbose=False)
         checks = score(case, r)
-        rows.append({"id": case["id"], "checks": checks, "passed": all(v is not False for v in checks.values()),
+        rows.append({"run": run_no, "id": case["id"], "checks": checks,
+                     "passed": all(v is not False for v in checks.values()),
                      "seconds": round(time.perf_counter() - t, 1), "tools": [s["tool"] for s in r["steps"]],
                      "repaired": r["repaired"], "unknown_urls": r["citations"]["unknown_urls"],
                      "answer": r["answer"]})
@@ -66,20 +67,52 @@ async def _run_all(cases: list[dict], model: str) -> list[dict]:
     return rows
 
 
-def evaluate(gold_path: Path, model: str = DEFAULT_MODEL, name: str | None = None) -> list[dict]:
+def evaluate(gold_path: Path, model: str = DEFAULT_MODEL, name: str | None = None, repeat: int = 1) -> list[dict]:
+    """Run every case `repeat` times. The agent is not repeatable even at temperature 0 (Lesson 21), so with
+    repeat > 1 the summary shows per-case pass rates and the spread of run totals instead of one number."""
     gold = yaml.safe_load(gold_path.read_text())
-    print(f"{gold_path} ({gold.get('split', '?')}, {len(gold['cases'])} cases), model {model}")
-    rows = asyncio.run(_run_all(gold["cases"], model))
-    # Summary: per check, passed / applicable.
-    print("\n  check       pass/applies")
-    for c in CHECKS:
-        vals = [r["checks"][c] for r in rows if r["checks"][c] is not None]
-        print(f"  {c:11} {sum(vals):>2}/{len(vals)}")
-    n_pass = sum(r["passed"] for r in rows)
-    print(f"  {'CASES':11} {n_pass:>2}/{len(rows)}   repaired {sum(r['repaired'] for r in rows)}, "
-          f"mean {sum(r['seconds'] for r in rows) / len(rows):.1f}s")
+    cases = gold["cases"]
+    print(f"{gold_path} ({gold.get('split', '?')}, {len(cases)} cases), model {model}, {repeat} run(s)")
+    rows = []
+    for k in range(1, repeat + 1):
+        if repeat > 1:
+            print(f"\nrun {k}/{repeat}")
+        rows += asyncio.run(_run_all(cases, model, k))
+    _summary(rows, cases, repeat)
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{name or gold_path.stem}.jsonl"
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     print(f"  answers: {out}")
     return rows
+
+
+def _summary(rows: list[dict], cases: list[dict], repeat: int) -> None:
+    print("\n  check       pass/applies" + ("  (summed over runs)" if repeat > 1 else ""))
+    for c in CHECKS:
+        vals = [r["checks"][c] for r in rows if r["checks"][c] is not None]
+        print(f"  {c:11} {sum(vals):>3}/{len(vals)}")
+    totals = [sum(r["passed"] for r in rows if r["run"] == k) for k in range(1, repeat + 1)]
+    n = len(cases)
+    extra = (f"   repaired {sum(r['repaired'] for r in rows)}, "
+             f"mean {sum(r['seconds'] for r in rows) / len(rows):.1f}s")
+    if repeat == 1:
+        print(f"  {'CASES':11} {totals[0]:>3}/{n}{extra}")
+        return
+    print(f"  {'CASES':11} mean {sum(totals) / repeat:.1f}/{n}, runs {totals} (min {min(totals)}, max {max(totals)})"
+          + extra)
+    # Per case: how often it passed, and which checks failed how often.
+    groups = {"always pass": [], "flaky": [], "always fail": []}
+    for case in cases:
+        mine = [r for r in rows if r["id"] == case["id"]]
+        k = sum(r["passed"] for r in mine)
+        fails = {}
+        for r in mine:
+            for c, v in r["checks"].items():
+                if v is False:
+                    fails[c] = fails.get(c, 0) + 1
+        label = "always pass" if k == repeat else "always fail" if k == 0 else "flaky"
+        groups[label].append(f"{case['id']} {k}/{repeat}" + (" (" + ", ".join(f"{c} {m}x" for c, m in fails.items())
+                                                              + ")" if fails else ""))
+    for label, items in groups.items():
+        print(f"  {label:11} {len(items):>2}: " + ("; ".join(items) if label != "always pass" else
+                                                  " ".join(i.split()[0] for i in items)))

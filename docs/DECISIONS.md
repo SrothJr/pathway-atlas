@@ -166,3 +166,6 @@
   forms) and QDRANT_URL, defaults localhost; the agent forwards both to the MCP server subprocess. The CLI turns
   known failures into one `error: ... Fix: ...` line; unknown errors keep the traceback (PATHWAY_ATLAS_DEBUG=1:
   always). `doctor` command for setup checks. Agent's MCP server stderr goes to data/cache/logs/mcp-server.log.
+- 2026-12-10 Agent comparisons (Lesson 23): `eval-agent --repeat 3` on both sides, same session. Better only if new
+  worst run >= old best run, or a case goes always-fail -> always-pass with none going back; otherwise a tie, keep
+  the simpler version. Baseline: dev runs 8/8/8, test 6/8/8.
