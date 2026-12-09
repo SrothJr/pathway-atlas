@@ -16,11 +16,13 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 from pydantic import BaseModel, Field
 
+from pathway_atlas.jobs import analyze_posting
 from pathway_atlas.store import search
 
 Kind = Literal["occupation", "skill", "tool"]
 MODEL = "bge-m3"  # embedding model of the Qdrant index (chosen in Lesson 3)
 MAX_LIMIT = 25
+MAX_POSTING_CHARS = 20_000  # about 3000 words; longer pastes are rejected with a readable error
 log = logging.getLogger(__name__)
 logging.getLogger("httpx").setLevel(logging.WARNING)  # one INFO line per HTTP request is noise on stderr
 
@@ -53,6 +55,30 @@ class SearchResult(BaseModel):
     results: list[Card]
 
 
+class Requirement(BaseModel):
+    requirement: str = Field(description="one requirement as found in the posting (lead-ins like 'must know' removed)")
+    matches: list[Card] = Field(description="best skill/tool cards for this requirement alone")
+
+
+class JobAnalysis(BaseModel):
+    title: str | None = Field(description="job title if the posting starts with one")
+    occupations: list[Card] = Field(description="occupations matching the whole posting")
+    matches: list[Card] = Field(description="skills/tools for the whole posting, best first (the main ranking)")
+    requirements: list[Requirement] = Field(description="per-requirement breakdown, in posting order")
+    set_aside: list[str] = Field(description="lines not searched: degree, years of experience, logistics")
+    skipped: list[str] = Field(description="requirements beyond the per-call limit, not searched")
+
+
+def _card(hit: dict) -> Card:
+    return Card(**{f: hit[f] for f in Card.model_fields})
+
+
+def _backend_error(exc: Exception) -> ToolError:
+    """Ollama or Qdrant not running, etc.: full traceback stays in the server log, the model gets a hint."""
+    log.exception("search failed")
+    return ToolError(f"search backend unavailable ({type(exc).__name__}): check Ollama and Qdrant")
+
+
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False))
 def search_resources(
     query: Annotated[str, Field(description="question, skill name, or a requirement line from a job posting")],
@@ -70,10 +96,40 @@ def search_resources(
         raise ToolError("query is empty")  # ToolError: this message is shown to the client's model
     try:
         hits = search(query, MODEL, "hybrid", limit, list(kinds) if kinds else None)
-    except Exception as exc:  # e.g. Ollama or Qdrant not running; full traceback stays in the server log
-        log.exception("search failed")
-        raise ToolError(f"search backend unavailable ({type(exc).__name__}): check Ollama and Qdrant") from exc
-    return SearchResult(query=query, results=[Card(**{f: h[f] for f in Card.model_fields}) for h in hits])
+    except Exception as exc:
+        raise _backend_error(exc) from exc
+    return SearchResult(query=query, results=[_card(h) for h in hits])
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False))
+def analyze_job_requirements(
+    posting: Annotated[str, Field(description="the job posting text, pasted as-is (English or Bangla)")],
+    limit: Annotated[int, Field(ge=1, le=MAX_LIMIT, description="skills/tools for the whole posting")] = 10,
+    per_requirement: Annotated[int, Field(ge=1, le=5, description="matches per single requirement")] = 3,
+) -> JobAnalysis:
+    """Map a pasted job posting onto the ICT career map: matching occupations, the skills/tools it asks for, and
+    a per-requirement breakdown.
+
+    Use `matches` (whole posting, best first) as the overall answer and `requirements` to explain each line of
+    the posting, e.g. for a gap analysis against what the user already knows. Requirements whose matches look
+    unrelated are probably not covered by the map (e.g. certifications like CCNA): say so instead of guessing.
+    `set_aside` lists lines that were not searched (degree, years of experience, logistics).
+    Splitting is rule-based (no language model), so unusual formatting can produce odd requirement lines.
+    """
+    posting = posting.strip()
+    if not posting:
+        raise ToolError("posting is empty")
+    if len(posting) > MAX_POSTING_CHARS:
+        raise ToolError(f"posting is too long ({len(posting)} characters, max {MAX_POSTING_CHARS})")
+    try:
+        r = analyze_posting(posting, limit, per_requirement)
+    except Exception as exc:
+        raise _backend_error(exc) from exc
+    return JobAnalysis(
+        title=r["title"], occupations=[_card(h) for h in r["occupations"]], matches=[_card(h) for h in r["matches"]],
+        requirements=[Requirement(requirement=q["requirement"], matches=[_card(h) for h in q["matches"]])
+                      for q in r["requirements"]],
+        set_aside=r["set_aside"], skipped=r["skipped"])
 
 
 def main() -> None:

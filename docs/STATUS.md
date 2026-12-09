@@ -1,5 +1,26 @@
 # Status log (newest first)
 
+## Session 5b (2026-12-09): analyze_job_requirements
+Done:
+- `src/pathway_atlas/jobs.py`: rule-based posting splitter (title, requirements, set_aside) + analyze_posting.
+  MCP tool `analyze_job_requirements(posting, limit, per_requirement)`: occupations + whole-posting skill/tool
+  matches (main ranking) + per-requirement breakdown + set_aside/skipped; max 20k chars, 30 requirements.
+  Tested over stdio (docs/lessons/10-job-requirements/try_tool.py): 0.38 s for a 12-line posting.
+- Negative result (Lesson 10): split + round-robin as a ranking: dev 0.70 -> 0.77 (noise), held-out v1
+  0.70 -> 0.62, MRR 0.95 -> 0.65. So the split is structure, not ranking (DECISIONS.md). Protocol slip noted:
+  dev choice not written down before the v1 run. Expected "lift posting recall" did NOT happen.
+- On a long synthetic posting the per-requirement breakdown found Git/Linux/Django/unit testing that
+  whole-posting search missed: re-test with long postings in gold v2 (idea added to the protocol doc).
+Next (new session):
+- Phase 3 next tool: get_prep_material or compare_pathways (check_prerequisites waits for Phase 4's graph);
+  or first gold v2 with long postings, if we want to settle split-vs-whole.
+- Optional: register the server in Claude Code (`claude mcp add ...`, Lesson 9 section 4) and try both tools.
+- Owner answers Lesson 2-10 check questions (still open).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off).
+Known splitter limits: "Python and Django REST framework" stays one piece (we don't split on "and");
+terms missing from the corpus (CCNA) match near-misses.
+
 ## Session 5 (2026-12-09): Phase 3 started, MCP server + search_resources
 Done:
 - Lesson 9 (docs/lessons/09-mcp/): MCP terms (host/client/server, tools, JSON-RPC, stdio, structured output,

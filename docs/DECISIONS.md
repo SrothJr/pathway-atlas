@@ -79,3 +79,9 @@
   limit 1-25, structured output with url/license/attribution per card, read-only + idempotent annotations.
   Clarifies the "no server-side LLM" rule: embedding models (bge-m3) are allowed in tools; text generation is not.
   Errors meant for the client's model are raised as `ToolError`; other exceptions stay in the server log.
+- 2026-12-09 `analyze_job_requirements` (Lesson 10): ranking = whole-posting hybrid search (skills/tools) +
+  occupation kind filter; the rule-based requirement split is a per-requirement breakdown, NOT a re-ranking.
+  Split + round-robin merge: dev v0 postings recall@10 0.70 -> 0.77 (noise-level, 6 questions), held-out v1
+  0.70 -> 0.62, MRR 0.95 -> 0.65. Protocol slip: the dev choice was not written down before the v1 run; the
+  decision rests on dev alone (no clear gain), and v1 was not used to tune the splitter. Candidate to re-test
+  with long multi-line postings in gold v2 (one synthetic long posting suggests the split helps there).

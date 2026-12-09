@@ -39,3 +39,5 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
 More dev questions so knobs can be re-checked: postings with tools not in the corpus (like Flutter), more
 Bangla, mixed Bangla-English postings, CV-style "I know X, Y" questions, BD-specific facts that should
 get "not covered by the sources".
+- Long multi-line postings (10-30 lines, bullets, degree/salary lines): Lesson 10 split-vs-whole was only tested
+  on 1-2 line postings.
