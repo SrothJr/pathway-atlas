@@ -32,6 +32,9 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
 ## Reading the numbers
 
 - One question = 1/28 (0.036) on v0 and 1/33 (0.030) on v1. Treat differences of 1-2 questions as noise.
+- The agent (`eval-agent`) is NOT repeatable even at temperature 0: two runs on identical data gave different
+  failures (Lesson 21). One case (0.1 on 10) is noise. To compare agent changes, run each side 2-3 times and
+  compare totals and which checks fail, not a single run.
 - hit@1 / MRR = is the best card first. recall@10 = are *all* right cards near the top (matters for postings).
 - Answer checks (`eval-answers`) are mechanical: valid citations, uncited sentences, cites a gold card. They don't
   check faithfulness (does the source really say it); that's the LLM-judge work in Phase 6.

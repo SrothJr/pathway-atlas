@@ -143,10 +143,11 @@ uv run pathway-atlas ask "Junior PHP developer: PHP, MySQL, Git. What should I l
 uv run pathway-atlas graph-show --source hand-written             # review prerequisite edges
 uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend qdrant --mode hybrid
 uv run pathway-atlas eval-agent                                   # agent gold set, dev split (~45 s)
+uv run python docs/lessons/21-reproducible-cards/try_shuffle.py   # cards must not depend on ESCO API order
 ```
 
 Evaluation rules (dev vs held-out test): [docs/knowledge/evaluation-protocol.md](docs/knowledge/evaluation-protocol.md).
-Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-20).
+Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-21).
 Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Data and attribution

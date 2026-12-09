@@ -1,5 +1,22 @@
 # Status log (newest first)
 
+## Session 10 (2026-12-10): reproducible cards
+Done:
+- Experiment: ESCO API returns an occupation's skill links in a different order per call (alt labels stable).
+- build-cards sorts essential/optional skill titles (ingest/cards.py `_sorted_titles`). Lesson 21 +
+  docs/lessons/21-reproducible-cards/try_shuffle.py (shuffles every `_links` list in a temp copy; old code 71 cards
+  differ, new 0). Rebuilt cards (71 changed, 55 show a different skill set), graph unchanged, re-indexed.
+- Scores: retrieval dev hit@5 0.94 -> 0.97, rest same; retrieval test v1 identical. Agent dev 9 -> 8, test 8 -> 7,
+  but repeat runs on identical cards flip which checks fail: agent eval is noisy (evaluation-protocol updated).
+  New agent baselines: dev 8/10, test 7/10.
+Next (new session), pick one:
+- Friendly CLI errors (Ollama/Qdrant/graph missing -> one line with the fix) + one OLLAMA_HOST setting.
+- Agent eval: `--repeat N` in eval-agent (per-case pass rate) so prompt changes can be compared over noise.
+- Agent / data / job prep mode items from Session 8 (d08 titled posting, ML edges, job prep mode).
+- Owner: review data/graph/*.yaml; Lesson 15-21 check questions.
+Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
+off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 9 (2026-12-10): README quickstart
 Done:
 - README rewritten as a quickstart: prerequisites + model sizes, one-time data build with timings, `agent`

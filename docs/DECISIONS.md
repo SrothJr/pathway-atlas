@@ -158,3 +158,7 @@
   (eval/agent_gold_test.yaml), mechanical checks (`eval-agent`). Prompt v3 + RED-source repair guard chosen on dev
   alone (6 -> 9/10), frozen in commit 4c9fa11 before one test run (7 -> 8/10). RED names live in agent.RED_NAMES
   (from the license survey) and are checked in code, not just asked for in the prompt.
+- 2026-12-10 Reproducible cards (Lesson 21): ESCO skill-link lists are sorted (case-insensitive) in build-cards,
+  because the API returns them in varying order and card text keeps only the first 15. try_shuffle.py is the
+  regression check. New baselines after rebuild: retrieval unchanged within noise; agent dev 8/10, test 7/10.
+  Agent eval is not repeatable at temperature 0: compare agent changes over 2-3 runs per side.

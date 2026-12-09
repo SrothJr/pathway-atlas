@@ -61,6 +61,11 @@ def _alt(rec) -> list[str]:
     return rec.get("alternativeLabel", {}).get("en") or []
 
 
+def _sorted_titles(links: list[dict]) -> list[str]:
+    """Alphabetical (case-insensitive, then exact as a tie-break) so the order never depends on the API."""
+    return sorted((s["title"] for s in links), key=lambda t: (t.casefold(), t))
+
+
 def _desc(rec) -> str:
     return " ".join(rec.get("description", {}).get("en", {}).get("literal", "").split())
 
@@ -79,8 +84,10 @@ def esco_cards(raw_dir: Path) -> list[Card]:
 
     cards = []
     for o in occs:
-        ess = [s["title"] for s in o["_links"].get("hasEssentialSkill", [])]
-        opt = [s["title"] for s in o["_links"].get("hasOptionalSkill", [])]
+        # The ESCO API returns skill links in a different order on every call (Lesson 21), and the card text keeps
+        # only the first 15. Sort so the same data always gives the same card.
+        ess = _sorted_titles(o["_links"].get("hasEssentialSkill", []))
+        opt = _sorted_titles(o["_links"].get("hasOptionalSkill", []))
         text = _lines(("Occupation", o["title"]), ("Also called", _join(_alt(o), 8)),
                       ("ISCO-08 code", o["code"]), (None, _desc(o)), ("Essential skills", _join(ess, 15)))
         cards.append(Card(
