@@ -154,3 +154,7 @@
   via Ollama, temperature 0, our MCP server over stdio, max 8 turns, tool results cut at 12k chars. Citation check
   in code (urls must appear in tool results; scheme/trailing slash ignored) + at most ONE repair turn; leftovers
   reported. No prompt tuning on the 5 try questions; an agent gold set comes first.
+- 2026-12-10 Agent evaluation (Lesson 20): agent gold set split 10 dev (eval/agent_gold_dev.yaml) + 10 test
+  (eval/agent_gold_test.yaml), mechanical checks (`eval-agent`). Prompt v3 + RED-source repair guard chosen on dev
+  alone (6 -> 9/10), frozen in commit 4c9fa11 before one test run (7 -> 8/10). RED names live in agent.RED_NAMES
+  (from the license survey) and are checked in code, not just asked for in the prompt.

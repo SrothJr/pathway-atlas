@@ -1,5 +1,26 @@
 # Status log (newest first)
 
+## Session 8 (2026-12-10): agent gold set + scorer, prompt improved on dev
+Done:
+- eval/agent_gold_dev.yaml + eval/agent_gold_test.yaml (10 + 10 synthetic cases, written before any run) and
+  `uv run pathway-atlas eval-agent [--gold ...] [--name ...]` (src/pathway_atlas/eval/agent.py): checks tool,
+  cited, no_unknown, label, no_red, mention, decline, finished. Answers saved to data/cache/agent_eval/ (gitignored).
+- agent.py: prompt v3 (pasted posting -> analyze_job_requirements first; practice -> get_prep_material and name only
+  tool-returned resources; uncovered -> say so, no filling from memory; advice under an "(AI-generated)" heading) +
+  RED-source guard (agent.RED_NAMES, shares the one repair turn with the url check). CLI summary shows RED names.
+- Dev 6 -> 9/10; frozen (commit 4c9fa11); test measured once 7 -> 8/10 (tool 6/8 -> 8/8, label 1/3 -> 3/3).
+  Lesson 20 (docs/lessons/20-agent-eval/README.md) has the per-run table and lessons.
+Next (new session), pick one:
+- Usability: a top-level README quickstart (setup, services, `agent`, MCP config for Claude Desktop/Code), so a
+  new user can run the product end to end. Suggested first: the project works but is hard to start.
+- Agent: grow the dev set (more titled postings like d08, practice questions), then try the candidate repair text
+  "do not mention them at all" (t09) on dev. After tuning on v3-test results, write a fresh test split.
+- Data: no machine-learning edges in the prerequisite graph (t03); add hand-written ML/data edges (reviewed).
+- Job prep mode (PLAN Phase 5): per gap skill, practice questions/mock interview from get_prep_material.
+- Owner: review data/graph/*.yaml; Lesson 15-20 check questions.
+Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
+off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 7 (2026-12-10): Phase 5 started, raw agent loop
 Done:
 - Owner: international software first; Bangla and BD context are optional layers (DECISIONS, memory). Public is
