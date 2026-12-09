@@ -1,5 +1,16 @@
 # Status log (newest first)
 
+## Session 2 (2026-12-09)
+Done:
+- Lesson 1 (embeddings, cosine similarity, vector search, context window): docs/lessons/01-embeddings/.
+- Pulled embedding models into host Ollama: nomic-embed-text, bge-m3 (undo: `ollama rm <name>`).
+- Throwaway stdlib demo compared both models + keyword baseline on 10 synthetic docs.
+Next:
+- Optional: try the lesson's "Try yourself" exercises (Bangla query, prefixes, near-duplicates).
+- Phase 1 data feasibility survey (use a subagent; nothing scraped until approved).
+Open decisions: repo license (MIT suggested), embedding model (bge-m3 early favourite; decide with gold set),
+corpus domain slice.
+
 ## Session 1 (2026-12-09)
 Done:
 - Surveyed machine; WSL2 Ubuntu-26.04 works. Passwordless sudo in WSL (/etc/sudoers.d/user6; undo: delete file).
