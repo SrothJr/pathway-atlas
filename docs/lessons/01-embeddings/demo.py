@@ -1,12 +1,14 @@
 """Lesson 1 throwaway experiment: embeddings + vector search by hand.
 
 THROWAWAY teaching code. Not project code. Standard library only.
-Run:  python3 docs/lessons/01-embeddings/demo.py
+Run:  python3 docs/lessons/01-embeddings/demo.py            (all built-in queries, both models)
+      python3 docs/lessons/01-embeddings/demo.py --help     (options: own query, one model, no prefix, extra doc)
 Needs Ollama at http://localhost:11434 with nomic-embed-text and bge-m3 pulled.
 
 All documents below are SYNTHETIC (written for this lesson, not real facts).
 """
 
+import argparse
 import json
 import math
 import re
@@ -57,13 +59,13 @@ def cosine(a: list[float], b: list[float]) -> float:
 
 
 def words(text: str) -> set[str]:
-    return set(re.findall(r"[a-z0-9-]+", text.lower()))
+    return set(re.findall(r"\w[\w-]*", text.lower()))  # \w matches any script, incl. Bangla
 
 
 def keyword_score(query: str, doc: str) -> float:
     """Crude keyword baseline: fraction of query words that appear in the doc."""
     q = words(query)
-    return len(q & words(doc)) / len(q)
+    return len(q & words(doc)) / len(q) if q else 0.0
 
 
 def show(title: str, scored: list[tuple[float, str]], k: int = 3) -> None:
@@ -73,17 +75,29 @@ def show(title: str, scored: list[tuple[float, str]], k: int = 3) -> None:
 
 
 def main() -> None:
-    for model, (qp, dp) in PREFIX.items():
-        doc_vecs = embed(model, [dp + d for d in DOCS])  # "index" step: done once
-        print(f"\n=== {model}: {len(doc_vecs)} docs, {len(doc_vecs[0])} numbers per vector")
+    ap = argparse.ArgumentParser(description="Embeddings + vector search demo (throwaway).")
+    ap.add_argument("-q", "--query", action="append", help="your own query (repeatable); default: built-in queries")
+    ap.add_argument("-m", "--model", choices=list(PREFIX), help="run only this model; default: both")
+    ap.add_argument("--no-prefix", action="store_true", help="drop nomic's search_query:/search_document: prefixes")
+    ap.add_argument("--add-doc", action="append", default=[], help="add an extra document (repeatable)")
+    ap.add_argument("-k", type=int, default=3, help="how many results to show (default 3)")
+    args = ap.parse_args()
+
+    docs = DOCS + args.add_doc
+    queries = args.query or QUERIES
+    models = [args.model] if args.model else list(PREFIX)
+    for i, model in enumerate(models):
+        qp, dp = ("", "") if args.no_prefix else PREFIX[model]
+        doc_vecs = embed(model, [dp + d for d in docs])  # "index" step: done once
+        print(f"\n=== {model}: {len(doc_vecs)} docs, {len(doc_vecs[0])} numbers per vector"
+              f"{'  (no prefixes)' if args.no_prefix else ''}")
         print(f"    first 5 numbers of doc 0: {[round(x, 3) for x in doc_vecs[0][:5]]}")
-        for query in QUERIES:
+        for query in queries:
             q_vec = embed(model, [qp + query])[0]  # "query" step: per question
             print(f"\nQ: {query}")
-            show("vector search (cosine):", [(cosine(q_vec, v), d) for v, d in zip(doc_vecs, DOCS)])
-            if model == "bge-m3":  # keyword baseline is model-independent; print once
-                continue
-            show("keyword overlap:", [(keyword_score(query, d), d) for d in DOCS])
+            show("vector search (cosine):", [(cosine(q_vec, v), d) for v, d in zip(doc_vecs, docs)], args.k)
+            if i == 0:  # keyword baseline does not depend on the model; print it once
+                show("keyword overlap:", [(keyword_score(query, d), d) for d in docs], args.k)
 
 
 if __name__ == "__main__":
