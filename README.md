@@ -115,10 +115,23 @@ settings to the server: `claude mcp add -e OLLAMA_HOST=host:11434 -e QDRANT_URL=
 
 ### Every day
 
+Start:
+
 ```bash
+tmux new -s atlas           # or `tmux attach -t atlas`: survives remote-desktop drops
+cd ~/projects/pathway-atlas
 docker compose up -d        # Qdrant (restarts by itself after a reboot once started)
-# make sure Ollama is running, then use `agent` or your MCP client
+uv run pathway-atlas doctor # Ollama reachable? models pulled? index matches the cards?
+```
+
+Stop (frees the GPU and memory for other users of the machine):
+
+```bash
 docker compose down         # stop Qdrant (data stays in qdrant_storage/)
+for m in qwen3.6:35b bge-m3 qwen3-reranker-0.6b; do  # unload models from Ollama's memory (Ollama itself keeps
+  curl -s localhost:11434/api/generate -d "{\"model\":\"$m\",\"keep_alive\":0}" >/dev/null  # running; they
+done                                                   # reload on the next request). Or `ollama stop <model>`.
+curl -s localhost:11434/api/ps                         # "models":[] = nothing loaded
 ```
 
 ### Troubleshooting
@@ -146,12 +159,21 @@ uv run pathway-atlas search "Linux command line" --kind tool      # raw hybrid s
 uv run pathway-atlas ask "Junior PHP developer: PHP, MySQL, Git. What should I learn?"   # single-shot RAG answer
 uv run pathway-atlas graph-show --source hand-written             # review prerequisite edges
 uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend qdrant --mode hybrid
-uv run pathway-atlas eval-agent --repeat 3                        # agent gold set, dev split, 3 runs (~2.5 min)
+uv run pathway-atlas eval-agent --repeat 3                        # agent gold set, dev split, 3 runs (~5 min)
+uv run pathway-atlas eval-agent --gold eval/agent_gold_test.yaml --repeat 3   # held-out test: measure only, after committing
+uv run pathway-atlas build-graph                                  # after editing/reviewing data/graph/*.yaml
 uv run python docs/lessons/21-reproducible-cards/try_shuffle.py   # cards must not depend on ESCO API order
 ```
 
 Evaluation rules (dev vs held-out test): [docs/knowledge/evaluation-protocol.md](docs/knowledge/evaluation-protocol.md).
-Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-23).
+Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-26).
+Current state and next steps: [docs/STATUS.md](docs/STATUS.md).
+
+- Agent eval answers go to `data/cache/agent_eval/<name>.jsonl` (gitignored). Each row has `checks`, `tools`,
+  `first_draft` (RED names / invented urls before the repair turn) and `red_removed` (lines the code removed).
+- Practice sources: edit `data/prep_sources.yaml` (GREEN or YELLOW only, our own titles, license checked; see
+  docs/research/*-survey.md). No rebuild needed; `get_prep_material` reads it on every call.
+- Changing a tool docstring or the agent prompt is an agent change: measure it with `eval-agent --repeat 3`.
 Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Data and attribution

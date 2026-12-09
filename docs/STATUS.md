@@ -34,6 +34,8 @@ Next (new session), pick one:
 - d15 invents urls even after repair (Flutter/Firebase not in the map): look at why.
 - Data: ML/data prerequisite edges (t03).
 - Owner: Lesson 15-26 check questions.
+Session end: everything committed and pushed; Qdrant stopped (`docker compose down`), Ollama models unloaded.
+To resume: README "Every day" (start Qdrant, `doctor`), then pick a Next item. Recommended: job prep mode.
 Open decisions: own question bank for HTML/CSS + aptitude gaps conflicts with the 2026-12-09 job-prep decision
 (the agent generates questions); keep the decision unless the owner wants a static bank.
 
