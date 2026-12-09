@@ -1,5 +1,25 @@
 # Status log (newest first)
 
+## Session 7 (2026-12-10): Phase 5 started, raw agent loop
+Done:
+- Owner: international software first; Bangla and BD context are optional layers (DECISIONS, memory). Public is
+  not openly licensed: HF repos (transformers, course, hub-docs, diffusers, peft) Apache-2.0, anthropics/
+  claude-cookbooks MIT (GitHub API); Anthropic docs site not checked (link-only until checked).
+- Lesson 19: toy_tool_call.py (Ollama tool calling round trip), `src/pathway_atlas/agent.py` + CLI
+  `pathway-atlas agent "..."`: ReAct loop over the 6 MCP tools, citation check + one repair turn.
+- try_agent.py, 5 synthetic questions: 2-9 s each, sensible tool choice, salary question declined. Invented urls
+  in 2/5 answers, both fixed by the repair turn. Weak spots: Q2 (pasted posting) cites nothing, unlabeled advice,
+  names LeetCode/HackerRank from memory, used compare_occupations instead of analyze_job_requirements.
+Next (new session):
+- Agent gold set (small, synthetic, dev/test split like Lesson 8) + scorer: citation present per factual
+  section, unknown urls, "AI-generated" label on advice, expected tool used, no RED/unknown sources named. Then
+  improve the prompt on dev only.
+- Optional knowledge layer: ingest openly licensed docs (HF Apache-2.0 docs, Claude cookbooks MIT, earlier GREEN
+  list) as doc cards; check per-repo licence files first.
+- Owner: review data/graph/*.yaml; Lesson 15-19 check questions.
+Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
+off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 6e (2026-12-10): Phase 5 prep, BD exam syllabi follow-up
 Done:
 - The interview/practice license survey already existed (Session 5d, 47 sources), so only the BD-exam gaps were

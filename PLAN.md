@@ -33,7 +33,7 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
    63 O*NET stepping stones, cycle/id/duplicate checks. Done (Lesson 17): check_prerequisites MCP tool.
    Done (Lesson 18): plan_learning_path MCP tool (one order for many gap skills + Job Zone + stepping stones).
    Phase 4 deliverable complete 2026-12-10; open: owner review of edge files, grow edges from real postings.
-5. Agentic workflow: raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
+5. Agentic workflow (started 2026-12-10, Lesson 19: raw ReAct loop `pathway-atlas agent` done): raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
    Job prep mode: per gap skill, the agent generates practice questions / mock interview / answer feedback from
    get_prep_material (labeled AI-generated). Skill-targeted, not the employer's real exam.
    Before this phase: license survey of open interview/exam question sources (subagent) and BD exam syllabi

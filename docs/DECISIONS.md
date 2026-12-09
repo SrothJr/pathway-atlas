@@ -150,3 +150,7 @@
   anthropics/prompt-eng-interactive-tutorial = no license (link-only). Anthropic's docs site licence not checked
   (link-only until checked). Repo licence covers docs inside the repo unless a file says otherwise (check per
   repo before ingest).
+- 2026-12-10 Agent loop (Lesson 19): hand-written ReAct loop in the CLIENT (`pathway-atlas agent`), qwen3.6:35b
+  via Ollama, temperature 0, our MCP server over stdio, max 8 turns, tool results cut at 12k chars. Citation check
+  in code (urls must appear in tool results; scheme/trailing slash ignored) + at most ONE repair turn; leftovers
+  reported. No prompt tuning on the 5 try questions; an agent gold set comes first.

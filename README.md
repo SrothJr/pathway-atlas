@@ -27,6 +27,7 @@ docker compose up -d                                                 # Qdrant on
 uv run pathway-atlas index                                           # dense + BM25 vectors into Qdrant
 uv run pathway-atlas search "Linux command line" --kind tool
 uv run pathway-atlas ask "Junior PHP developer: PHP, MySQL, Git. What should I learn?"
+uv run pathway-atlas agent "I know Python and HTML. How do I become a Django developer?"  # local LLM + MCP tools
 uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend qdrant --mode hybrid
 uv run python docs/lessons/09-mcp/try_server.py                      # MCP server over stdio, called by a test client
 uv run python docs/lessons/10-job-requirements/try_tool.py           # analyze_job_requirements on a pasted posting

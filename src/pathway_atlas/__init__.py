@@ -13,6 +13,10 @@ def main() -> None:
     fetch = sub.add_parser("fetch", help="download a source into data/raw/ (gitignored)")
     fetch.add_argument("source", choices=["onet", "esco"])
     sub.add_parser("build-cards", help="turn data/raw/ into data/processed/cards.jsonl (gitignored)")
+    ag = sub.add_parser("agent", help="answer with a local LLM that calls the MCP tools (ReAct loop)")
+    ag.add_argument("question")
+    ag.add_argument("--llm", default=None, help="Ollama model with tool support (default qwen3.6:35b)")
+    ag.add_argument("--max-steps", type=int, default=8)
     sub.add_parser("build-graph", help="build the prerequisite graph data/processed/graph.sqlite (gitignored)")
     gs = sub.add_parser("graph-show", help="print graph edges with titles (for review)")
     gs.add_argument("--source", choices=["hand-written", "esco", "onet"])
@@ -94,6 +98,18 @@ def main() -> None:
             hits = [{**h, "score": h["rerank_score"]} for h in rerank(args.query, hits, args.rerank)]
         for h in hits[: args.k]:
             print(f"{h['score']:.3f}  {h['kind']:10} {h['title']}  [{h['source_id']}] {h['url']}")
+        return
+
+    if args.command == "agent":
+        import asyncio
+
+        from pathway_atlas.agent import DEFAULT_MODEL, run
+
+        r = asyncio.run(run(args.question, args.llm or DEFAULT_MODEL, args.max_steps))
+        print(r["answer"])
+        c = r["citations"]
+        print(f"\n[{len(r['steps'])} tool calls, {r['turns']} model turns, stopped: {r['stopped']}; "
+              f"{c['cited']} urls cited, {len(c['unknown_urls'])} not from tools: {c['unknown_urls']}]")
         return
 
     if args.command == "build-graph":
