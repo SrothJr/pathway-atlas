@@ -186,6 +186,7 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
     wrong after that is reported, never hidden."""
     cites, red = check_citations(answer, tool_texts), red_names(answer)
     repaired = False
+    first_draft = {"unknown_urls": cites["unknown_urls"], "red_names": red}  # what triggered the repair, if any
     if cites["unknown_urls"] or red:
         problems = []
         if cites["unknown_urls"]:
@@ -208,4 +209,5 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
         log(f"[red] removed {len(red_removed)} line(s) naming {', '.join(red)}")
         answer = strip_red_lines(answer)
     return {"answer": answer, "steps": trace, "turns": turns, "stopped": stopped, "repaired": repaired,
-            "citations": cites, "red_names": red_names(answer), "red_removed": red_removed}
+            "citations": cites, "red_names": red_names(answer), "red_removed": red_removed,
+            "first_draft": first_draft}

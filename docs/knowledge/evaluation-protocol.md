@@ -35,8 +35,9 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
 - The agent (`eval-agent`) is NOT repeatable even at temperature 0 (Lesson 21). Measured with `--repeat 3`
   (Lesson 23): test runs gave 6, 8, 8 in one session; dev gave 8, 8, 8. Always compare agent changes with
   `--repeat 3` (or more) on both sides, in the same session.
-  Baseline (Lesson 25, dev v0.2 = 14 cases, stricter no_red): dev 14, 13, 14; test 8, 8, 8 (always fail t03;
-  t08 names RED sites, removed by the code fallback).
+  Baseline (Lesson 26, dev v0.3 = 16 cases): dev 15,15,15 and 14,14,15 (always fail d15); test 8, 8, 8
+  (always fail t03; t08 names RED sites, removed by the code fallback).
+- Read `first_draft` in the jsonl too: the repair turn can hide RED names and invented urls (Lesson 26).
 - `no_red` measures the model: a line the code fallback removed counts as a failure (Lesson 25).
 - Tool descriptions are part of the prompt: the agent sends every tool's docstring with every question. Changing one
   word in get_prep_material's docstring moved d04/d07, which never call that tool (10,10,10 -> 10,8,8). Treat a

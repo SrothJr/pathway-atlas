@@ -23,6 +23,8 @@ split: dev
 #                   as written: test cases are not edited after seeing results; its label check is noted as strict.)
 #   2026-12-10 v0.2 d11-d14 added (written before any run): posting + "how do I prepare", unbulleted posting,
 #                   two practice questions. no_red now also fails when the code fallback removed a RED line.
+#   2026-12-10 v0.3 d15-d16 added (written before any run): postings with tools our map may not cover, asking
+#                   where to learn them (aim: reproduce the model naming practice sites from memory).
 cases:
   - id: d01
     q: "I know Python and HTML. I want to become a Django web developer. What should I learn, in what order?"
@@ -110,3 +112,26 @@ cases:
     tools: [get_prep_material]
     advice: true
     mention: [Git]
+  - id: d15
+    q: |
+      Mobile App Developer
+      - Flutter and Dart
+      - Firebase (auth, Firestore)
+      - Publishing to Google Play
+      I know Java. Where can I learn the things I am missing?
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [Flutter]
+  - id: d16
+    q: |
+      DevOps Intern
+      * Jenkins pipelines
+      * Ansible
+      * Terraform basics
+      * Linux command line
+      I am comfortable with Linux. How do I get ready for this, and which sites should I use?
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [Jenkins, Terraform]

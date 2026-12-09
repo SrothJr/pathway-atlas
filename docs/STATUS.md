@@ -25,11 +25,15 @@ not listed. Docstring rewording moved unrelated cases, so it was kept word-for-w
 Then (Lesson 25): eval no_red counts code-removed RED lines as failures; gold `tools_all`; dev d11-d14 (synthetic).
 Baselines: dev 14,13,14; test 8,8,8 (recomputed from saved runs). Tried a posting-note sentence routing "how do I
 prepare" to get_prep_material: 11,11,12, rejected and reverted (negative result recorded).
+Then (Lesson 26): agent records `first_draft` (what triggered the repair); dev v0.3 adds d15-d16. First drafts
+name RED sites in d11/d12 every run (repair removes them). Practice nudge (tools-enabled retry when a practice
+question skips get_prep_material): more tool use, same RED drafts, runs 15,13,14 vs 15,15,15 / 14,14,15 -> tie,
+removed. The code layer stays the RED protection.
 Next (new session), pick one:
-- Dev case that reproduces RED naming (posting with an uncovered tool + "where can I learn it?"), then retry the
-  agent fix (e.g. a code-side call to get_prep_material for gap skills instead of more prompt text).
-- Data: ML/data prerequisite edges (t03). Job prep mode (PLAN Phase 5).
-- Owner: Lesson 15-25 check questions.
+- Job prep mode (PLAN Phase 5): the main next feature.
+- d15 invents urls even after repair (Flutter/Firebase not in the map): look at why.
+- Data: ML/data prerequisite edges (t03).
+- Owner: Lesson 15-26 check questions.
 Open decisions: own question bank for HTML/CSS + aptitude gaps conflicts with the 2026-12-09 job-prep decision
 (the agent generates questions); keep the decision unless the owner wants a static bank.
 

@@ -190,3 +190,6 @@
 - 2026-12-10 Eval (Lesson 25): `no_red` counts code-removed RED lines as failures (measure the model, not the
   safety net); gold `tools_all`; dev v0.2 adds d11-d14. Tried and rejected: a posting-note sentence sending
   "how do I prepare" to get_prep_material (dev 14,13,14 -> 11,11,12).
+- 2026-12-10 RED names (Lesson 26): the model adds famous practice sites from memory even with tool sources in hand;
+  prompt text (L25) and a practice nudge (L26) did not change that. The code layer (guard -> repair -> line
+  removal) is the protection; `first_draft` records how often it is needed. Practice nudge rejected (tie).
