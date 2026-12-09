@@ -36,3 +36,10 @@
   P(yes)/(P(yes)+P(no)) from Ollama logprobs; ~15-25 ms per passage. Published GGUF builds were all broken in Ollama.
   Fallback if it scores poorly on the gold set: a separate llama.cpp rerank server with bge-reranker-v2-m3 (accepting
   a second model service). Fine-tuning our own reranker: later, only with our own labelled data.
+- 2026-12-09 Product statement: "Paste a job posting (and your CV): get a cited gap analysis, an ordered Bangladesh-aware learning path, and skill-targeted practice for that role, all running privately on your machine."
+  The value is structure + the user's own fresh input, not data volume: static sources (ESCO/O*NET/NSDA) are the
+  slow-changing map; the pasted posting supplies current demand and tools. No scraping.
+- 2026-12-09 Job prep feature (Phase 5): skill-targeted practice for the pasted posting. MCP tool returns cited
+  material + level + links to open-licensed question sets; the user's agent generates questions (labeled
+  AI-generated), keeping MCP LLM-free. Commercial guide books / scraped question banks are RED. A license survey of
+  open question sources runs before Phase 5.

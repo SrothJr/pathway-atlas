@@ -2,6 +2,11 @@
 
 Open-ended timeline; we move when the learner (the user) is ready. Each phase = lessons + a working deliverable.
 
+## Product (north star)
+Paste a job posting (and your CV): get a cited gap analysis, an ordered Bangladesh-aware learning path, and skill-targeted practice for that role, all running privately on your machine.
+Freshness comes from the user's pasted posting/CV; our data is the slow-changing map (occupations, skills,
+prerequisites, BD credentials). Every phase is checked against this.
+
 ## Principles
 Layered build; evaluation from day one; every claim cited; synthetic data always labeled; small corpus (~200 docs) first.
 
@@ -14,13 +19,18 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
 ## Phases
 0. Foundations: environment (done in session 1), repo, skills, first lesson (embeddings, vector search, context window).
 1. Data feasibility survey: public sources, licenses, gaps. Nothing scraped until approved.
-2. RAG core (first slice): cited Q&A over a small corpus. Chunking, metadata, dense vs sparse, RRF, reranking, citation prompting.
-3. MCP server: search_resources, analyze_job_requirements, check_prerequisites, compare_pathways. stdio then HTTP.
+2. RAG core (first slice): cited Q&A over a small corpus, tuned for posting-style questions (skill -> jobs, gaps). Chunking, metadata, dense vs sparse, RRF, reranking, citation prompting.
+3. MCP server: search_resources, analyze_job_requirements, check_prerequisites, compare_pathways,
+   get_prep_material (cited skill material + level + open-licensed question-set links; no LLM). stdio then HTTP.
    Plus fetch-on-demand for `access: local_only` catalog sources (e.g. NSDA): local server downloads from the official
    URL, verifies sha256, extracts text, caches under a gitignored dir; disabled in hosted mode (see DECISIONS.md).
 4. Structured data + prerequisite graph.
 5. Agentic workflow: raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
-6. Evaluation and hardening: gold set, regression tests, tracing, ablations, latency.
+   Job prep mode: per gap skill, the agent generates practice questions / mock interview / answer feedback from
+   get_prep_material (labeled AI-generated). Skill-targeted, not the employer's real exam.
+   Before this phase: license survey of open interview/exam question sources (subagent) and BD exam syllabi
+   (facts in own words only; scraped question banks and guide books are RED).
+6. Evaluation and hardening: gold set (incl. paste-a-posting cases), regression tests, tracing, ablations, latency.
 7. Showcase: README, architecture diagrams, demo video, eval report, demo UI; later HyperLearn adapter and Bangla.
 
 ## Publishing path
