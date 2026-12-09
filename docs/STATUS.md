@@ -1,5 +1,26 @@
 # Status log (newest first)
 
+## Session 5 (2026-12-09): Phase 3 started, MCP server + search_resources
+Done:
+- Lesson 9 (docs/lessons/09-mcp/): MCP terms (host/client/server, tools, JSON-RPC, stdio, structured output,
+  annotations, ToolError), throwaway toy server + client (toy_server.py, toy_client.py).
+- Dependency `mcp` 2.3 (official Python SDK; v2 renamed FastMCP -> MCPServer). Undo: `uv remove mcp`.
+- `src/pathway_atlas/mcp_server.py`, run as `uv run pathway-atlas mcp` (stdio). Tool `search_resources(query,
+  kinds, limit<=25)`: hybrid search, no reranker, cards with url/license/attribution, read-only annotations.
+  Input errors and Ollama/Qdrant down -> readable ToolError (tested with Qdrant stopped).
+- embed.py progress output moved to stderr (stdout is the protocol channel in stdio servers).
+- Tested from a real MCP client: `uv run python docs/lessons/09-mcp/try_server.py` (English, kind filter,
+  Bangla, schema rejects limit=500, empty query). ~0.06-0.08 s per warm call.
+- DECISIONS: embedding models allowed inside MCP tools, text generation not.
+Next (new session):
+- `analyze_job_requirements`: split a pasted posting into requirement lines (rule-based, no LLM), search each
+  with skills+tools kind filter, merge/dedupe; measure posting recall@10 on gold v0 (dev) vs ~0.70 now, then v1.
+- Optional: register the server in Claude Code (`claude mcp add ...`, see Lesson 9 section 4) and try it live.
+- Owner answers Lesson 2-9 check questions (still open).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off; v1 shows no gain with kind filter).
+State to know: as in session 4f; MCP server needs cwd = repo root (`uv run --directory <repo> pathway-atlas mcp`).
+
 ## Session 4f (2026-12-09): Phase 2 complete
 Done:
 - Gold set v1 `eval/gold_v1.yaml`: held-out TEST set, 33 synthetic questions (12 skill, 6 occupation, 9 English

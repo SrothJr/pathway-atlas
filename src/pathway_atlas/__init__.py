@@ -40,7 +40,14 @@ def main() -> None:
     ea.add_argument("--llm", action="append", help="Ollama generation model (repeatable)")
     ea.add_argument("--gold", type=Path, default=Path("eval/gold_v0.yaml"))
     ea.add_argument("--rerank", type=int, default=0, metavar="N")
+    sub.add_parser("mcp", help="run the MCP server over stdio (started by an MCP client, not by hand)")
     args = parser.parse_args()
+
+    if args.command == "mcp":
+        from pathway_atlas.mcp_server import main as serve
+
+        serve()
+        return
 
     if args.command == "eval-answers":
         from pathway_atlas.answer import DEFAULT_MODEL

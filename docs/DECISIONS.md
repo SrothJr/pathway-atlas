@@ -74,3 +74,8 @@
   re-check when the dev set grows.
 - 2026-12-09 Answers are written in the language of the question; skill/tool/job names stay as in the sources.
   (Found on v1: 2 of 6 Bangla questions were answered in English; requirement fix, not score tuning.)
+- 2026-12-09 MCP server (Phase 3): official Python SDK `mcp` 2.3 (`MCPServer`, v2 name of FastMCP), stdio first,
+  started as `pathway-atlas mcp`. First tool `search_resources`: hybrid search, no reranker, optional kind filter,
+  limit 1-25, structured output with url/license/attribution per card, read-only + idempotent annotations.
+  Clarifies the "no server-side LLM" rule: embedding models (bge-m3) are allowed in tools; text generation is not.
+  Errors meant for the client's model are raised as `ToolError`; other exceptions stay in the server log.

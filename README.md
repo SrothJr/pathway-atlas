@@ -27,6 +27,7 @@ uv run pathway-atlas index                                           # dense + B
 uv run pathway-atlas search "Linux command line" --kind tool
 uv run pathway-atlas ask "Junior PHP developer: PHP, MySQL, Git. What should I learn?"
 uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend qdrant --mode hybrid
+uv run python docs/lessons/09-mcp/try_server.py                      # MCP server over stdio, called by a test client
 ```
 
 Lessons explaining each step: [docs/lessons/](docs/lessons/).
