@@ -38,6 +38,7 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
    get_prep_material (labeled AI-generated). Skill-targeted, not the employer's real exam.
    Before this phase: license survey of open interview/exam question sources (subagent) and BD exam syllabi
    (facts in own words only; scraped question banks and guide books are RED).
+   Done 2026-12-10: docs/research/prep-sources-survey.md (Session 5d) + docs/research/bd-exam-syllabi.md.
 6. Evaluation and hardening: gold set (incl. paste-a-posting cases), regression tests, tracing, ablations, latency.
 7. Showcase: README, architecture diagrams, demo video, eval report, demo UI; later HyperLearn adapter and Bangla.
 

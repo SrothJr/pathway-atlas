@@ -1,5 +1,22 @@
 # Status log (newest first)
 
+## Session 6e (2026-12-10): Phase 5 prep, BD exam syllabi follow-up
+Done:
+- The interview/practice license survey already existed (Session 5d, 47 sources), so only the BD-exam gaps were
+  researched (background subagent): docs/research/bd-exam-syllabi.md. BCS preliminary: Computer and IT 15/200;
+  BCS written: 25-mark computer/IT part for general cadres, post-related papers ICT (281) and Computer Science
+  (971); Bangladesh Bank AD (ICT) notice 95/2026: ICT 70/100 MCQ, 150/200 written. BSCS, DoICT, ICT Division: no
+  public ICT syllabus; BCC site TLS failure (RED). All official pages YELLOW (facts in own words + link).
+  Spot-checked: BB notice PDF and BPSC exam page load (200).
+Next (new session):
+- Phase 5 start: concept lesson on the raw ReAct agent loop (model + tool calls + observations), throwaway
+  experiment with Ollama tool calling, then a loop over the 6 MCP tools (local MCP client, no Anthropic key).
+- Later in Phase 5: hand-written BD exam-facts file (DECISIONS 2026-12-10) for job prep mode.
+- Owner reviews data/graph/*.yaml; answers Lesson 15-18 check questions.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK (research says
+facts + link are fine; owner to confirm), whether an LLM reranker is acceptable inside MCP tools (default: off),
+whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 6d (2026-12-10): plan_learning_path, Phase 4 deliverable complete
 Done:
 - Decision: ordered learning path is an MCP tool (deterministic, no LLM); the Phase 5 agent will call it.

@@ -136,3 +136,9 @@
   LLM-free. One backward walk from all targets; twins collapse to the id the graph edges use; ties: most-needed
   first, requested targets after plain prerequisites. Skipped targets carry a reason. Stepping stones (O*NET) and
   Job Zone added when a job is given. No durations/costs (no open BD course data).
+- 2026-12-10 BD exam syllabi (docs/research/bd-exam-syllabi.md, official sources only): no page has an open
+  license, so every exam is YELLOW: syllabus FACTS (subjects, marks, topic list) in our own words + link to the
+  official page, re-checked each recruitment round; never store syllabus text or question papers; guide books and
+  coaching sites stay RED. Clearest bank IT source: Bangladesh Bank Assistant Director (ICT), notice 95/2026.
+  Phase 5 job prep may use a hand-written exam-facts file (exam, owner, url, own-words topics, marks,
+  verified date, skill tags) as context. Not built yet.
