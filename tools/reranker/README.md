@@ -51,4 +51,4 @@ right value (this bug turned a 0.94 into 0.09 in our first run).
 
 ## Undo
 `ollama rm qwen3-reranker-0.6b`; `rm -rf ~/models/qwen3-reranker-0.6b ~/models/qwen3-yesno-0.6b-untied
-~/models/qwen3-yesno-0.6b-q8_0.gguf ~/models/tools` (the build env alone is ~4.9 GB and can go once the model works).
+~/models/qwen3-yesno-0.6b-q8_0.gguf ~/models/tools`. We keep only the GGUF (re-import = step 4).
