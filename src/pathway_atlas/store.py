@@ -10,6 +10,7 @@ import uuid
 from qdrant_client import QdrantClient, models
 
 from pathway_atlas.embed import embed
+from pathway_atlas.sparse import doc_vectors, query_vector
 
 QDRANT_URL = "http://localhost:6333"
 FILTER_FIELDS = ("kind", "source_id")  # payload fields we index for fast filtering
@@ -28,31 +29,64 @@ def client() -> QdrantClient:
     return QdrantClient(QDRANT_URL)
 
 
-def build_index(cards: list[dict], model: str, batch: int = 128) -> dict:
-    """(Re)create the collection for `model` and load every card. Safe to re-run: it starts from empty."""
+DENSE, SPARSE = "dense", "bm25"  # names of the two vectors each point carries
+MODES = ("dense", "sparse", "hybrid")
+CANDIDATES = 100  # hybrid: how many hits each side contributes before RRF fusion
+TITLE_REPEAT = 2  # extra copies of the card title in the BM25 text (title words count more); set from Lesson 5 sweep
+RRF_WEIGHTS = (1.0, 0.3)  # (dense, sparse) weights in RRF fusion; set from Lesson 5 sweep
+
+
+def build_index(cards: list[dict], model: str, batch: int = 128, title_repeat: int = TITLE_REPEAT,
+                name: str | None = None) -> dict:
+    """(Re)create the collection for `model` and load every card with a dense and a BM25 vector. Safe to re-run."""
     qc = client()
-    name = collection_name(model)
-    vecs = embed([c["text"] for c in cards], model, "document")
+    name = name or collection_name(model)
+    texts = [c["text"] for c in cards]
+    vecs = embed(texts, model, "document")
+    sparse = doc_vectors([(c["title"] + "\n") * title_repeat + c["text"] for c in cards])
     if qc.collection_exists(name):
         qc.delete_collection(name)
-    qc.create_collection(name, vectors_config=models.VectorParams(size=len(vecs[0]), distance=models.Distance.COSINE))
+    qc.create_collection(
+        name,
+        vectors_config={DENSE: models.VectorParams(size=len(vecs[0]), distance=models.Distance.COSINE)},
+        sparse_vectors_config={SPARSE: models.SparseVectorParams(modifier=models.Modifier.IDF)},
+    )
     for field in FILTER_FIELDS:
         qc.create_payload_index(name, field, models.PayloadSchemaType.KEYWORD)
-    points = [models.PointStruct(id=point_id(c["id"]), vector=v, payload=c) for c, v in zip(cards, vecs)]
+    points = [models.PointStruct(id=point_id(c["id"]), vector={DENSE: v, SPARSE: sv}, payload=c)
+              for c, v, sv in zip(cards, vecs, sparse)]
     for i in range(0, len(points), batch):
         qc.upsert(name, points[i : i + batch])
     return {"collection": name, "points": qc.count(name).count, "dims": len(vecs[0])}
 
 
-def search_vector(vector: list[float], model: str, limit: int = 10, kinds: list[str] | None = None) -> list[dict]:
-    """Nearest cards to an already-embedded query. kinds=["occupation"] restricts by card kind."""
+def search_embedded(query: str, dense_vec: list[float], model: str, mode: str = "hybrid", limit: int = 10,
+                    kinds: list[str] | None = None, weights: tuple[float, float] = RRF_WEIGHTS,
+                    collection: str | None = None) -> list[dict]:
+    """Search with an already-embedded query. mode: dense (meaning), sparse (BM25 keywords), hybrid (RRF of both).
+    kinds=["occupation"] restricts by card kind; the filter is applied inside each search, not afterwards."""
     flt = None
     if kinds:
         flt = models.Filter(must=[models.FieldCondition(key="kind", match=models.MatchAny(any=kinds))])
-    hits = client().query_points(collection_name(model), query=vector, query_filter=flt, limit=limit).points
-    return [{**h.payload, "score": h.score} for h in hits]
+    name, qc = collection or collection_name(model), client()
+    if mode == "dense":
+        res = qc.query_points(name, query=dense_vec, using=DENSE, query_filter=flt, limit=limit)
+    elif mode == "sparse":
+        res = qc.query_points(name, query=query_vector(query), using=SPARSE, query_filter=flt, limit=limit)
+    elif mode == "hybrid":
+        res = qc.query_points(
+            name,
+            prefetch=[models.Prefetch(query=dense_vec, using=DENSE, filter=flt, limit=CANDIDATES),
+                      models.Prefetch(query=query_vector(query), using=SPARSE, filter=flt, limit=CANDIDATES)],
+            query=models.RrfQuery(rrf=models.Rrf(weights=list(weights))),
+            limit=limit,
+        )
+    else:
+        raise ValueError(f"mode must be one of {MODES}")
+    return [{**h.payload, "score": h.score} for h in res.points]
 
 
-def search(query: str, model: str = "bge-m3", limit: int = 10, kinds: list[str] | None = None) -> list[dict]:
-    """Embed a question and return the nearest cards (payload + score), best first."""
-    return search_vector(embed([query], model, "query")[0], model, limit, kinds)
+def search(query: str, model: str = "bge-m3", mode: str = "hybrid", limit: int = 10,
+           kinds: list[str] | None = None) -> list[dict]:
+    """Embed a question and return the best cards (payload + score), best first."""
+    return search_embedded(query, embed([query], model, "query")[0], model, mode, limit, kinds)

@@ -1,5 +1,19 @@
 # Status log (newest first)
 
+## Session 4c (2026-12-09)
+Done:
+- 2e done: BM25 sparse vectors (`src/pathway_atlas/sparse.py`, own tokenizer, Qdrant IDF) + hybrid RRF in
+  `store.py` (named vectors dense/bm25, prefetch + weighted RRF). `search --mode dense|sparse|hybrid` (default
+  hybrid), `eval-retrieval --backend qdrant --mode ...` (repeatable). Re-run `uv run pathway-atlas index` after pulling.
+- Plain RRF hurt top-1 (hit@1 0.86 -> 0.71). Sweep (docs/lessons/05-hybrid/sweep.py) chose title+2, weights
+  (1, 0.3): hit@1 0.86, MRR 0.91 (= dense), recall@10 0.81 (was 0.75), postings 0.70 (was 0.59). Lesson 5 written.
+- Tuned knobs to re-check on gold v1: TITLE_REPEAT, RRF_WEIGHTS (store.py).
+Next:
+- Owner answers Lesson 2-5 check questions.
+- 2f: reranking with qwen3-reranker-0.6b (Ollama logprobs) on hybrid top 20-30; measure hit@1 and latency.
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off).
+
 ## Session 4b (2026-12-09)
 Done:
 - 2d done: Qdrant v1.20.3 in `compose.yaml` (localhost only; undo `docker compose down`, `rm -rf qdrant_storage/`),

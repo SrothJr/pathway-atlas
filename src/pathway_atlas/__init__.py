@@ -19,12 +19,15 @@ def main() -> None:
     ev.add_argument("-v", "--verbose", action="store_true", help="per-question ranks")
     ev.add_argument("--backend", choices=["brute", "qdrant"], default="brute", help="qdrant needs `index` first")
     ev.add_argument("--oracle-kind", action="store_true", help="filter by the answer kind the gold set expects")
+    ev.add_argument("--mode", action="append", choices=["dense", "sparse", "hybrid"],
+                    help="qdrant search mode (repeatable); default dense")
     ix = sub.add_parser("index", help="load cards into Qdrant (needs `docker compose up -d`)")
     ix.add_argument("-m", "--model", default="bge-m3")
     se = sub.add_parser("search", help="search the Qdrant index")
     se.add_argument("query")
     se.add_argument("-m", "--model", default="bge-m3")
     se.add_argument("-k", type=int, default=5)
+    se.add_argument("--mode", choices=["dense", "sparse", "hybrid"], default="hybrid")
     se.add_argument("--kind", action="append", choices=["occupation", "skill", "tool"], help="repeatable")
     args = parser.parse_args()
 
@@ -32,7 +35,8 @@ def main() -> None:
         from pathway_atlas.embed import MODELS
         from pathway_atlas.eval.retrieval import run
 
-        run(args.model or list(MODELS), CARDS, args.gold, args.verbose, args.backend, args.oracle_kind)
+        run(args.model or list(MODELS), CARDS, args.gold, args.verbose, args.backend, args.oracle_kind,
+            tuple(args.mode or ["dense"]))
         return
 
     if args.command == "index":
@@ -45,7 +49,7 @@ def main() -> None:
     if args.command == "search":
         from pathway_atlas.store import search
 
-        for h in search(args.query, args.model, args.k, args.kind):
+        for h in search(args.query, args.model, args.mode, args.k, args.kind):
             print(f"{h['score']:.3f}  {h['kind']:10} {h['title']}  [{h['source_id']}] {h['url']}")
         return
 

@@ -51,3 +51,8 @@
   ./qdrant_storage (gitignored). One collection per embedding model (`cards__<model>`); point id = uuid5(card id);
   payload = full card (so hits are citable) with keyword indexes on kind and source_id. MCP tools pass a kind filter
   matching their purpose instead of classifying questions (oracle run: occupation hit@1 0.71 -> 1.00).
+- 2026-12-09 Hybrid retrieval default: dense (bge-m3) + BM25 sparse in the same Qdrant collection (named vectors
+  "dense" and "bm25"), fused with weighted RRF (dense 1.0, sparse 0.3), card title repeated 2 extra times in the BM25
+  text. BM25 computed by our own tokenizer (src/pathway_atlas/sparse.py, crc32 token ids, no stemming), IDF by
+  Qdrant. Gold v0: hit@1/MRR equal to dense (0.86/0.91), recall@10 0.75 -> 0.81, posting recall@10 0.59 -> 0.70.
+  Plain equal-weight RRF was worse at top-1 (0.71). Tuned on gold v0: re-check on gold v1.

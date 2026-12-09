@@ -51,7 +51,24 @@ ORACLE_KINDS = {"occupation": ["occupation"], "skill": ["skill", "tool"], "posti
 QDRANT_LIMIT = 100  # Qdrant returns only the top N; a right card below that counts as "not found"
 
 
-def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute", oracle_kind: bool = False) -> dict:
+def summary(rows: list[dict]) -> dict:
+    n = len(rows)
+    return {"n": n,
+            "hit@1": sum(r["first_rank"] == 1 for r in rows) / n,
+            "hit@5": sum(r["first_rank"] <= 5 for r in rows) / n,
+            "recall@10": sum(r["recall10"] for r in rows) / n,
+            "MRR": sum(1 / r["first_rank"] for r in rows) / n}
+
+
+def judge(g: dict, order: list[str]) -> dict:
+    """Where did this question's right cards land in a ranked list of card ids?"""
+    first = next((r for r, cid in enumerate(order, 1) if cid in g["relevant_ids"]), math.inf)
+    return {"q": g["q"], "type": g["type"], "first_rank": first,
+            "recall10": len(g["relevant_ids"] & set(order[:10])) / len(g["relevant_ids"])}
+
+
+def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute", oracle_kind: bool = False,
+          mode: str = "dense") -> dict:
     t0 = time.perf_counter()
     doc_vecs = [_normalize(v) for v in embed([c["text"] for c in cards], model, "document")]
     t1 = time.perf_counter()
@@ -63,38 +80,30 @@ def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute
         kinds = ORACLE_KINDS[g["type"]] if oracle_kind else None
         t = time.perf_counter()
         if backend == "qdrant":
-            from pathway_atlas.store import search_vector
+            from pathway_atlas.store import search_embedded
 
-            order = [h["id"] for h in search_vector(qv, model, QDRANT_LIMIT, kinds)]
+            order = [h["id"] for h in search_embedded(g["q"], qv, model, mode, QDRANT_LIMIT, kinds)]
         else:
             order = [cards[i]["id"] for i in rank_cards(qv, doc_vecs) if not kinds or cards[i]["kind"] in kinds]
         search_ms.append((time.perf_counter() - t) * 1000)
-        first = next((r for r, cid in enumerate(order, 1) if cid in g["relevant_ids"]), math.inf)
-        found10 = len(g["relevant_ids"] & set(order[:10]))
         top3 = [f"{by_id[cid]['kind']}:{by_id[cid]['title']}" for cid in order[:3]]
-        per_q.append({"q": g["q"], "type": g["type"], "first_rank": first,
-                      "recall10": found10 / len(g["relevant_ids"]), "top3": top3})
-
-    def summary(rows):
-        n = len(rows)
-        return {"n": n,
-                "hit@1": sum(r["first_rank"] == 1 for r in rows) / n,
-                "hit@5": sum(r["first_rank"] <= 5 for r in rows) / n,
-                "recall@10": sum(r["recall10"] for r in rows) / n,
-                "MRR": sum(1 / r["first_rank"] for r in rows) / n}
+        per_q.append({**judge(g, order), "top3": top3})
 
     by_type = {t: summary([r for r in per_q if r["type"] == t]) for t in sorted({r["type"] for r in per_q})}
-    label = f"{model} [{backend}{'+oracle' if oracle_kind else ''}]"
-    return {"model": label, "search_ms": round(sum(search_ms) / len(search_ms), 1), "all": summary(per_q), "by_type": by_type, "per_question": per_q,
-            "doc_embed_seconds": round(t1 - t0, 1), "dims": len(doc_vecs[0])}
+    where = f"qdrant {mode}" if backend == "qdrant" else "brute dense"
+    label = f"{model} [{where}{'+oracle' if oracle_kind else ''}]"
+    return {"model": label, "search_ms": round(sum(search_ms) / len(search_ms), 1), "all": summary(per_q),
+            "by_type": by_type, "per_question": per_q, "doc_embed_seconds": round(t1 - t0, 1), "dims": len(doc_vecs[0])}
 
 
 def run(models: list[str], cards_path: Path, gold_path: Path, verbose: bool, backend: str = "brute",
-        oracle_kind: bool = False) -> None:
+        oracle_kind: bool = False, modes: tuple[str, ...] = ("dense",)) -> None:
     cards = load_cards(cards_path)
     gold = load_gold(gold_path, cards)
     print(f"{len(cards)} cards, {len(gold)} gold questions ({gold_path})\n")
-    results = [score(cards, gold, m, backend, oracle_kind) for m in models]
+    if backend == "brute" and modes != ("dense",):
+        raise SystemExit("brute force does dense only; use --backend qdrant for sparse/hybrid")
+    results = [score(cards, gold, m, backend, oracle_kind, mode) for m in models for mode in modes]
 
     cols = ["hit@1", "hit@5", "recall@10", "MRR"]
     print(f"\n{'model':36} {'slice':11} {'n':>3} " + " ".join(f"{c:>9}" for c in cols))
