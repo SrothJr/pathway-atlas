@@ -21,3 +21,7 @@ pgdata/
 .vscode/
 .idea/
 .DS_Store
+
+# Local-only third-party documents fetched on demand (never commit)
+.cache/
+data/local/

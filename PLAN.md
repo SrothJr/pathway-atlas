@@ -15,6 +15,8 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
 1. Data feasibility survey: public sources, licenses, gaps. Nothing scraped until approved.
 2. RAG core (first slice): cited Q&A over a small corpus. Chunking, metadata, dense vs sparse, RRF, reranking, citation prompting.
 3. MCP server: search_resources, analyze_job_requirements, check_prerequisites, compare_pathways. stdio then HTTP.
+   Plus fetch-on-demand for `access: local_only` catalog sources (e.g. NSDA): local server downloads from the official
+   URL, verifies sha256, extracts text, caches under a gitignored dir; disabled in hosted mode (see DECISIONS.md).
 4. Structured data + prerequisite graph.
 5. Agentic workflow: raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
 6. Evaluation and hardening: gold set, regression tests, tracing, ablations, latency.
