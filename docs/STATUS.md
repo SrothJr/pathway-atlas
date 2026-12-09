@@ -10,12 +10,17 @@ Done:
   `uv run pathway-atlas fetch onet|esco` downloads into gitignored data/raw/.
   O*NET 31.0 text zip (CC BY 4.0, 28 occupations in SOC 15-12xx) and ESCO API slice (87 occupations under ISCO 25
   + 35). ESCO bulk page builds CSV via JavaScript (only an old v1.2.0 RDF link), so API used instead.
+- ESCO skill descriptions fetched too (642 skills linked from ISCO 251/252/351; all have descriptions).
+  ISCO 352 (broadcasting: sound/camera/video operators) found in the slice; excluded via KEEP_ISCO in esco.py.
+- Reranker search: Ollama still has no rerank endpoint. Tested 3 Qwen3-Reranker-0.6B builds in Ollama
+  (ggml-org, sam860, dengcao): all broken (zero embeddings / uniform logits; no output.weight). All removed;
+  Ollama models back to the original list. Owner choosing: skip for now / ollama-create from official weights /
+  small official qwen3 with yes/no prompt.
 - sources.yaml: onet + esco entries (license, attribution, sha256). Explainer: docs/knowledge/data-provenance.md.
 Next:
 - 2b: Lesson 2 (chunking + metadata): throwaway experiment, then ingest script turning ESCO/O*NET rows into cards.
 Open decisions: repo license (MIT suggested), embedding model (decide with gold set v0 in 2c), whether restating BD
-govt facts in own words is OK, whether an LLM reranker is acceptable inside MCP tools (default: off), whether to
-fetch ESCO skill descriptions (currently only skill titles via occupation links).
+govt facts in own words is OK, whether an LLM reranker is acceptable inside MCP tools (default: off), reranker option (see above).
 
 ## Session 2 (2026-12-09)
 Done:

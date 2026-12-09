@@ -37,9 +37,10 @@ sources:
     license: "Decision 2011/833/EU: may be downloaded, used, reproduced and reused for any purpose"
     attribution: "This service uses the ESCO classification of the European Commission."
     use: >-
-      Raw JSON in data/raw/esco/occupations/ (gitignored): 87 occupations under ISCO-08 groups 25 (ICT
-      professionals) and 35 (ICT technicians), with their essential/optional skill links.
+      Raw JSON in data/raw/esco/ (gitignored). occupations/: 87 occupations under ISCO-08 groups 25 and 35.
+      skills/: 642 skills (356 skill, 286 knowledge) linked from groups 251, 252, 351. Group 352
+      (telecom/broadcasting technicians: sound, camera, video) is excluded at ingest as not ICT careers.
     fetch: "uv run pathway-atlas fetch esco"
     robots: "esco.ec.europa.eu/robots.txt is empty (checked 2026-12-09)"
     accessed: 2026-12-09
-    sha256: 79c6a31510bd6bbc4428d228a285d134c662b3aaecf14f144490d33ffc301d9d   # over sorted file names + contents
+    sha256: 49947574650b76a8b554c70fef08725336d8e47dada738c28a23be52b94b4c82   # over sorted relative paths + contents
