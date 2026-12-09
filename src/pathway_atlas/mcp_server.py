@@ -98,6 +98,8 @@ class PracticeSource(BaseModel):
     license_url: str
     kind: str = Field(description="questions | exercises | docs | course")
     lang: str
+    verdict: str = Field(description="GREEN (open license) | YELLOW (link only) from the license survey")
+    use: str = Field(description="what may be done with it; YELLOW: give the link, never quote or reproduce it")
 
 
 class JobLink(BaseModel):
@@ -116,7 +118,7 @@ class PrepMaterial(BaseModel):
                                        "Not a proficiency level.")
     evidence: list[Evidence]
     related: list[CardRef] = Field(description="similar skills/tools in the map")
-    practice_sources: list[PracticeSource] = Field(description="open-licensed, link-only practice/learning sources")
+    practice_sources: list[PracticeSource] = Field(description="practice/learning sources cleared by the license survey (GREEN open, YELLOW link only)")
     note: str
 
 

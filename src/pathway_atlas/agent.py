@@ -109,9 +109,9 @@ def check_citations(answer: str, tool_texts: list[str]) -> dict:
     return {"cited": len(cited), "unknown_urls": sorted({u for u in cited if _norm(u) not in seen})}
 
 
-# RED in docs/research/prep-sources-survey.md (ToS forbid reuse, or terms unclear): never point users there.
+# RED in docs/research/prep-sources-survey.md and red-alternatives-survey.md (ToS forbid reuse, or terms unclear).
 RED_NAMES = ["LeetCode", "HackerRank", "GeeksforGeeks", "W3Schools", "Javatpoint", "IndiaBix", "10 Minute School",
-             "Muktopaath", "Shikkhok Batayon"]
+             "Muktopaath", "Shikkhok Batayon", "Codewars"]
 
 
 def red_names(answer: str) -> list[str]:

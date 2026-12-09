@@ -1,5 +1,6 @@
 # Practice / learning sources for get_prep_material. LINK-ONLY: we store metadata, never the content.
-# Source of truth: docs/research/prep-sources-survey.md (section 5 starter list, all GREEN).
+# Source of truth: docs/research/prep-sources-survey.md (section 5 starter list) and
+# docs/research/red-alternatives-survey.md. YELLOW = link only (DECISIONS 2026-12-10): never quote or reproduce.
 # Verified 2026-12-10: each URL opened (HTTP 200, final URL stored), GitHub repo licenses re-checked via the API.
 # Titles and descriptions are our own words.
 #
@@ -275,3 +276,196 @@ sources:
     skills: [have computer literacy, hardware components]
     accessed: 2026-12-10
     verdict: GREEN
+  # --- Open alternatives to RED practice sites (red-alternatives-survey.md) ---
+  - id: exercism-problem-specifications
+    title: Exercism problem specifications (language-neutral exercises with test cases)
+    url: https://github.com/exercism/problem-specifications
+    owner: Exercism
+    license: MIT
+    license_url: https://github.com/exercism/problem-specifications/blob/main/LICENSE
+    kind: exercises
+    lang: en
+    skills: [computer programming, algorithm, algorithms, task algorithmisation]
+    accessed: 2026-12-10
+    verdict: GREEN
+    notes: 7 exercises name Project Euler as their source (NC); do not quote those
+  - id: thealgorithms-python
+    title: TheAlgorithms/Python (common algorithms implemented in Python)
+    url: https://github.com/TheAlgorithms/Python
+    owner: The Algorithms
+    license: MIT
+    license_url: https://github.com/TheAlgorithms/Python/blob/master/LICENSE.md
+    kind: docs
+    lang: en
+    skills: [algorithm, algorithms, task algorithmisation, data structures]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: javascript-algorithms
+    title: javascript-algorithms (algorithms and data structures in JavaScript, with explanations)
+    url: https://github.com/trekhleb/javascript-algorithms
+    owner: Oleksii Trekhleb
+    license: MIT
+    license_url: https://github.com/trekhleb/javascript-algorithms/blob/master/LICENSE
+    kind: docs
+    lang: en
+    skills: [algorithm, algorithms, task algorithmisation, data structures]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: interactive-coding-challenges
+    title: Interactive coding challenges (Python notebooks with tests)
+    url: https://github.com/donnemartin/interactive-coding-challenges
+    owner: Donne Martin
+    license: Apache-2.0
+    license_url: https://github.com/donnemartin/interactive-coding-challenges/blob/master/LICENSE
+    kind: exercises
+    lang: en
+    skills: [algorithm, algorithms, task algorithmisation, data structures]
+    accessed: 2026-12-10
+    verdict: GREEN
+    notes: GitHub API says NOASSERTION (personal preamble); LICENSE text is Apache 2.0. Skip online_judges/ (origin unclear)
+  - id: pgexercises
+    title: PostgreSQL Exercises (graded SQL practice on one sample database)
+    url: https://pgexercises.com/
+    owner: Alisdair Owens
+    license: CC-BY-SA-3.0
+    license_url: https://pgexercises.com/
+    kind: exercises
+    lang: en
+    skills: [sql, postgresql, postgres, relational database]
+    accessed: 2026-12-10
+    verdict: GREEN
+  - id: rosetta-code
+    title: Rosetta Code programming tasks (one task solved in many languages)
+    url: https://rosettacode.org/wiki/Category:Programming_Tasks
+    owner: Rosetta Code contributors
+    license: GFDL-1.3
+    license_url: https://rosettacode.org/wiki/Rosetta_Code:Copyrights
+    kind: exercises
+    lang: en
+    skills: [computer programming, algorithm, algorithms, task algorithmisation]
+    accessed: 2026-12-10
+    verdict: GREEN
+    notes: footer says GFDL 1.3, older copyrights page says 1.2 (UNVERIFIED which applies); copyleft
+  - id: karan-projects
+    title: Mega Project List (small project ideas to build, no solutions)
+    url: https://github.com/karan/Projects
+    owner: Karan Goel
+    license: MIT
+    license_url: https://github.com/karan/Projects/blob/master/LICENSE.md
+    kind: exercises
+    lang: en
+    skills: [computer programming]
+    accessed: 2026-12-10
+    verdict: GREEN
+  # --- YELLOW: link only, our own titles, nothing of theirs stored (both surveys) ---
+  - id: cs50x
+    title: CS50x, Harvard's introduction to computer science (C, Python, SQL, web basics)
+    url: https://cs50.harvard.edu/x/
+    owner: Harvard University
+    license: CC-BY-NC-SA-4.0
+    license_url: https://cs50.harvard.edu/x/license/
+    kind: course
+    lang: en
+    skills: [computer programming, python, sql]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: mit-ocw
+    title: MIT OpenCourseWare (university courses, incl. programming and algorithms)
+    url: https://ocw.mit.edu/
+    owner: MIT
+    license: CC-BY-NC-SA-4.0
+    license_url: https://ocw.mit.edu/pages/privacy-and-terms-of-use/
+    kind: course
+    lang: en
+    skills: [computer programming, algorithm, algorithms, mathematics, task algorithmisation]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: openstax-intro-cs
+    title: OpenStax, Introduction to Computer Science (free textbook)
+    url: https://openstax.org/details/books/introduction-computer-science
+    owner: OpenStax / Rice University
+    license: CC-BY-NC-SA-4.0
+    license_url: https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks
+    kind: course
+    lang: en
+    skills: [computer programming]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: odin-project
+    title: The Odin Project (project-based full-stack web development path)
+    url: https://www.theodinproject.com/
+    owner: The Odin Project
+    license: CC-BY-NC-SA-4.0
+    license_url: https://github.com/TheOdinProject/curriculum/blob/main/license.md
+    kind: course
+    lang: en
+    skills: [javascript, html, css, git, node.js, ruby]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: freecodecamp
+    title: freeCodeCamp curriculum (interactive web, JavaScript, Python and data courses)
+    url: https://www.freecodecamp.org/learn
+    owner: freeCodeCamp.org
+    license: all rights reserved (curriculum)
+    license_url: https://github.com/freeCodeCamp/freeCodeCamp#license
+    kind: course
+    lang: en
+    skills: [javascript, html, css, python, sql]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: pro-git
+    title: Pro Git (free book on Git)
+    url: https://git-scm.com/book/en/v2
+    owner: Scott Chacon, Ben Straub
+    license: CC-BY-NC-SA-3.0
+    license_url: https://github.com/progit/progit2/blob/main/LICENSE.asc
+    kind: docs
+    lang: en
+    skills: [git]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: roadmap-sh
+    title: roadmap.sh (step-by-step learning roadmaps per role)
+    url: https://roadmap.sh/
+    owner: Kamran Ahmed
+    license: custom (sharing links allowed, content not)
+    license_url: https://github.com/kamranahmedse/developer-roadmap/blob/master/license
+    kind: docs
+    lang: en
+    skills: [devops, javascript, react, node.js, python, java, sql, docker, kubernetes, linux]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: devops-exercises
+    title: devops-exercises (large question and exercise set on DevOps topics)
+    url: https://github.com/bregman-arie/devops-exercises
+    owner: Arie Bregman
+    license: CC-BY-NC-ND-3.0
+    license_url: https://github.com/bregman-arie/devops-exercises#license
+    kind: questions
+    lang: en
+    skills: [devops, linux, docker, kubernetes, git, cloud technologies]
+    accessed: 2026-12-10
+    verdict: YELLOW
+  - id: project-euler
+    title: Project Euler (math-heavy programming problems)
+    url: https://projecteuler.net/archives
+    owner: Project Euler
+    license: CC-BY-NC-SA-4.0
+    license_url: https://projecteuler.net/copyright
+    kind: exercises
+    lang: en
+    skills: [mathematics, algorithm, algorithms, task algorithmisation]
+    accessed: 2026-12-10
+    verdict: YELLOW
+    notes: returns 403 to scripted requests (opened by the survey's fetcher); robots.txt UNVERIFIED
+  - id: advent-of-code
+    title: Advent of Code (yearly set of programming puzzles)
+    url: https://adventofcode.com/
+    owner: Eric Wastl
+    license: all rights reserved ("free to use, not free to copy")
+    license_url: https://adventofcode.com/about
+    kind: exercises
+    lang: en
+    skills: [computer programming, algorithm, algorithms, task algorithmisation]
+    accessed: 2026-12-10
+    verdict: YELLOW

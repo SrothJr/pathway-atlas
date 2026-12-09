@@ -19,7 +19,9 @@ import yaml
 from pathway_atlas.store import search
 
 PREP_SOURCES = Path("data/prep_sources.yaml")
-ALLOWED_VERDICTS = {"GREEN"}  # only sources the license survey cleared
+ALLOWED_VERDICTS = {"GREEN", "YELLOW"}  # cleared by the license surveys; RED never leaves this module
+USE = {"GREEN": "open license: link, short quotes allowed with attribution",
+       "YELLOW": "link only: do not quote or reproduce its content"}
 
 
 VENDORS = re.compile(r"^(?:microsoft|oracle|google|apple|ibm|amazon|adobe|atlassian|apache) ", re.I)
@@ -121,7 +123,7 @@ def evidence(cards: list[dict], occ: dict | None) -> tuple[dict, list[dict]]:
 def load_prep_sources(path: Path = PREP_SOURCES) -> list[dict]:
     if not path.exists():
         return []
-    return [s for s in (yaml.safe_load(path.read_text()) or {}).get("sources", [])
+    return [{**s, "use": USE[s["verdict"]]} for s in (yaml.safe_load(path.read_text()) or {}).get("sources", [])
             if s.get("verdict") in ALLOWED_VERDICTS]
 
 
