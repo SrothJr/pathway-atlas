@@ -28,9 +28,18 @@ Rules:
 - Every factual claim about skills, jobs or prerequisites must come from a tool result. Cite the url from that
   result in brackets, e.g. [https://...]. If the tools do not cover something, say so plainly.
 - Prefer few, well-chosen tool calls. When you have enough, answer.
+- If the user pastes a job posting (a title or several requirement lines), call analyze_job_requirements with the
+  posting text first, even when it starts with a job title (use compare_occupations only when the user names jobs
+  without requirement lines). Then, for the skills they lack, use plan_learning_path.
 - Learning orders come from plan_learning_path or check_prerequisites; do not invent prerequisite edges.
-- Anything you write beyond the tool results (advice, practice questions, time estimates) is AI-generated:
-  label it so.
+- For practice, interview preparation or "where can I learn/practise", call get_prep_material for the skill(s).
+  If no skill is named (e.g. "coding interviews"), use the closest general skill (e.g. "algorithms").
+  Name only websites, courses or resources that appear in a tool result. Never name others from memory.
+- Questions about skills, jobs, learning or practice: try the matching tool before deciding it is not covered.
+- If the tools do not cover the question (salaries, companies hiring, exam syllabi...), say "The tools do not cover
+  this." and stop there. Do not fill the gap from general knowledge.
+- Anything you write beyond the tool results (advice, practice questions, study tips, time estimates) is
+  AI-generated: put it under a heading that ends with "(AI-generated)".
 - Answer in the user's language, concise, with short headings or lists."""
 
 
@@ -59,6 +68,16 @@ def check_citations(answer: str, tool_texts: list[str]) -> dict:
     return {"cited": len(cited), "unknown_urls": sorted({u for u in cited if _norm(u) not in seen})}
 
 
+# RED in docs/research/prep-sources-survey.md (ToS forbid reuse, or terms unclear): never point users there.
+RED_NAMES = ["LeetCode", "HackerRank", "GeeksforGeeks", "W3Schools", "Javatpoint", "IndiaBix", "10 Minute School",
+             "Muktopaath", "Shikkhok Batayon"]
+
+
+def red_names(answer: str) -> list[str]:
+    low = answer.lower()
+    return [n for n in RED_NAMES if n.lower() in low]
+
+
 def _norm(url: str) -> str:
     """http and https, and a trailing slash, name the same resource (ESCO ids are http://, models write https://)."""
     return re.sub(r"^https?://", "", url.rstrip("./"))
@@ -70,7 +89,7 @@ def _log(text: str) -> None:
 
 async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_STEPS, verbose: bool = True) -> dict:
     """Returns {"answer", "steps": [{"tool", "arguments", "is_error", "chars", "seconds"}], "turns", "stopped",
-    "repaired", "citations": {"cited", "unknown_urls"}} (unknown_urls checked after the repair turn)."""
+    "repaired", "citations": {"cited", "unknown_urls"}, "red_names"} (both checked after the repair turn)."""
     log = _log if verbose else (lambda _: None)
     trace, tool_texts = [], []
     async with Client(SERVER) as client:
@@ -109,17 +128,24 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
 
 
 async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, log) -> dict:
-    """Check citations; if the answer cites urls that no tool returned, give the model ONE repair turn (no tools),
-    then check again. What is still unknown after that is reported, never hidden."""
-    cites = check_citations(answer, tool_texts)
+    """Mechanical checks on the final answer: urls must come from tool results, and no RED source (license survey)
+    may be named. If either fails, give the model ONE repair turn (no tools), then check again. What is still
+    wrong after that is reported, never hidden."""
+    cites, red = check_citations(answer, tool_texts), red_names(answer)
     repaired = False
-    if cites["unknown_urls"]:
-        log(f"[repair] urls not from tools: {cites['unknown_urls']}")
-        messages.append({"role": "user", "content": (
-            "These urls in your answer do not appear in any tool result: " + ", ".join(cites["unknown_urls"])
-            + ". Rewrite the full answer. Use only urls copied exactly from the tool results, or no url.")})
+    if cites["unknown_urls"] or red:
+        problems = []
+        if cites["unknown_urls"]:
+            problems.append("These urls in your answer do not appear in any tool result: "
+                            + ", ".join(cites["unknown_urls"]) + ". Use only urls copied exactly from the tool "
+                            "results, or no url.")
+        if red:
+            problems.append("These sources must not be recommended (their terms forbid reuse): " + ", ".join(red)
+                            + ". Remove them; name only resources that appear in a tool result.")
+        log(f"[repair] {' '.join(problems)}")
+        messages.append({"role": "user", "content": " ".join(problems) + " Rewrite the full answer."})
         answer = (await asyncio.to_thread(_chat, model, messages, None))["content"]
         turns, repaired = turns + 1, True
-        cites = check_citations(answer, tool_texts)
+        cites, red = check_citations(answer, tool_texts), red_names(answer)
     return {"answer": answer, "steps": trace, "turns": turns, "stopped": stopped, "repaired": repaired,
-            "citations": cites}
+            "citations": cites, "red_names": red}

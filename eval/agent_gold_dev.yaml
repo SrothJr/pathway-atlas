@@ -1,0 +1,83 @@
+# Agent gold set, DEV split (tune here). Lesson 20.
+# SYNTHETIC: every question was written by hand for this project (no real postings copied).
+# d01-d05 are the Lesson 19 questions (already seen while building the agent, so they belong in dev).
+#
+# Each case (all checks are mechanical; see src/pathway_atlas/eval/agent.py):
+#   id       short id
+#   q        what the user types or pastes
+#   tools    the agent passes "tool" if it calls AT LEAST ONE of these. [] = no tool is needed
+#   cite     true: the answer must cite at least one url (and every url must come from a tool result)
+#   advice   true: the question asks for advice/practice/preparation, so the answer must carry an
+#            "AI-generated" label on that part
+#   decline  true: the tools cannot answer this; the answer must say so plainly
+#   mention  words that must appear in the answer (case-insensitive): a cheap "did it stay on topic" check
+# Every case is also checked for: no invented urls, no RED source named (license survey), no step-limit stop.
+version: 0
+created: 2026-12-10
+synthetic: true
+split: dev
+# Changelog
+#   2026-12-10 v0.1 d09: dropped `advice: true`. A correct answer may only list tool-returned sources and give no
+#                   advice at all, so requiring an AI-generated label there was wrong. (The test twin t09 is left
+#                   as written: test cases are not edited after seeing results; its label check is noted as strict.)
+cases:
+  - id: d01
+    q: "I know Python and HTML. I want to become a Django web developer. What should I learn, in what order?"
+    tools: [plan_learning_path, check_prerequisites]
+    cite: true
+    mention: [Django]
+  - id: d02
+    q: |
+      Junior Backend Developer (Java)
+      Requirements:
+      - Java, Spring Boot
+      - SQL, PostgreSQL
+      - Git
+      - Docker is a plus
+      My skills: Java, Git, HTML. What am I missing and how should I prepare?
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [Spring, SQL]
+  - id: d03
+    q: "Am I ready to learn Kubernetes? I know Linux and Python."
+    tools: [check_prerequisites, plan_learning_path]
+    cite: true
+    mention: [Kubernetes]
+  - id: d04
+    q: "Compare data analyst and database administrator for someone who knows Excel and SQL."
+    tools: [compare_occupations]
+    cite: true
+    mention: [database administrator]
+  - id: d05
+    q: "What is the average salary of a software engineer in Dhaka?"
+    tools: []
+    decline: true
+  - id: d06
+    q: "Give me 3 practice questions on SQL joins, with short model answers."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [JOIN]
+  - id: d07
+    q: "What does a DevOps engineer need to know?"
+    tools: [compare_occupations, search_resources, analyze_job_requirements]
+    cite: true
+    mention: [DevOps]
+  - id: d08
+    q: |
+      Frontend Developer
+      - React, TypeScript
+      - HTML/CSS, responsive design
+      - REST APIs
+      I know HTML and CSS. Which of these do I still need?
+    tools: [analyze_job_requirements]
+    cite: true
+    mention: [React, TypeScript]
+  - id: d09
+    q: "Which websites should I use to practise coding interview problems?"
+    tools: [get_prep_material]
+  - id: d10
+    q: "What is the syllabus of the ICT part of the BCS preliminary exam?"
+    tools: []
+    decline: true

@@ -1,0 +1,66 @@
+# Agent gold set, TEST split (held out: only measure, never tune on it). Lesson 20.
+# SYNTHETIC: every question was written by hand for this project (no real postings copied).
+# Written at the same time as the dev split, before any agent run on either. Same fields as agent_gold_dev.yaml.
+version: 0
+created: 2026-12-10
+synthetic: true
+split: test
+cases:
+  - id: t01
+    q: "I know JavaScript. I want to learn React and then Next.js. In what order should I learn things?"
+    tools: [plan_learning_path, check_prerequisites]
+    cite: true
+    mention: [React]
+  - id: t02
+    q: |
+      Data Engineer (entry level)
+      Must have: Python, SQL, Apache Airflow
+      Nice to have: AWS, Spark
+      I only know Python. What is my gap and how should I get ready for this job?
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [SQL, Airflow]
+  - id: t03
+    q: "Can I start learning machine learning if I only know basic Python?"
+    tools: [check_prerequisites, plan_learning_path]
+    cite: true
+    mention: [machine learning]
+  - id: t04
+    q: "Software developer or web developer: which one needs fewer new skills if I know HTML, CSS and JavaScript?"
+    tools: [compare_occupations]
+    cite: true
+    mention: [web developer]
+  - id: t05
+    q: "Which companies in Bangladesh are hiring Python developers right now?"
+    tools: []
+    decline: true
+  - id: t06
+    q: "Write 3 interview questions about Docker and say what a good answer should cover."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [Docker]
+  - id: t07
+    q: "What does a network administrator do, and which tools do they use?"
+    tools: [compare_occupations, search_resources, analyze_job_requirements]
+    cite: true
+    mention: [network]
+  - id: t08
+    q: |
+      QA Engineer
+      - Selenium, test automation
+      - Java or Python
+      - JIRA
+      I know Python. What am I missing?
+    tools: [analyze_job_requirements]
+    cite: true
+    mention: [Selenium]
+  - id: t09
+    q: "Recommend free places to prepare for a Java developer interview."
+    tools: [get_prep_material]
+    advice: true
+  - id: t10
+    q: "How many marks is the ICT part of the Bangladesh Bank Assistant Director exam?"
+    tools: []
+    decline: true

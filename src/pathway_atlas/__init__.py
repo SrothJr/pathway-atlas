@@ -48,6 +48,10 @@ def main() -> None:
     ea.add_argument("--llm", action="append", help="Ollama generation model (repeatable)")
     ea.add_argument("--gold", type=Path, default=Path("eval/gold_v0.yaml"))
     ea.add_argument("--rerank", type=int, default=0, metavar="N")
+    eg = sub.add_parser("eval-agent", help="run the agent on an agent gold set and score it (mechanical checks)")
+    eg.add_argument("--gold", type=Path, default=Path("eval/agent_gold_dev.yaml"))
+    eg.add_argument("--llm", default=None, help="Ollama model (default: agent.DEFAULT_MODEL)")
+    eg.add_argument("--name", default=None, help="results file name under data/cache/agent_eval/")
     mc = sub.add_parser("mcp", help="run the MCP server (stdio for MCP clients; --http for http://HOST:PORT/mcp)")
     mc.add_argument("--http", action="store_true", help="Streamable HTTP instead of stdio")
     mc.add_argument("--host", default="127.0.0.1", help="loopback only: 127.0.0.1, localhost or ::1")
@@ -58,6 +62,13 @@ def main() -> None:
         from pathway_atlas.mcp_server import main as serve
 
         serve(args.http, args.host, args.port)
+        return
+
+    if args.command == "eval-agent":
+        from pathway_atlas.agent import DEFAULT_MODEL
+        from pathway_atlas.eval.agent import evaluate
+
+        evaluate(args.gold, args.llm or DEFAULT_MODEL, args.name)
         return
 
     if args.command == "eval-answers":
@@ -109,7 +120,8 @@ def main() -> None:
         print(r["answer"])
         c = r["citations"]
         print(f"\n[{len(r['steps'])} tool calls, {r['turns']} model turns, stopped: {r['stopped']}; "
-              f"{c['cited']} urls cited, {len(c['unknown_urls'])} not from tools: {c['unknown_urls']}]")
+              f"{c['cited']} urls cited, {len(c['unknown_urls'])} not from tools: {c['unknown_urls']}"
+              f"{'; RED sources named: ' + ', '.join(r['red_names']) if r['red_names'] else ''}]")
         return
 
     if args.command == "build-graph":
