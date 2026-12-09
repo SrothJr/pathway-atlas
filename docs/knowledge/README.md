@@ -1,2 +1,5 @@
 # Knowledge base
 Short explainers written as we learn (embeddings, chunking, hybrid search, MCP, agents ...). One topic per file.
+
+- [data-provenance.md](data-provenance.md): where the data comes from, licenses, checksums.
+- [evaluation-protocol.md](evaluation-protocol.md): dev set (gold v0) vs held-out test set (gold v1), and how to measure a change.

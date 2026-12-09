@@ -25,6 +25,8 @@ Rules:
 - Do not add facts, tools or advice that are not in the sources. If the question needs something the sources
   do not contain, write one sentence saying it is "{NOT_COVERED}".
 - If the question is a job posting, say which listed skills/tools to learn and which occupations fit.
+- Answer in the language of the question (Bangla question -> Bangla answer). Keep skill, tool and job names
+  as they appear in the sources.
 - Be brief: at most 6 sentences. Plain text, no headings."""
 
 

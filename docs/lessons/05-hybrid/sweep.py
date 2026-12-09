@@ -1,9 +1,10 @@
 """Lesson 5 sweep: BM25 title boost x RRF weights, scored on the gold set (bge-m3).
 
 Builds throwaway collections sweep__t<N> (deleted at the end), then prints one row per setting.
-Run: uv run python docs/lessons/05-hybrid/sweep.py   (needs Qdrant up and cards.jsonl)
+Run: uv run python docs/lessons/05-hybrid/sweep.py [eval/gold_v1.yaml]   (needs Qdrant up and cards.jsonl)
 """
 
+import sys
 from pathlib import Path
 
 from pathway_atlas.embed import embed
@@ -12,7 +13,7 @@ from pathway_atlas.store import build_index, client, search_embedded
 
 MODEL = "bge-m3"
 cards = load_cards(Path("data/processed/cards.jsonl"))
-gold = load_gold(Path("eval/gold_v0.yaml"), cards)
+gold = load_gold(Path(sys.argv[1] if len(sys.argv) > 1 else "eval/gold_v0.yaml"), cards)
 q_vecs = embed([g["q"] for g in gold], MODEL, "query")
 
 print(f"{'setting':34} {'hit@1':>6} {'hit@5':>6} {'rec@10':>7} {'MRR':>6}   posting rec@10")

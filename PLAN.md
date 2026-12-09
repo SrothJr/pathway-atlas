@@ -19,7 +19,7 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
 ## Phases
 0. Foundations: environment (done in session 1), repo, skills, first lesson (embeddings, vector search, context window).
 1. Data feasibility survey: public sources, licenses, gaps. Nothing scraped until approved.
-2. RAG core (first slice): cited Q&A over a small corpus, tuned for posting-style questions (skill -> jobs, gaps). Chunking, metadata, dense vs sparse, RRF, reranking, citation prompting.
+2. (Done 2026-12-09, Lessons 2-8) RAG core (first slice): cited Q&A over a small corpus, tuned for posting-style questions (skill -> jobs, gaps). Chunking, metadata, dense vs sparse, RRF, reranking, citation prompting.
 3. MCP server: search_resources, analyze_job_requirements, check_prerequisites, compare_pathways,
    get_prep_material (cited skill material + level + open-licensed question-set links; no LLM). stdio then HTTP.
    Plus fetch-on-demand for `access: local_only` catalog sources (e.g. NSDA): local server downloads from the official

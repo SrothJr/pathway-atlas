@@ -1,0 +1,41 @@
+# Evaluation protocol (dev set vs test set)
+
+How we measure changes without fooling ourselves. Applies to every future session.
+
+## The two gold sets
+
+| file | role | questions | rule |
+|---|---|---|---|
+| `eval/gold_v0.yaml` | **dev** (tuning) | 28 English | Try ideas, tune knobs, read misses. Its scores are optimistic. |
+| `eval/gold_v1.yaml` | **test** (held out) | 33 (6 Bangla, 10 postings) | Only *measure*. Never change a setting *because* v1 got better. |
+
+Both are synthetic and hand-written. Right answers were judged from card titles before running any search.
+
+## Why
+
+Every knob tuned on a question set also learns that set's quirks (**overfitting**). Example from Lesson 8: RRF
+weight 0.3 was best on v0. On v1, 0.3, 0.5 and 1.0 all tie on hit@1, and the less-tuned ones find more posting
+cards. Hybrid itself generalised; the exact weight partly didn't.
+
+## Workflow for a change (new chunking, model, prompt, tool search...)
+
+1. Tune/compare on v0: `uv run pathway-atlas eval-retrieval ...` and `eval-answers`.
+2. Pick the setting on v0 alone. Write it down (DECISIONS.md) *before* step 3.
+3. Measure once on v1: `--gold eval/gold_v1.yaml`. Report it, even if it's worse.
+4. If v1 disagrees, don't switch on v1's evidence. Note the candidate and re-check it when the dev set grows.
+5. Bug fixes found by reading v1 answers (e.g. wrong answer language) are OK if no v1 score is being optimised.
+   Say so in the commit/STATUS.
+6. Once v1 has been used to tune anything, it becomes dev data. Then write a new held-out set (v2).
+
+## Reading the numbers
+
+- One question = 1/28 (0.036) on v0 and 1/33 (0.030) on v1. Treat differences of 1-2 questions as noise.
+- hit@1 / MRR = is the best card first. recall@10 = are *all* right cards near the top (matters for postings).
+- Answer checks (`eval-answers`) are mechanical: valid citations, uncited sentences, cites a gold card. They don't
+  check faithfulness (does the source really say it); that's the LLM-judge work in Phase 6.
+
+## Ideas for v2 (when needed)
+
+More dev questions so knobs can be re-checked: postings with tools not in the corpus (like Flutter), more
+Bangla, mixed Bangla-English postings, CV-style "I know X, Y" questions, BD-specific facts that should
+get "not covered by the sources".

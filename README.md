@@ -15,4 +15,20 @@ Independent, local-first, English-first.
   (labeled AI-generated). Not the employer's real exam: preparation targeted at the posting's skills.
 - **Reusable:** an MCP server lets any agent use these tools.
 
+## Try it (Phase 2: RAG core)
+
+Needs WSL/Linux, [uv](https://docs.astral.sh/uv/), Docker, and Ollama with `bge-m3` and `qwen3.6:35b`.
+
+```bash
+uv run pathway-atlas fetch esco && uv run pathway-atlas fetch onet   # downloads into data/raw/ (not committed)
+uv run pathway-atlas build-cards                                     # -> data/processed/cards.jsonl
+docker compose up -d                                                 # Qdrant on localhost:6333
+uv run pathway-atlas index                                           # dense + BM25 vectors into Qdrant
+uv run pathway-atlas search "Linux command line" --kind tool
+uv run pathway-atlas ask "Junior PHP developer: PHP, MySQL, Git. What should I learn?"
+uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend qdrant --mode hybrid
+```
+
+Lessons explaining each step: [docs/lessons/](docs/lessons/).
+
 **Status:** early development. See [PLAN.md](PLAN.md) and [docs/STATUS.md](docs/STATUS.md).

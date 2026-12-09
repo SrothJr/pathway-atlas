@@ -63,7 +63,7 @@ def summary(rows: list[dict]) -> dict:
 def judge(g: dict, order: list[str]) -> dict:
     """Where did this question's right cards land in a ranked list of card ids?"""
     first = next((r for r, cid in enumerate(order, 1) if cid in g["relevant_ids"]), math.inf)
-    return {"q": g["q"], "type": g["type"], "first_rank": first,
+    return {"q": g["q"], "type": g["type"], "lang": g.get("lang", "en"), "first_rank": first,
             "recall10": len(g["relevant_ids"] & set(order[:10])) / len(g["relevant_ids"])}
 
 
@@ -95,6 +95,8 @@ def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute
         per_q.append({**judge(g, order), "top3": top3})
 
     by_type = {t: summary([r for r in per_q if r["type"] == t]) for t in sorted({r["type"] for r in per_q})}
+    for lang in sorted({r["lang"] for r in per_q} - {"en"}):  # extra slice per non-English language, e.g. "lang:bn"
+        by_type[f"lang:{lang}"] = summary([r for r in per_q if r["lang"] == lang])
     where = f"qdrant {mode}" if backend == "qdrant" else "brute dense"
     rr = f"+rerank{rerank_n}:{instruct}" if rerank_n else ""
     label = f"{model} [{where}{rr}{'+oracle' if oracle_kind else ''}]"

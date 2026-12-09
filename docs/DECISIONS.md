@@ -67,3 +67,10 @@
   answers = hybrid top 6 skills+tools + top 3 occupations (kind filters). Source list, URLs and attribution are
   built by code from card payloads, never by the model. Answers outside the sources: "not covered by the sources".
   The generator lives in the RAG app/agent layer; MCP tools stay LLM-free.
+- 2026-12-09 Evaluation protocol: gold v0 = dev set (tuning), gold v1 = held-out test set (measure only; 33
+  synthetic questions incl. 6 Bangla, 10 postings). Rules in docs/knowledge/evaluation-protocol.md. v1 confirmed
+  bge-m3 (Bangla hit@1 0.67 vs nomic 0.00), hybrid > dense (0.79 vs 0.73), kind filter (0.94), reranker no gain
+  with filter. RRF weight 0.3 partly overfitted to v0 (0.3/0.5/1.0 tie on v1); kept 0.3, candidate 0.5 to
+  re-check when the dev set grows.
+- 2026-12-09 Answers are written in the language of the question; skill/tool/job names stay as in the sources.
+  (Found on v1: 2 of 6 Bangla questions were answered in English; requirement fix, not score tuning.)

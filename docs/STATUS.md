@@ -1,5 +1,28 @@
 # Status log (newest first)
 
+## Session 4f (2026-12-09): Phase 2 complete
+Done:
+- Gold set v1 `eval/gold_v1.yaml`: held-out TEST set, 33 synthetic questions (12 skill, 6 occupation, 9 English
+  postings, 6 Bangla incl. a mixed-script posting), answers judged from titles before any search.
+  v0 is now the DEV set. Protocol: docs/knowledge/evaluation-protocol.md. Lesson 8: docs/lessons/08-gold-v1/.
+- Scorer prints a `lang:bn` slice; both sweep scripts accept a gold path (`sweep.py eval/gold_v1.yaml`).
+- v1 results (nothing re-tuned): dense hit@1 0.73, hybrid 0.79 (MRR 0.86), hybrid + kind filter 0.94 (MRR 0.96),
+  + rerank no gain. Bangla: bge-m3 0.67 vs nomic 0.00. Answers: 0 invalid citations, 94% cite a gold card.
+- RRF weight 0.3 partly overfitted (0.3/0.5/1.0 tie on v1); kept, 0.5 is the candidate for later.
+- Fix: answers now in the language of the question (2/6 Bangla were English before). Regression checked on v0/v1.
+- README has a "Try it" quickstart; PLAN marks Phase 2 done; knowledge index updated.
+Next (new session):
+- Phase 3: MCP server. Start with concept lesson (MCP = tools/resources over stdio; official Python SDK), then
+  `search_resources` tool over store.search_embedded with kind filter (LLM-free), stdio transport, test it from an
+  MCP client. Then analyze_job_requirements (split pasted posting into requirements, search each, skills+tools
+  kind filter; should lift posting recall@10 ~0.70).
+- Owner answers Lesson 2-8 check questions (still open).
+- Keep for later: re-check RRF weight 0.5 when the dev set grows (gold v2 ideas in the protocol doc).
+Open decisions: repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM
+reranker is acceptable inside MCP tools (default: off; v1 shows no gain with kind filter).
+State to know: Qdrant runs via `docker compose up -d` (auto-restarts); index = `cards__bge-m3`. Ollama models
+used: bge-m3, qwen3.6:35b (default answers), qwen3-reranker-0.6b (toggle). qwen3:32b and qwen2.5:7b unused.
+
 ## Session 4e (2026-12-09)
 Done:
 - 2g done, Phase 2 (RAG core) complete. `src/pathway_atlas/answer.py`: retrieve (hybrid, 6 skills/tools + 3

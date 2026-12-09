@@ -1,0 +1,163 @@
+# Gold set v1: HELD-OUT TEST SET. Same format as gold_v0.yaml.
+# SYNTHETIC: every question was written by hand for this project (no real postings copied).
+#
+# v0 = dev set: settings were tuned on it (TITLE_REPEAT, RRF_WEIGHTS, reranker instruction, answer prompt).
+# v1 = test set: only MEASURE on it. Do not change settings to improve v1 scores. If v1 is used for tuning
+#      later, it becomes a dev set and a new held-out set (v2) is needed.
+#
+# Relevance was judged from card titles BEFORE running any search on these questions.
+# Optional field `lang: bn` marks Bangla questions (English gloss in the comment above each).
+version: 1
+created: 2026-12-09
+synthetic: true
+role: test
+cases:
+  # --- single skill / tool lookups ---------------------------------------------------------------
+  - q: "Proficiency in C# and .NET Core."
+    type: skill
+    relevant: ["esco:skill:C#", "onet:tool:C#", "onet:tool:Microsoft .NET Framework", "onet:tool:Microsoft ASP.NET",
+               "esco:skill:ASP.NET", "esco:skill:Visual Studio .NET"]
+  - q: "Experience designing UI mockups in Figma."
+    type: skill
+    relevant: ["onet:tool:Figma", "onet:tool:Adobe XD", "esco:skill:create website wireframe",
+               "esco:skill:create prototype of user experience solutions", "esco:skill:design user interface"]
+  - q: "Node.js and TypeScript for backend APIs."
+    type: skill
+    relevant: ["onet:tool:Node.js", "onet:tool:TypeScript", "esco:skill:TypeScript", "onet:tool:RESTful API"]
+  - q: "Build data pipelines with Apache Spark and Airflow."
+    type: skill
+    relevant: ["onet:tool:Apache Spark", "onet:tool:Apache Airflow", "onet:tool:PySpark"]
+  - q: "Penetration testing using Burp Suite and Metasploit."
+    type: skill
+    relevant: ["onet:tool:Portswigger BurP Suite", "onet:tool:Metasploit", "esco:skill:penetration testing tool",
+               "onet:tool:Kali Linux", "esco:skill:perform security vulnerability assessments"]
+  - q: "Windows Server and Active Directory administration."
+    type: skill
+    relevant: ["onet:tool:Microsoft Windows Server", "onet:tool:Microsoft Active Directory"]
+  - q: "iOS app development in Swift."
+    type: skill
+    relevant: ["esco:skill:Swift (computer programming)", "onet:tool:Swift", "esco:skill:iOS", "onet:tool:Apple iOS"]
+  - q: "Maintain WordPress sites and improve SEO."
+    type: skill
+    relevant: ["onet:tool:WordPress", "esco:skill:conduct search engine optimisation", "esco:skill:enhance website visibility",
+               "onet:tool:Content management systems CMS"]
+  - q: "Deep learning with PyTorch or TensorFlow."
+    type: skill
+    relevant: ["onet:tool:PyTorch", "onet:tool:TensorFlow", "esco:skill:utilise machine learning"]
+  - q: "Infrastructure as code with Terraform and Ansible."
+    type: skill
+    relevant: ["onet:tool:IBM Terraform", "onet:tool:Ansible software", "esco:skill:Ansible"]
+  - q: "Good written English for technical documentation."
+    type: skill
+    relevant: ["esco:skill:provide technical documentation", "esco:skill:provide user documentation",
+               "esco:skill:documentation types", "esco:skill:use technical documentation"]
+  - q: "Experience with NoSQL databases such as MongoDB."
+    type: skill
+    relevant: ["onet:tool:MongoDB", "onet:tool:NoSQL"]
+
+  # --- occupation questions ----------------------------------------------------------------------
+  - q: "What does a systems analyst do?"
+    type: occupation
+    relevant: ["esco:occupation:ICT system analyst", "onet:occupation:Computer Systems Analysts"]
+  - q: "Job that investigates cybercrime and recovers evidence from devices."
+    type: occupation
+    relevant: ["esco:occupation:digital forensics expert", "onet:occupation:Digital Forensics Analysts"]
+  - q: "Who builds apps for mobile phones?"
+    type: occupation
+    relevant: ["esco:occupation:mobile application developer"]
+  - q: "Career making video games."
+    type: occupation
+    relevant: ["esco:occupation:digital games developer", "onet:occupation:Video Game Designers"]
+  - q: "Role that plans the overall structure of a company's IT systems."
+    type: occupation
+    relevant: ["esco:occupation:enterprise architect", "esco:occupation:ICT system architect",
+               "onet:occupation:Computer Systems Engineers/Architects"]
+  - q: "Who manages IT projects, budgets and deadlines?"
+    type: occupation
+    relevant: ["onet:occupation:Information Technology Project Managers"]
+
+  # --- paste-a-posting snippets (BD-style phrasing) ----------------------------------------------
+  - q: "Laravel Developer (2+ yrs). Requirements: PHP, Laravel, Vue.js, MySQL, REST API. Location: Dhaka."
+    type: posting
+    relevant: ["esco:skill:PHP", "onet:tool:PHP", "onet:tool:Vue.js", "onet:tool:MySQL", "esco:skill:MySQL",
+               "onet:tool:RESTful API", "esco:occupation:web developer", "onet:occupation:Web Developers"]
+  - q: "Flutter/Android App Developer: Dart, Firebase, publish apps on Google Play."
+    type: posting
+    relevant: ["esco:occupation:mobile application developer", "onet:tool:Google Android",
+               "esco:skill:Android (mobile operating systems)", "esco:skill:mobile device software frameworks"]
+  - q: "Executive, IT (garments factory): maintain ERP, network, CCTV and printers; Windows and MS Office support."
+    type: posting
+    relevant: ["esco:occupation:ICT technician", "esco:occupation:ICT system administrator",
+               "esco:skill:manage standard enterprise resource planning system", "onet:tool:Microsoft Windows",
+               "onet:tool:Microsoft Office software", "onet:occupation:Computer User Support Specialists",
+               "onet:occupation:Network and Computer Systems Administrators", "esco:skill:perform ICT troubleshooting"]
+  - q: "Machine Learning Engineer: Python, PyTorch, model deployment, LLMs with LangChain and Hugging Face."
+    type: posting
+    relevant: ["onet:tool:Python", "esco:skill:Python (computer programming)", "onet:tool:PyTorch",
+               "onet:tool:LangChain", "onet:tool:Hugging Face", "esco:skill:utilise machine learning",
+               "esco:occupation:data scientist"]
+  - q: "Cyber Security Analyst (bank): SIEM with Splunk, vulnerability assessment with Nessus, incident response."
+    type: posting
+    relevant: ["onet:tool:Splunk Enterprise", "onet:tool:Tenable Nessus", "esco:skill:Nessus",
+               "esco:skill:perform security vulnerability assessments", "onet:occupation:Information Security Analysts",
+               "esco:occupation:ICT security administrator", "esco:skill:cyber security",
+               "esco:skill:cyber attack counter-measures"]
+  - q: "Business Analyst (fintech): gather requirements, write user stories, model processes in BPMN, basic SQL."
+    type: posting
+    relevant: ["esco:occupation:ICT business analyst", "esco:skill:analyse business requirements",
+               "esco:skill:interact with users to gather requirements", "esco:skill:business process modelling",
+               "esco:skill:create business process models", "esco:skill:perform business analysis",
+               "onet:tool:Structured query language SQL"]
+  - q: "Database Administrator (Oracle): backup and recovery, performance tuning, PL/SQL."
+    type: posting
+    relevant: ["esco:occupation:database administrator", "onet:occupation:Database Administrators",
+               "onet:tool:Oracle Database", "onet:tool:Oracle PL/SQL", "esco:skill:Oracle Relational Database",
+               "esco:skill:perform backups", "esco:skill:maintain database performance"]
+  - q: "Frontend Developer: React, TypeScript, Tailwind CSS, responsive design."
+    type: posting
+    relevant: ["onet:tool:React", "onet:tool:TypeScript", "esco:skill:TypeScript", "onet:tool:Cascading style sheets CSS",
+               "esco:skill:maintain responsive design", "esco:skill:implement front-end website design",
+               "esco:occupation:user interface developer", "esco:occupation:web developer"]
+  - q: "Software Engineer (Java). Spring Boot, microservices, Docker, PostgreSQL. CSE graduates preferred."
+    type: posting
+    relevant: ["esco:skill:Java (computer programming)", "onet:tool:Oracle Java", "onet:tool:Spring Boot",
+               "onet:tool:Docker", "onet:tool:PostgreSQL", "esco:skill:PostgreSQL",
+               "esco:occupation:software developer", "onet:occupation:Software Developers"]
+
+  # --- Bangla questions (lang: bn) ---------------------------------------------------------------
+  # "I want to learn JavaScript; which jobs need it?"
+  - q: "জাভাস্ক্রিপ্ট শিখতে চাই, কোন চাকরিতে লাগে?"
+    type: skill
+    lang: bn
+    relevant: ["esco:skill:JavaScript", "onet:tool:JavaScript"]
+  # "What skills are needed to become a network engineer?"
+  - q: "নেটওয়ার্ক ইঞ্জিনিয়ার হতে কী কী দক্ষতা লাগে?"
+    type: occupation
+    lang: bn
+    relevant: ["esco:occupation:ICT network engineer", "onet:occupation:Computer Network Architects",
+               "esco:occupation:ICT network architect"]
+  # "What is the work of a data analyst?"
+  - q: "ডাটা অ্যানালিস্ট এর কাজ কী?"
+    type: occupation
+    lang: bn
+    relevant: ["esco:occupation:data analyst"]
+  # "Jobs in cyber security"
+  - q: "সাইবার নিরাপত্তা বিষয়ে চাকরি"
+    type: occupation
+    lang: bn
+    relevant: ["esco:occupation:ICT security administrator", "esco:occupation:ICT security consultant",
+               "esco:occupation:ICT security manager", "esco:occupation:ICT security technician",
+               "esco:occupation:chief ICT security officer", "onet:occupation:Information Security Analysts",
+               "onet:occupation:Information Security Engineers"]
+  # "Linux server administration"
+  - q: "লিনাক্স সার্ভার পরিচালনা"
+    type: skill
+    lang: bn
+    relevant: ["onet:tool:Linux", "onet:tool:Red Hat Enterprise Linux", "esco:skill:maintain ICT server"]
+  # "Hiring for web developer post: must know HTML, CSS, JavaScript" (mixed script, as in real BD ads)
+  - q: "ওয়েব ডেভেলপার পদে নিয়োগ: HTML, CSS, JavaScript জানতে হবে"
+    type: posting
+    lang: bn
+    relevant: ["esco:occupation:web developer", "onet:occupation:Web Developers",
+               "onet:tool:Hypertext markup language HTML", "onet:tool:Cascading style sheets CSS",
+               "onet:tool:JavaScript", "esco:skill:JavaScript"]
