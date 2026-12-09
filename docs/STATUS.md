@@ -12,10 +12,10 @@ Next (new session), pick one:
 - Grow the dev set before more agent tuning (it is now saturated at 10/10): unbulleted postings, practice
   questions with advice, cases like t03/t09 (write new ones, don't copy test).
 - Data: hand-written ML/data prerequisite edges (t03). Job prep mode (PLAN Phase 5).
-- Owner: review data/graph/*.yaml (esco_needs_review.yaml has an uncommitted reviewed_by: owner edit);
-  Lesson 15-24 check questions.
-Open decisions: repo license (MIT suggested), whether an LLM reranker is acceptable inside MCP tools (default:
-off), whether YELLOW link-only sources may be listed (default: no).
+- Owner: Lesson 15-24 check questions.
+Decided later this session: graph files reviewed (both reviewed_by: owner, graph rebuilt); MIT license; LLM
+reranker = opt-in, off by default, user turns it on from the frontend (CLAUDE.md rule updated).
+Open decisions: whether YELLOW link-only sources may be listed (default: no).
 
 ## Session 12 (2026-12-10): eval-agent --repeat
 Done:
