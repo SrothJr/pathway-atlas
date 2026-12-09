@@ -10,3 +10,4 @@ Short explainers written as we learn (embeddings, chunking, hybrid search, MCP, 
 - [../research/prep-sources-survey.md](../research/prep-sources-survey.md): license survey of practice/learning sources (22 GREEN, 13 YELLOW, 12 RED).
 - [../lessons/13-compare-occupations/README.md](../lessons/13-compare-occupations/README.md): coverage by exact match, link confidence, Job Zones, precision over recall.
 - [../lessons/14-http/README.md](../lessons/14-http/README.md): Streamable HTTP, stateless, loopback, DNS rebinding, atomic writes.
+- [../lessons/15-prerequisites/README.md](../lessons/15-prerequisites/README.md): prerequisite graphs, DAG, topological sort, edge types, which open edges exist.

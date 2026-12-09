@@ -1,5 +1,23 @@
 # Status log (newest first)
 
+## Session 6 (2026-12-10): Phase 4 started, prerequisite concepts + edge survey
+Done:
+- Lesson 15 (docs/lessons/15-prerequisites/): graph, directed edge, edge types (prerequisite vs is-a vs related),
+  DAG, cycle, topological sort, per-edge provenance. toy_path.py (graphlib: ordered path, known skills removed,
+  cycle detected). experiment.py surveys edges in our raw data.
+- Findings: ESCO hasEssentialSkill 58 edges (49 inside the slice), about half read as "learn first"; only 2 touch
+  Python/SQL/Git/Linux/Java(Script). broaderSkill (418) and hasOptionalSkill (349) are not order. O*NET: 351
+  related pairs among 28 ICT jobs, 63 go to a higher Job Zone (job-level stepping stones).
+- Conclusion: open data cannot order core ICT skills; the product needs hand-written (or reviewed AI-proposed)
+  labeled edges for that part.
+Next (new session):
+- Owner decides edge sources (Lesson 15 section 4) and answers Lesson 15 check questions.
+- Then: SQLite edge table (from, to, type, source, confidence, reason), loader with cycle check, first edges
+  (filtered ESCO needs + O*NET stepping stones + a small hand-written core set), then check_prerequisites.
+Open decisions: edge sources for the prerequisite graph (esp. whether AI-proposed edges, reviewed and labeled, are
+OK); repo license (MIT suggested), whether restating BD govt facts in own words is OK, whether an LLM reranker is
+acceptable inside MCP tools (default: off), whether YELLOW link-only sources may be listed (default: no).
+
 ## Session 5f (2026-12-10): HTTP transport
 Done:
 - `uv run pathway-atlas mcp --http [--port 8000]`: Streamable HTTP at http://127.0.0.1:8000/mcp, stateless, JSON
