@@ -63,6 +63,25 @@ def looks_like_posting(question: str) -> bool:
     return len(REQ_LINE.findall(question)) >= 2
 
 
+# "practise", "practice", "practising": the user asks where/how to practise, so the answer needs get_prep_material
+# (the only tool that returns open-licensed practice sources).
+PRACTICE = re.compile(r"\bpracti[cs]", re.IGNORECASE)
+
+PRACTICE_NUDGE = ("The user asked where to practise, but you have not called get_prep_material. Call it now for "
+                  "the most important skill(s) the user still needs, then write the full answer again, naming only "
+                  "practice sources from the tool results.")
+
+NO_CITE_NUDGE = ("Your answer cites no url, but the tool results contain urls. Rewrite the full answer and cite, in "
+                 "brackets, the url from the tool result behind each claim about skills, jobs or requirements, "
+                 "e.g. [https://...]. Use only urls copied exactly from the tool results.")
+
+
+def wants_practice(question: str) -> bool:
+    """Rule-based (no LLM): the question asks about practising. The model alone answered dev d11 ("where can I
+    practise?" after a pasted posting) from analyze_job_requirements only, whatever the system prompt said."""
+    return bool(PRACTICE.search(question))
+
+
 def system_prompt(question: str) -> str:
     return SYSTEM + (POSTING_NOTE if looks_like_posting(question) else "")
 
@@ -100,6 +119,7 @@ def _chat(model: str, messages: list[dict], tools: list[dict] | None) -> dict:
 
 
 URL = re.compile(r"https?://[^\s\])>\"',]+")
+DECLINED = re.compile(r"tools do not cover", re.IGNORECASE)  # the decline sentence the system prompt asks for
 
 
 def check_citations(answer: str, tool_texts: list[str]) -> dict:
@@ -144,7 +164,7 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
     "repaired", "citations": {"cited", "unknown_urls"}, "red_names", "red_removed"} (checked after the repair turn;
     red_removed = lines the code deleted because they still named a RED source)."""
     log = _log if verbose else (lambda _: None)
-    trace, tool_texts = [], []
+    trace, tool_texts, nudged = [], [], False
     async with _connect() as client:
         tools = to_ollama_tools((await client.list_tools()).tools)
         messages = [{"role": "system", "content": system_prompt(question)}, {"role": "user", "content": question}]
@@ -154,6 +174,12 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
             log(f"[turn {turn}] model {time.perf_counter() - t:.1f}s, tool calls: {len(msg.get('tool_calls') or [])}")
             messages.append(msg)
             if not msg.get("tool_calls"):
+                if (wants_practice(question) and not nudged and turn < max_steps
+                        and not any(st["tool"] == "get_prep_material" for st in trace)):
+                    nudged = True  # one nudge only; the draft stays in the conversation
+                    log(f"[nudge] {PRACTICE_NUDGE}")
+                    messages.append({"role": "user", "content": PRACTICE_NUDGE})
+                    continue
                 return await _finish(model, messages, msg["content"], trace, tool_texts, turn, "answered", log)
             for call in msg["tool_calls"]:
                 name, args = call["function"]["name"], call["function"].get("arguments") or {}
@@ -187,8 +213,13 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
     cites, red = check_citations(answer, tool_texts), red_names(answer)
     repaired = False
     first_draft = {"unknown_urls": cites["unknown_urls"], "red_names": red}  # what triggered the repair, if any
-    if cites["unknown_urls"] or red:
+    no_cite = (not cites["cited"] and not DECLINED.search(answer)
+               and any(URL.search(t) for t in tool_texts))
+    first_draft["no_cite"] = no_cite
+    if cites["unknown_urls"] or red or no_cite:
         problems = []
+        if no_cite:
+            problems.append(NO_CITE_NUDGE)
         if cites["unknown_urls"]:
             problems.append("These urls in your answer do not appear in any tool result: "
                             + ", ".join(cites["unknown_urls"]) + ". Use only urls copied exactly from the tool "
