@@ -37,10 +37,12 @@ Ran the agent on d01, d08, d11, d12, d15 and saved answer + tool texts.
 dev 16,16,16; test 10,10,10 (unchanged). Unsourced sites: dev 6 of 48 answers, always d08 (Scrimba,
 freeCodeCamp, MDN) and d11 (Kaggle, YouTube); test 0.
 
-## 5. Next options (not done)
+## 5. Then: repair (same session)
 
-- Repair: add the names to the existing single repair turn ("only name resources from tool results").
-- Make it a check in the eval (would turn d08/d11 into failures until fixed).
+The first draft's unsourced names join the existing single repair turn ("remove them; name only resources from a
+tool result"). Code never deletes them (they are not RED). Fresh loads, --repeat 3: dev 16,16,16, test 10,10,10;
+answers naming unsourced sites dev 6 -> 3 of 48, test 0. The 3 left are all d15 saying "the tools do not cover
+... YouTube channels": a mention, not a recommendation (a known false alarm of a name list).
 
 ## 6. Undo
 

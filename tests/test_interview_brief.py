@@ -83,3 +83,13 @@ def test_interview_shows_brief_by_default(monkeypatch):
 def test_interview_details_shows_full_facts(monkeypatch):
     g, said, _ = _run(monkeypatch, details=True)
     assert said[0] == g["facts"]
+
+
+def test_summary_keeps_skipped_and_unreached_skills_with_practice_links():
+    prep = [_prep("SQL", 1, 1), _prep("Docker", 1, 1), _prep("Django", 1, 1)]
+    results = [{"skill": "SQL", "question": "q", "verdict": "good"},
+               {"skill": "Docker", "question": "q", "verdict": "skipped"}]  # user quit before Django
+    s = iv.summary(results, prep)
+    assert "- SQL: good" in s and "SQL/practice0" not in s  # answered well: no links needed
+    assert "- Docker: skipped" in s and "Docker/practice0" in s
+    assert "- Django: not reached" in s and "Django/practice0" in s

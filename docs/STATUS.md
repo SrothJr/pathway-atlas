@@ -22,10 +22,17 @@ Then (Lesson 32): "naming unsourced sites" in eval-agent (agent.KNOWN_SITES + un
   measured only). Experiment: "any capitalized name" was mostly noise; a fixed site list hit only real cases.
   Numbers (repeat 3): dev 16,16,16 (6/48 answers name unsourced sites: d08 Scrimba/freeCodeCamp/MDN, d11
   Kaggle/YouTube); test 10,10,10, 0. .gitignore: .claude/worktrees/.
+Then: Claude tested `interview` itself on a synthetic posting (scratch only): works end to end; grader judged an
+  off-topic answer wrong and a right one good; skip/quit/"I don't know" handled. Fixed: skipped skills vanished from
+  the summary (now "skipped" / "not reached" + practice links; test added); fact wording "in demand for 0" (zero
+  counts dropped, prep.py; also in MCP tool output). Repair turn now also removes unsourced site names: dev
+  16,16,16, test 10,10,10, unsourced dev 6 -> 3 (all d15 false alarms), eval-prep 8/8, 10 unit tests.
 Next, pick one:
-- Repair turn for unsourced site names (d08, d11), then compare with --repeat 3.
-- Owner: try `interview` (new short block) on a real posting (stays local); report what felt wrong.
-- Generic citations (onetcenter.org/database.html for Selenium); borderline grading (Phase 6).
+- Generic citations: O*NET facts cite onetcenter.org/database.html (same url for every tool); a per-tool O*NET
+  url would make citations checkable.
+- Agent: d15 first drafts invent dart.dev/flutter.dev urls every run (repaired, but the model wants official docs:
+  hand-written cards could expose their doc url via get_prep_material).
+- Borderline grading (Phase 6). Owner: Lesson 15-32 check questions.
 Open decisions: none new.
 
 ## Session 16 (2026-12-11): map gaps filled (allowlist + hand-written cards)

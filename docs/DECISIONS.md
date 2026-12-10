@@ -221,4 +221,6 @@
   shows a short fact block by default (`--details` = full). pytest is a dev dependency; tests/ uses synthetic data.
 - 2026-12-11 Unsourced sites (Lesson 32): named-from-memory resources are measured with a fixed list of well-known
   learning sites (agent.KNOWN_SITES), flagged when named but in no tool result. Counted in eval-agent, not pass/fail,
-  nothing removed. Rejected: flagging every capitalized name (mostly noise).
+  nothing removed. Rejected: flagging every capitalized name (mostly noise). Same session: unsourced names in the
+  first draft join the single repair turn (dev 6 -> 3 answers, only false alarms left). Interview summary keeps
+  skipped / not-reached skills with their practice links.

@@ -91,13 +91,13 @@ def brief(g: dict, prep: list[dict]) -> str:
 
 
 def summary(results: list[dict], prep: list[dict]) -> str:
-    """Code-written: per skill, the verdicts; for skills not answered well, the cited practice links."""
+    """Code-written: per skill, the verdicts ("skipped", "not reached" included); for skills not answered well,
+    the cited practice links."""
     lines = ["## Interview summary", "(verdicts are AI-generated; practice links come from the tools)"]
     for p in prep:
         title = p["skill"]["title"]
-        mine = [r["verdict"] for r in results if r["skill"] == title]
-        if not mine:
-            continue
+        # A skill skipped (or never reached after quit) is still a gap: keep its practice links.
+        mine = [r["verdict"] for r in results if r["skill"] == title] or ["not reached"]
         lines.append(f"- {title}: " + ", ".join(mine))
         if any(v != "good" for v in mine):
             for s in p["practice_sources"]:
@@ -138,6 +138,7 @@ async def interview(posting: str, known: list[str], ask: Callable[[str], str], s
                 stop = True
                 break
             if answer.lower() in SKIP:
+                results.append({"skill": m["skill"], "question": q, "verdict": "skipped"})
                 break
             if not answer:
                 grade = {"verdict": "no answer", "feedback": "No answer given.", "better_answer": ""}

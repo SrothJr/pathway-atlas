@@ -116,8 +116,10 @@ def evidence(cards: list[dict], occ: dict | None) -> tuple[dict, list[dict]]:
                 facts.append({**cite, "statement": f"O*NET lists '{c['title']}' as {level} for {job} "
                               "(based on US job postings)."})
             elif m["hot_for"] or m["in_demand_for"]:
-                facts.append({**cite, "statement": f"O*NET lists '{c['title']}' as a hot technology for "
-                              f"{len(m['hot_for'])} and in demand for {len(m['in_demand_for'])} occupations in our map."})
+                parts = [f"{what} for {len(m[key])}" for what, key in
+                         (("a hot technology", "hot_for"), ("in demand", "in_demand_for")) if m[key]]
+                facts.append({**cite, "statement": f"O*NET lists '{c['title']}' as " + " and ".join(parts)
+                              + " occupations in our map."})
             elif m.get("listed_for"):
                 facts.append({**cite, "statement": f"O*NET lists '{c['title']}' for {len(m['listed_for'])} "
                               "occupations in our map, without an in-demand or hot-technology flag."})

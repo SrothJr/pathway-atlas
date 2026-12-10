@@ -135,7 +135,7 @@ RED_NAMES = ["LeetCode", "HackerRank", "GeeksforGeeks", "W3Schools", "Javatpoint
 
 
 # Well-known learning sites (our own list, not from any source). An answer that names one which no tool returned
-# named it from the model's memory. Measured only (eval), never removed: these are not RED, just unsourced.
+# named it from the model's memory. They trigger the single repair turn; never removed by code (not RED).
 # Only distinctive names: a plain English word ("Medium") would match normal prose. RED names are excluded (own check).
 KNOWN_SITES = ["Kaggle", "Coursera", "Udemy", "edX", "Udacity", "Pluralsight", "YouTube", "Scrimba", "Codecademy",
                "DataCamp", "Khan Academy", "freeCodeCamp", "Exercism", "SQLZoo", "The Odin Project", "MDN",
@@ -180,7 +180,7 @@ def _log(text: str) -> None:
 async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_STEPS, verbose: bool = True) -> dict:
     """Returns {"answer", "steps": [{"tool", "arguments", "is_error", "chars", "seconds"}], "turns", "stopped",
     "repaired", "citations": {"cited", "unknown_urls"}, "red_names", "red_removed", "unsourced_names"} (checked after
-    the repair turn; unsourced_names = KNOWN_SITES named but in no tool result, measured only;
+    the repair turn; unsourced_names = KNOWN_SITES named but in no tool result, after repair;
     red_removed = lines the code deleted because they still named a RED source)."""
     log = _log if verbose else (lambda _: None)
     trace, tool_texts, nudged = [], [], False
@@ -238,8 +238,13 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
     no_cite = (not cites["cited"] and not declined
                and any(URL.search(t) for t in tool_texts))
     first_draft["no_cite"] = no_cite
-    if cites["unknown_urls"] or red or no_cite:
+    unsourced = unsourced_names(answer, tool_texts)  # well-known sites named from memory (Lesson 32)
+    first_draft["unsourced_names"] = unsourced
+    if cites["unknown_urls"] or red or no_cite or unsourced:
         problems = []
+        if unsourced:
+            problems.append("These sites are not in any tool result: " + ", ".join(unsourced) + ". Remove them; "
+                            "name only resources that appear in a tool result.")
         if no_cite:
             problems.append(NO_CITE_NUDGE)
         if cites["unknown_urls"]:
