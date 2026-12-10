@@ -27,8 +27,12 @@ BLOCKER at session end (22:19): qwen3.6:35b crashes on every load (llama-server 
   `curl -s localhost:11434/api/chat -d '{"model":"qwen3.6:35b","stream":false,"messages":[{"role":"user","content":"ok"}]}'`.
   If it crashes after a Windows restart: check the model blob (ollama pull qwen3.6:35b) and Ollama's GitHub issues.
   Then consider fewer reloads in eval (e.g. unload only between runs when --fresh is given).
+Update: the load crash cleared without a Windows restart (model loads again ~22:40); cause unknown.
+Owner test of `interview`: typed "next" to skip -> graded as an answer. Fixed: skip/next/pass/s/n and
+  quit/exit/stop/q are handled by code. Grader talks to "you"; feedback only judges (max 2 sentences, one for
+  "no answer"), the correct answer only in better_answer (max 3). eval-grader still 10/10.
 Next, pick one:
-- Owner: try `interview` yourself on a real posting you have (stays local), report what felt wrong.
+- Owner: keep trying `interview` on a real posting you have (stays local), report what felt wrong.
 - Grader on borderline answers (needs an LLM judge or owner labels; Phase 6).
 - Data: Kotlin/Android (p05), Django practice source, ML/data prerequisite edges (t03).
 - d15 / t08: invented urls and RED names in the agent (now measurable without load noise).

@@ -19,7 +19,9 @@ from pathway_atlas.config import ollama_url
 from pathway_atlas.prep_mode import DEFINITION_CHARS, clean_practice, gather
 
 VERDICTS = ["good", "partial", "wrong", "no answer"]
-SKIP, QUIT = "skip", "quit"
+# Commands are handled by code and never sent to the model (owner typed "next" and it was graded as an answer).
+SKIP = {"skip", "next", "pass", "s", "n"}
+QUIT = {"quit", "exit", "stop", "q"}
 
 INTERVIEWER = """You are the interviewer in a practice interview for a job seeker (skill practice, not the
 employer's real interview). You get one skill, its definition, the target job and the questions already asked.
@@ -27,10 +29,12 @@ Ask ONE new question about this skill as the job would use it: question {k} of {
 Short and clear, answerable in a few sentences. No urls, no website or book names."""
 
 GRADER = """You grade one answer in a practice interview for a job seeker. You get the skill, its definition, the
-question and the candidate's answer. Judge the content, not the English. Be fair and specific: say what was right
-and what was missing or wrong, in 2-3 sentences. Then give a short better answer. No urls, no website or book
-names. Verdicts: good (correct and complete enough), partial (on the right track, key parts missing), wrong
-(mostly incorrect), no answer (empty, off-topic or "I don't know")."""
+question and the candidate's answer. Judge the content, not the English. Talk to the candidate as "you".
+- feedback: only judge the answer, in at most 2 sentences: what was right, what was missing or wrong. Do not
+  explain the correct answer here. For "no answer", one short sentence is enough.
+- better_answer: the correct answer, in at most 3 sentences. This is the only place to explain it.
+No urls, no website or book names. Verdicts: good (correct and complete enough), partial (on the right track, key
+parts missing), wrong (mostly incorrect), no answer (empty, off-topic or "I don't know")."""
 
 QUESTION_SCHEMA = {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}
 GRADE_SCHEMA = {"type": "object", "properties": {
@@ -78,7 +82,8 @@ def summary(results: list[dict], prep: list[dict]) -> str:
 async def interview(posting: str, known: list[str], ask: Callable[[str], str], say: Callable[[str], None],
                     model: str = DEFAULT_MODEL, questions: int = 2, skills: int = 3, verbose: bool = True) -> dict:
     """Run the interview. `ask(prompt) -> answer` and `say(text)` do the I/O (terminal, or scripted in tests).
-    Answer "skip" = next skill, "quit" = stop. Returns {"results", "summary", "facts", "steps"}."""
+    Answer a SKIP word (skip, next...) = next skill, a QUIT word (quit, exit...) = stop.
+    Returns {"results", "summary", "facts", "steps"}."""
     log = _log if verbose else (lambda _: None)
     g = await gather(posting, known, log)
     say(g["facts"])
@@ -87,7 +92,7 @@ async def interview(posting: str, known: list[str], ask: Callable[[str], str], s
         say("\nNo gap skill to practise (nothing matched the map, or you already have the skills).")
         return {"results": [], "summary": "", "facts": g["facts"], "steps": g["steps"]}
     say(f"\n## Mock interview (AI-generated questions and feedback)\n{len(prep)} skill(s), up to {questions} "
-        f"question(s) each. Type your answer; '{SKIP}' = next skill, '{QUIT}' = stop. Skill practice, not the "
+        f"question(s) each. Type your answer; 'skip' or 'next' = next skill, 'quit' = stop. Skill practice, not the "
         f"employer's real interview.")
     results, stop = [], False
     for p in prep:
@@ -99,10 +104,10 @@ async def interview(posting: str, known: list[str], ask: Callable[[str], str], s
             q = clean(q) or "(question removed by the guard)"
             asked.append(q)
             answer = ask(f"\nQ{k}: {q}\n> ").strip()
-            if answer.lower() == QUIT:
+            if answer.lower() in QUIT:
                 stop = True
                 break
-            if answer.lower() == SKIP:
+            if answer.lower() in SKIP:
                 break
             if not answer:
                 grade = {"verdict": "no answer", "feedback": "No answer given.", "better_answer": ""}
