@@ -20,6 +20,13 @@ Then (Lesson 29): `pathway-atlas interview posting.txt --have ...`: mock intervi
   prep; per gap skill an interviewer call (question) and a grader call (verdict/feedback/better answer), both via
   Ollama structured output (JSON schema); code handles skip/quit/empty, guard drops url/RED lines, code-written
   summary with cited practice links. `eval-grader` (eval/grader_gold.yaml, 10 clear-cut synthetic): 10,10,10.
+BLOCKER at session end (22:19): qwen3.6:35b crashes on every load (llama-server 0xc0000005, Windows access
+  violation), with or without structured output; bge-m3 still loads; GPU has free memory; Ollama 0.40.21 unchanged.
+  Last good loads 21:43, right after ~15 rapid unload/reload cycles from the fresh-load evals (suspected, not
+  proven). Restarting Ollama did not fix it -> restart Windows. First thing next session: `doctor`, then
+  `curl -s localhost:11434/api/chat -d '{"model":"qwen3.6:35b","stream":false,"messages":[{"role":"user","content":"ok"}]}'`.
+  If it crashes after a Windows restart: check the model blob (ollama pull qwen3.6:35b) and Ollama's GitHub issues.
+  Then consider fewer reloads in eval (e.g. unload only between runs when --fresh is given).
 Next, pick one:
 - Owner: try `interview` yourself on a real posting you have (stays local), report what felt wrong.
 - Grader on borderline answers (needs an LLM judge or owner labels; Phase 6).
