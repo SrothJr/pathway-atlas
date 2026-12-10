@@ -1,5 +1,18 @@
 # Status log (newest first)
 
+## Session 17 (2026-12-11): Windows restarted, CUDA back, new agent baseline
+Done:
+- After the Windows restart: server.log shows `loaded CUDA backend`; qwen3.6:35b loads (no 0xc0000005).
+- Agent eval, fresh loads, --repeat 3 (Ollama 0.40.21, CUDA, 970 cards): dev 14,14,14; test 10,10,10.
+  New baseline. vs old (dev 15, test 8): d15 and t03/t08 now pass; d11 (never calls get_prep_material for
+  "where can I practise") and d12 (no citations) always fail. Data changed between the two baselines
+  (Sessions 15-16: 13 cards, 12 edges), so the shift is not attributed to CUDA or to code.
+Next, pick one:
+- d11 / d12 agent failures (now the only dev failures).
+- Owner: review the 5 draft cards + 12 draft edges (`uv run pathway-atlas graph-show --source hand-written`).
+- Interview: shorten the fact block (owner decides); borderline grading (Phase 6).
+Open decisions: none new.
+
 ## Session 16 (2026-12-11): map gaps filled (allowlist + hand-written cards)
 Done:
 - Kotlin was in O*NET but dropped by the hot/in-demand filter; Android Studio is in no source. Owner chose
