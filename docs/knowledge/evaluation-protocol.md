@@ -37,11 +37,19 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
   `--repeat 3` (or more) on both sides, in the same session.
   Baseline (Lesson 26, dev v0.3 = 16 cases): dev 15,15,15 and 14,14,15 (always fail d15); test 8, 8, 8
   (always fail t03; t08 names RED sites, removed by the code fallback).
+- **Model state (Lesson 28):** answers depend on the state of the loaded model, not only on code/model/version.
+  Session 14: d04 failed in every run during one model load and passed in every run after a reload (same code,
+  model digest, Ollama). Repeats inside one warm load are not independent. Since Lesson 28, `--repeat` unloads
+  the chat model before every run (fresh load); then 5 runs were identical (dev 15x5, test 8x5). Rows and the
+  header record Ollama version + model digest. **Baseline (Ollama 0.40.21, fresh loads):** dev 15 (always fail
+  d15), test 8 (always fail t03 cited, t08 no_red). Results before Lesson 28 (warm loads) may mix in load noise:
+  the docstring sensitivity below and the L25/L26 rejections were measured that way.
 - Read `first_draft` in the jsonl too: the repair turn can hide RED names and invented urls (Lesson 26).
 - `no_red` measures the model: a line the code fallback removed counts as a failure (Lesson 25).
 - Tool descriptions are part of the prompt: the agent sends every tool's docstring with every question. Changing one
   word in get_prep_material's docstring moved d04/d07, which never call that tool (10,10,10 -> 10,8,8). Treat a
-  docstring edit as an agent change: measure it with --repeat 3.
+  docstring edit as an agent change: measure it with --repeat 3. (Measured on warm loads; may be partly load
+  noise, see Lesson 28.)
 - Decision rule for agent changes (written before use): a change is **better** only if (a) its worst run is at
   least as good as the old best run, or (b) at least one case moves from "always fail" to "always pass" and no
   case moves the other way. Anything else is a **tie**: keep the simpler version.

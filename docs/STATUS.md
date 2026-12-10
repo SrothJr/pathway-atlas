@@ -1,6 +1,6 @@
 # Status log (newest first)
 
-## Session 14 (2026-12-10): job prep mode part 1, practice set (workflow)
+## Session 14 (2026-12-10): job prep mode part 1 (workflow); eval model-state fix
 Done:
 - Baseline: with "posting + help me prepare" the agent made 1 tool call and invented the learning order and a
   practice site (SQLZoo); asked for a practice set it labeled in prose and cited tool urls after its own answers.
@@ -11,14 +11,16 @@ Done:
   confidently"). Tried on 2 synthetic postings (scratch only, not committed). Lesson 27, DECISIONS, README.
 - Rejected: `named` field in analyze_job_requirements (agent dev d12 lost citations every run, A/B confirmed).
   MCP server output is unchanged this session.
-Found: environment drift. Dev --repeat 3 gave 12,13,13 (was 15,15,15 / 14,14,15); d04 fails `cited` even at HEAD
-  (same code as last session), d15 always fails. Probably model/Ollama state changed; baselines need re-measuring.
-Next (new session), pick one:
-- Re-measure agent baselines (dev + test --repeat 3 at HEAD) and look at why d04 lost its citations.
+Then (Lesson 28): the dev drop was MODEL STATE, not the Ollama auto-update (0.40.13 -> 0.40.21) and not our code:
+  d04 failed for one whole model load, passed after a reload. eval-agent now unloads the chat model before every
+  --repeat run and records Ollama version + digest: 5 identical runs. Baselines (0.40.21, fresh loads): dev 15/16
+  (d15), test 8/10 (t03 cited, t08 no_red). `eval-prep` + eval/prep_gold.yaml: 7/8 (p05: Kotlin/Android Studio
+  not in the map). Warm-load results from L25/L26 may contain load noise (noted in evaluation-protocol.md).
+Next, pick one:
 - Job prep mode part 2: mock interview (question -> user's answer -> feedback), built on `prep`.
-- `prep` eval: a few synthetic postings with expected gap skills / unmatched lines (pick is testable without LLM).
-- Data: Django has no cleared practice source; ML/data prerequisite edges (t03).
-- Owner: Lesson 15-27 check questions.
+- Data: Kotlin/Android (p05), Django practice source, ML/data prerequisite edges (t03).
+- d15 / t08: invented urls and RED names in the agent (now measurable without load noise).
+- Owner: Lesson 15-28 check questions.
 Open decisions: none new.
 
 ## Session 13 (2026-12-10): d02 + d08 fixed (posting router, RED repair)

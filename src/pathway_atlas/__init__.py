@@ -74,6 +74,8 @@ def _main() -> None:
     ea.add_argument("--rerank", type=int, default=0, metavar="N")
     dr = sub.add_parser("doctor", help="check Ollama, models, data files and Qdrant; print fixes")
     dr.add_argument("--llm", default=None, help="agent model to check (default: agent.DEFAULT_MODEL)")
+    ep = sub.add_parser("eval-prep", help="score prep's skill picking on a prep gold set (no chat model)")
+    ep.add_argument("--gold", type=Path, default=Path("eval/prep_gold.yaml"))
     eg = sub.add_parser("eval-agent", help="run the agent on an agent gold set and score it (mechanical checks)")
     eg.add_argument("--gold", type=Path, default=Path("eval/agent_gold_dev.yaml"))
     eg.add_argument("--llm", default=None, help="Ollama model (default: agent.DEFAULT_MODEL)")
@@ -97,6 +99,12 @@ def _main() -> None:
         from pathway_atlas.doctor import run as doctor
 
         sys.exit(doctor("bge-m3", args.llm or DEFAULT_MODEL))
+
+    if args.command == "eval-prep":
+        from pathway_atlas.eval.prep import evaluate as evaluate_prep
+
+        evaluate_prep(args.gold)
+        return
 
     if args.command == "eval-agent":
         from pathway_atlas.agent import DEFAULT_MODEL

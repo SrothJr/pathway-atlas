@@ -1,0 +1,49 @@
+# Gold set for `prep` skill picking (jobs.pick via prep_mode.target_skills). Lesson 27.
+# SYNTHETIC: every posting below was written for this file (no real postings). Written before any run.
+# targets: titles that must be picked (a title matches if it equals a picked title, case-insensitive, or is
+#          contained in one, e.g. "SQL" ~ "Structured query language SQL").
+# forbidden: titles that must not be picked (known wrong neighbours).
+# unmatched: substrings of requirement lines that should come back as "Not matched confidently".
+version: 0.1
+split: dev
+cases:
+  - id: p01
+    posting: "Junior Backend Developer\n- Python and Django\n- PostgreSQL\n- Docker\n- Git\n- REST APIs and unit testing"
+    targets: [Django, Python, PostgreSQL, Docker, Git]
+    forbidden: [Oracle PL/SQL, Kubernetes, GitLab]
+    unmatched: []
+  - id: p02
+    posting: "Data Analyst\nRequirements: strong SQL, Excel and Power BI dashboards, basic statistics, CCNA certification is a plus."
+    targets: [SQL, Excel, Power BI, statistics]
+    forbidden: [SQL Server, Nexpose]
+    unmatched: [CCNA]
+  - id: p03
+    posting: "Frontend Developer\n- HTML, CSS and JavaScript\n- React\n- TypeScript\n- Figma is a plus"
+    targets: [HTML, JavaScript, React, TypeScript]
+    forbidden: []
+    unmatched: []
+  - id: p04
+    posting: "DevOps Intern\n* Linux command line\n* Docker and Kubernetes\n* Jenkins or GitHub Actions\n* AWS basics"
+    targets: [Linux, Docker, Kubernetes, Jenkins]
+    forbidden: [MITRE ATT&CK software]
+    unmatched: []
+  - id: p05
+    posting: "Android Developer\n1. Kotlin\n2. Java\n3. Android Studio\n4. Firebase\n5. Good communication in English"
+    targets: [Kotlin, Java, Android Studio]
+    forbidden: []
+    unmatched: []
+  - id: p06
+    posting: "Network Support Engineer\n- CCNA certified\n- Cisco routers and switches\n- Windows Server\n- 2+ years experience"
+    targets: [Windows Server]
+    forbidden: [Nexpose]
+    unmatched: [CCNA]
+  - id: p07
+    posting: "Machine Learning Engineer\n- Python\n- TensorFlow or PyTorch\n- pandas and NumPy\n- MLOps experience"
+    targets: [Python, TensorFlow, PyTorch]
+    forbidden: []
+    unmatched: []
+  - id: p08
+    posting: "QA Engineer\n- Selenium\n- manual testing and test cases\n- JIRA\n- SQL"
+    targets: [Selenium, JIRA, SQL]
+    forbidden: [SQL Server]
+    unmatched: []

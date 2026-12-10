@@ -200,3 +200,7 @@
   `jobs.pick` (exact name, else names mentioned in the line, else none = reported), run client-side in `prep` on
   local cards. Rejected: exposing it as a `named` field in analyze_job_requirements (agent dev d12 lost its
   citations every run; A/B confirmed). MCP tool output unchanged this session.
+- 2026-12-10 Agent eval (Lesson 28): every `--repeat` run starts on a fresh model load (unload, keep_alive 0);
+  runs record Ollama version + model digest. Warm-load repeats were not independent (d04 failed for a whole load,
+  passed after a reload). New baselines on Ollama 0.40.21: dev 15/16 (d15), test 8/10 (t03, t08), 5 identical
+  runs each. `eval-prep` (eval/prep_gold.yaml) scores prep's skill picking: 7/8 (p05 = Kotlin data gap).

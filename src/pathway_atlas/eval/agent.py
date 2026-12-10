@@ -21,7 +21,10 @@ from pathlib import Path
 
 import yaml
 
+import httpx
+
 from pathway_atlas.agent import DEFAULT_MODEL, red_names, run
+from pathway_atlas.config import ollama_url
 
 OUT = Path("data/cache/agent_eval")
 CHECKS = ["tool", "cited", "no_unknown", "label", "no_red", "mention", "decline", "finished"]
@@ -68,17 +71,45 @@ async def _run_all(cases: list[dict], model: str, run_no: int) -> list[dict]:
     return rows
 
 
+def runtime(model: str) -> dict:
+    """Ollama version + model digest. Same model file, new Ollama = different answers at temperature 0 (Session 14:
+    auto-update 0.40.13 -> 0.40.21 moved dev 15 -> 12-13 with unchanged code). Recorded so drift is visible."""
+    try:
+        version = httpx.get(ollama_url("/api/version"), timeout=10).json().get("version")
+        tags = httpx.get(ollama_url("/api/tags"), timeout=10).json().get("models", [])
+        digest = next((m["digest"][:12] for m in tags if m["name"] == model), None)
+    except httpx.HTTPError:
+        version, digest = None, None
+    return {"ollama": version, "model": model, "digest": digest}
+
+
+def unload(model: str) -> None:
+    """Unload the chat model (keep_alive 0), so the next run starts on a fresh load. Answers are identical within
+    one load at temperature 0 but can differ across loads (Session 14: d04 failed in every run of one load and
+    passed in every run of the next, same code/model/Ollama). Without this, --repeat N measured one load N times."""
+    try:
+        httpx.post(ollama_url("/api/generate"), json={"model": model, "keep_alive": 0}, timeout=60)
+    except httpx.HTTPError:
+        pass  # not fatal: the run still happens, only without the fresh load
+
+
 def evaluate(gold_path: Path, model: str = DEFAULT_MODEL, name: str | None = None, repeat: int = 1) -> list[dict]:
     """Run every case `repeat` times. The agent is not repeatable even at temperature 0 (Lesson 21), so with
-    repeat > 1 the summary shows per-case pass rates and the spread of run totals instead of one number."""
+    repeat > 1 the summary shows per-case pass rates and the spread of run totals instead of one number. Each repeat
+    starts on a fresh model load (see unload)."""
     gold = yaml.safe_load(gold_path.read_text())
     cases = gold["cases"]
-    print(f"{gold_path} ({gold.get('split', '?')}, {len(cases)} cases), model {model}, {repeat} run(s)")
+    rt = runtime(model)
+    print(f"{gold_path} ({gold.get('split', '?')}, {len(cases)} cases), model {model} ({rt['digest']}), "
+          f"Ollama {rt['ollama']}, {repeat} run(s)")
     rows = []
     for k in range(1, repeat + 1):
         if repeat > 1:
-            print(f"\nrun {k}/{repeat}")
+            print(f"\nrun {k}/{repeat} (fresh model load)")
+            unload(model)
         rows += asyncio.run(_run_all(cases, model, k))
+    for r in rows:
+        r["runtime"] = rt
     _summary(rows, cases, repeat)
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{name or gold_path.stem}.jsonl"
