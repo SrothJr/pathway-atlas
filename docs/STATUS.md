@@ -1,6 +1,6 @@
 # Status log (newest first)
 
-## Session 17 (2026-12-11): CUDA back; agent d08/d11/d12 fixed; drafts approved; short interview block
+## Session 17 (2026-12-11): CUDA back; agent d08/d11/d12 fixed; drafts approved; short interview block; unsourced-site count
 Done:
 - After the Windows restart: server.log shows `loaded CUDA backend`; qwen3.6:35b loads (no 0xc0000005).
 - Agent eval, fresh loads, --repeat 3 (Ollama 0.40.21, CUDA, 970 cards): dev 14,14,14; test 10,10,10.
@@ -18,11 +18,14 @@ Then (3 subagents, owner decided each result):
 - Data: owner approved all 5 draft cards + 12 draft edges. Dart is now a tool card (hand-written:tool:dart),
   goes with VS Code too; Next.js alt label "Next" dropped. New owner edges: programming -> Swift, HTML -> Flask.
   970 cards, 46 hand-written edges, no drafts left; eval-prep 8/8.
+Then (Lesson 32): "naming unsourced sites" in eval-agent (agent.KNOWN_SITES + unsourced_names, rule-based,
+  measured only). Experiment: "any capitalized name" was mostly noise; a fixed site list hit only real cases.
+  Numbers (repeat 3): dev 16,16,16 (6/48 answers name unsourced sites: d08 Scrimba/freeCodeCamp/MDN, d11
+  Kaggle/YouTube); test 10,10,10, 0. .gitignore: .claude/worktrees/.
 Next, pick one:
-- Faithfulness: answers name resources not in tool results (Kaggle Learn, Scrimba) and cite generic pages; a
-  mechanical check for named-but-uncited resources?
-- Interview: owner tries the new short block on a real posting (stays local); borderline grading (Phase 6).
-- Optional: .gitignore `.claude/worktrees/` (subagent worktrees); fix the old ruff findings.
+- Repair turn for unsourced site names (d08, d11), then compare with --repeat 3.
+- Owner: try `interview` (new short block) on a real posting (stays local); report what felt wrong.
+- Generic citations (onetcenter.org/database.html for Selenium); borderline grading (Phase 6).
 Open decisions: none new.
 
 ## Session 16 (2026-12-11): map gaps filled (allowlist + hand-written cards)

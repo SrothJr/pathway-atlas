@@ -46,6 +46,7 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
   the docstring sensitivity below and the L25/L26 rejections were measured that way.
   **Baseline since end of Session 17 (0.40.21, CUDA, 970 cards / 46 hand-written edges, fresh loads, --repeat 3):**
   dev 16, test 10 (no failures). Compare new agent changes against this one.
+  "naming unsourced sites" (Lesson 32, measured only): dev 6/48 answers (d08, d11 every run), test 0.
 - **GPU backend (Lesson 30):** baselines are on CUDA. After a crash Ollama silently fell back to Vulkan (dev 11-12,
   test 10, slower). Before an eval, check server.log shows `loaded CUDA backend` (command in Lesson 30).
 - Read `first_draft` in the jsonl too: the repair turn can hide RED names and invented urls (Lesson 26).

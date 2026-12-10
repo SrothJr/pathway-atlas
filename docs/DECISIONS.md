@@ -219,3 +219,6 @@
   that finishes without get_prep_material gets ONE nudge to call it; an answer with no citations while the tool
   results had urls gets the existing single repair turn (only answers < 300 chars count as declines). Interview
   shows a short fact block by default (`--details` = full). pytest is a dev dependency; tests/ uses synthetic data.
+- 2026-12-11 Unsourced sites (Lesson 32): named-from-memory resources are measured with a fixed list of well-known
+  learning sites (agent.KNOWN_SITES), flagged when named but in no tool result. Counted in eval-agent, not pass/fail,
+  nothing removed. Rejected: flagging every capitalized name (mostly noise).

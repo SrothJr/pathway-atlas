@@ -134,6 +134,24 @@ RED_NAMES = ["LeetCode", "HackerRank", "GeeksforGeeks", "W3Schools", "Javatpoint
              "Muktopaath", "Shikkhok Batayon", "Codewars"]
 
 
+# Well-known learning sites (our own list, not from any source). An answer that names one which no tool returned
+# named it from the model's memory. Measured only (eval), never removed: these are not RED, just unsourced.
+# Only distinctive names: a plain English word ("Medium") would match normal prose. RED names are excluded (own check).
+KNOWN_SITES = ["Kaggle", "Coursera", "Udemy", "edX", "Udacity", "Pluralsight", "YouTube", "Scrimba", "Codecademy",
+               "DataCamp", "Khan Academy", "freeCodeCamp", "Exercism", "SQLZoo", "The Odin Project", "MDN",
+               "Stack Overflow", "Real Python", "Frontend Mentor", "CS50", "Mimo", "Brilliant.org", "SoloLearn"]
+
+
+def unsourced_names(answer: str, tool_texts: list[str]) -> list[str]:
+    """Rule-based (no LLM): KNOWN_SITES named in the answer but in no tool result, in list order, each once."""
+    src = " ".join(tool_texts)
+
+    def named(name: str, text: str) -> bool:
+        return bool(re.search(rf"\b{re.escape(name)}", text, re.IGNORECASE))
+
+    return [n for n in KNOWN_SITES if named(n, answer) and not named(n, src)]
+
+
 def red_names(answer: str) -> list[str]:
     low = answer.lower()
     return [n for n in RED_NAMES if n.lower() in low]
@@ -161,7 +179,8 @@ def _log(text: str) -> None:
 
 async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_STEPS, verbose: bool = True) -> dict:
     """Returns {"answer", "steps": [{"tool", "arguments", "is_error", "chars", "seconds"}], "turns", "stopped",
-    "repaired", "citations": {"cited", "unknown_urls"}, "red_names", "red_removed"} (checked after the repair turn;
+    "repaired", "citations": {"cited", "unknown_urls"}, "red_names", "red_removed", "unsourced_names"} (checked after
+    the repair turn; unsourced_names = KNOWN_SITES named but in no tool result, measured only;
     red_removed = lines the code deleted because they still named a RED source)."""
     log = _log if verbose else (lambda _: None)
     trace, tool_texts, nudged = [], [], False
@@ -244,4 +263,4 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
         answer = strip_red_lines(answer)
     return {"answer": answer, "steps": trace, "turns": turns, "stopped": stopped, "repaired": repaired,
             "citations": cites, "red_names": red_names(answer), "red_removed": red_removed,
-            "first_draft": first_draft}
+            "first_draft": first_draft, "unsourced_names": unsourced_names(answer, tool_texts)}
