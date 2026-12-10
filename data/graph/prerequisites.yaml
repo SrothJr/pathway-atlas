@@ -3,7 +3,8 @@
 # confidence: high = almost every course teaches it in this order; medium = usual order, but people do skip it.
 # Ids are card ids from data/processed/cards.jsonl (check with `uv run pathway-atlas graph-show --source hand-written`).
 # A prerequisite here means "helps a lot to know first", not "impossible without".
-# reviewed_by: claude-draft until the owner approves; then owner.
+# reviewed_by: claude-draft until the owner approves; then owner. An edge may set its own reviewed_by (overrides
+# the file value), so new draft edges can sit next to approved ones.
 reviewed_by: owner
 edges:
   # programming basics -> first languages
@@ -76,3 +77,28 @@ edges:
      reason: "GitHub hosts Git repositories"}
   - {before: onet:tool:git, after: onet:tool:gitlab, confidence: high,
      reason: "GitLab hosts Git repositories"}
+  # added 2026-12-11 for the new map cards (Lesson 31); drafts until the owner reviews them
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:kotlin, confidence: high, reviewed_by: claude-draft,
+     reason: "programming basics before or with a first language"}
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: "hand-written:skill:dart", confidence: high, reviewed_by: claude-draft,
+     reason: "programming basics before or with a first language"}
+  - {before: onet:tool:kotlin, after: "hand-written:tool:android-studio", confidence: medium, reviewed_by: claude-draft,
+     reason: "Android Studio projects are written in Kotlin (or Java); the IDE is learned while writing the code"}
+  - {before: onet:tool:swift, after: onet:tool:xcode, confidence: medium, reviewed_by: claude-draft,
+     reason: "iOS apps in Xcode are written in Swift; the IDE is learned while writing the code"}
+  - {before: "hand-written:skill:dart", after: "hand-written:tool:flutter", confidence: high, reviewed_by: claude-draft,
+     reason: "Flutter apps are written in Dart"}
+  - {before: onet:tool:php, after: "hand-written:tool:laravel", confidence: high, reviewed_by: claude-draft,
+     reason: "Laravel is a PHP framework; PHP first"}
+  - {before: onet:tool:react, after: onet:tool:react-native, confidence: high, reviewed_by: claude-draft,
+     reason: "React Native uses React's components and state model for mobile apps"}
+  - {before: onet:tool:react, after: onet:tool:react-redux, confidence: high, reviewed_by: claude-draft,
+     reason: "React Redux connects a Redux store to React components; React first"}
+  - {before: onet:tool:react, after: "hand-written:tool:nextjs", confidence: high, reviewed_by: claude-draft,
+     reason: "Next.js is a framework on top of React; React first"}
+  - {before: onet:tool:python, after: "hand-written:tool:fastapi", confidence: high, reviewed_by: claude-draft,
+     reason: "FastAPI is a Python framework built on type hints; Python first"}
+  - {before: onet:tool:python, after: "hand-written:tool:flask", confidence: high, reviewed_by: claude-draft,
+     reason: "Flask is a Python web framework; Python first"}
+  - {before: onet:tool:cascading-style-sheets-css, after: "hand-written:tool:tailwind-css", confidence: high,
+     reviewed_by: claude-draft, reason: "Tailwind classes are CSS properties; CSS first"}

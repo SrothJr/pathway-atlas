@@ -208,7 +208,7 @@ def hand_written_cards(path: Path = HAND_WRITTEN_CARDS) -> list[Card]:
         cards.append(Card(
             id=c["id"], kind=c["kind"], title=c["title"], text=text, source_id="hand-written", url=c["url"],
             license=HAND_WRITTEN_LICENSE, attribution=HAND_WRITTEN_ATTRIBUTION,
-            metadata={"alt_labels": c.get("alt_labels", []), "reviewed_by": doc["reviewed_by"],
+            metadata={"alt_labels": c.get("alt_labels", []), "reviewed_by": c.get("reviewed_by", doc["reviewed_by"]),
                       "accessed": str(doc["accessed"])}))
     return cards
 

@@ -58,7 +58,7 @@ def _hand_written(path: Path) -> list[tuple]:
         if not e.get("reason"):
             raise GraphError(f"{path}: every edge needs a reason: {e}")
         out.append((e["before"], e["after"], "prerequisite", "hand-written", e["confidence"], e["reason"],
-                    doc["reviewed_by"]))
+                    e.get("reviewed_by", doc["reviewed_by"])))  # an edge may override the file value
     return out
 
 

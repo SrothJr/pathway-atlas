@@ -212,3 +212,6 @@
   (data/cards/hand_written.yaml, source_id=hand-written, url = official docs, reviewed_by claude-draft -> owner) only
   when no source has the skill. Hand-written cards describe; they never count as importance evidence. Rejected:
   dropping the O*NET filter (~1,100 obscure tools), hand-written-only (weaker citation where O*NET has the tool).
+- 2026-12-11 Per-item review flag: a hand-written card or edge may set its own `reviewed_by`, overriding the file
+  value, so drafts can be added next to owner-approved items. ruff is a dev dependency; old style findings are
+  not mass-fixed.

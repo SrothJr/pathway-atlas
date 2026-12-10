@@ -32,6 +32,17 @@ Kotlin, React Native, React Redux, Xcode: in O*NET, but dropped by the filter ->
 8 cards added, 0 removed, 0 existing texts changed (so cached embeddings were reused). eval-prep 7/8 -> 8/8.
 Agent dev/test not re-run yet: wait for the CUDA backend (Lesson 30).
 
+## 4b. Part 2 (same day): edges, more drafts, per-item review
+
+- Owner approved the 4 cards (reviewed_by: owner). Added Dart (Flutter's language) and FastAPI, Flask, Next.js,
+  Tailwind CSS as hand-written cards with a **per-card** `reviewed_by: claude-draft`, so drafts sit next to
+  approved cards without downgrading them. Same for edges: 12 new draft edges in data/graph/prerequisites.yaml
+  (e.g. Kotlin -> Android Studio, Dart -> Flutter, PHP -> Laravel, React -> React Native/Redux/Next.js).
+- learning_path now orders an Android posting: programming -> Kotlin -> Android Studio (Firebase has no edge on
+  purpose: no real prerequisite). eval-prep still 8/8. 970 cards, 44 hand-written edges.
+- ruff added as a dev dependency (`uv run ruff check src`). Its 28 findings are older style issues; the two
+  bug-shaped ones (ISC004, B023) were checked and are false alarms. Not mass-fixed (churn, no behaviour change).
+
 ## 5. Undo
 
 Revert the commit, then `uv run pathway-atlas build-cards && uv run pathway-atlas index && uv run pathway-atlas build-graph`.
@@ -41,3 +52,4 @@ Revert the commit, then `uv run pathway-atlas build-cards && uv run pathway-atla
 1. Why not drop the O*NET filter and keep all 1,358 tools?
 2. Why does `get_prep_material` say nothing about importance for Android Studio?
 3. What should happen before `reviewed_by` changes from `claude-draft` to `owner`?
+4. Why is there no edge into Firebase?

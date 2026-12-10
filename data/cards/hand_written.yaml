@@ -2,8 +2,9 @@
 # OUR OWN WORK (not from any third-party source), labeled source_id=hand-written in every answer.
 # Rules: short factual text in our own words (what it is, what it is used for, what it goes with);
 # url = the official documentation (checked to answer 200 on the access date); no claims about demand or pay.
-# reviewed_by: claude-draft until the owner approves; then owner.
-reviewed_by: claude-draft
+# reviewed_by: claude-draft until the owner approves; then owner. A card may set its own reviewed_by (overrides
+# the file value), so new drafts can sit next to approved cards.
+reviewed_by: owner
 accessed: 2026-12-11
 cards:
   - id: hand-written:tool:android-studio
@@ -42,3 +43,49 @@ cards:
       Laravel is an open-source PHP framework for building web applications and APIs, with routing, an ORM
       (Eloquent) for databases, templates (Blade) and authentication built in. It goes with: PHP, MySQL, Composer,
       JavaScript.
+  - id: hand-written:skill:dart
+    kind: skill
+    title: Dart (programming language)
+    alt_labels: [Dart, Dart language]
+    url: https://dart.dev/docs
+    reviewed_by: claude-draft
+    text: >-
+      Dart is an open-source programming language from Google. It is the language Flutter apps are written in,
+      and it can also run on servers and compile to JavaScript. It goes with: Flutter, Android Studio.
+  - id: hand-written:tool:fastapi
+    kind: tool
+    title: FastAPI
+    alt_labels: [FastAPI framework]
+    url: https://fastapi.tiangolo.com/
+    reviewed_by: claude-draft
+    text: >-
+      FastAPI is an open-source Python framework for building web APIs. Request and response data are described
+      with Python type hints (Pydantic), and it generates interactive API documentation automatically. It goes
+      with: Python, REST APIs, PostgreSQL, Docker.
+  - id: hand-written:tool:flask
+    kind: tool
+    title: Flask
+    alt_labels: [Flask framework, Python Flask]
+    url: https://flask.palletsprojects.com/en/stable/
+    reviewed_by: claude-draft
+    text: >-
+      Flask is a small open-source Python web framework. It handles routing and templates (Jinja) and leaves
+      choices such as the database to extensions. It goes with: Python, HTML, SQL.
+  - id: hand-written:tool:nextjs
+    kind: tool
+    title: Next.js
+    alt_labels: [NextJS, Next]
+    url: https://nextjs.org/docs
+    reviewed_by: claude-draft
+    text: >-
+      Next.js is an open-source React framework for building websites and web apps, adding routing, server-side
+      rendering and API routes on top of React. It goes with: React, JavaScript, TypeScript, Node.js.
+  - id: hand-written:tool:tailwind-css
+    kind: tool
+    title: Tailwind CSS
+    alt_labels: [Tailwind, TailwindCSS]
+    url: https://tailwindcss.com/docs
+    reviewed_by: claude-draft
+    text: >-
+      Tailwind CSS is an open-source CSS framework where pages are styled with small utility classes written
+      directly in the HTML instead of separate stylesheets. It goes with: HTML, CSS, React.

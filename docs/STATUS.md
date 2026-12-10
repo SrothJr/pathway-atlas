@@ -10,11 +10,14 @@ Done:
 - 8 cards added, 0 removed, 0 texts changed; cards/index/graph rebuilt. eval-prep 7/8 -> 8/8.
 STILL BLOCKED: Windows not restarted (Ollama still on Vulkan). After restart: check `loaded CUDA backend`, re-run
   agent dev + test (old baseline dev 15, test 8; the 8 new cards may move them).
+Part 2 (same session): owner approved the 4 cards. Added draft cards (per-card reviewed_by: claude-draft): Dart,
+  FastAPI, Flask, Next.js, Tailwind CSS; 12 draft edges (Kotlin -> Android Studio, Dart -> Flutter, PHP ->
+  Laravel, React -> React Native/Redux/Next.js, ...), per-edge reviewed_by in graph.py. 970 cards, 44
+  hand-written edges, learning_path orders Android/Flutter postings, eval-prep 8/8. ruff dev dependency (28 old
+  style findings, not fixed; ISC004/B023 checked = false alarms). Lesson 31 part 2.
 Next, pick one (after CUDA is back):
-- Owner: review data/cards/hand_written.yaml, set reviewed_by: owner.
-- Hand-written prerequisite edges for the new cards (Java/Kotlin -> Android Studio, Dart -> Flutter, PHP -> Laravel).
-- More gaps if postings need them: FastAPI, Flask, Next.js, Tailwind (not in O*NET).
-- Interview: shorten the fact block; d15/t08 agent issues; borderline grading (Phase 6).
+- Owner: review the 5 draft cards + 12 draft edges (`uv run pathway-atlas graph-show --source hand-written`).
+- Interview: shorten the fact block (owner decides); d15/t08 agent issues; borderline grading (Phase 6).
 
 ## Session 15 (2026-12-11): Django practice source; eval found Ollama on Vulkan, not CUDA
 Done:
