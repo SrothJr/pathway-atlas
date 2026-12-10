@@ -44,6 +44,8 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
   header record Ollama version + model digest. **Baseline (Ollama 0.40.21, fresh loads):** dev 15 (always fail
   d15), test 8 (always fail t03 cited, t08 no_red). Results before Lesson 28 (warm loads) may mix in load noise:
   the docstring sensitivity below and the L25/L26 rejections were measured that way.
+- **GPU backend (Lesson 30):** baselines are on CUDA. After a crash Ollama silently fell back to Vulkan (dev 11-12,
+  test 10, slower). Before an eval, check server.log shows `loaded CUDA backend` (command in Lesson 30).
 - Read `first_draft` in the jsonl too: the repair turn can hide RED names and invented urls (Lesson 26).
 - `no_red` measures the model: a line the code fallback removed counts as a failure (Lesson 25).
 - Tool descriptions are part of the prompt: the agent sends every tool's docstring with every question. Changing one

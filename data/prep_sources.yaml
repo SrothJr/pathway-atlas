@@ -23,6 +23,19 @@ sources:
     skills: [sql, postgresql, postgres, relational database]
     accessed: 2026-12-10
     verdict: GREEN
+  - id: django-tutorial
+    title: Django tutorial (official documentation, build a small poll app step by step)
+    # stable/ redirects to the current release (6.1 on 2026-12-11); stored as stable/ so the link does not go stale.
+    url: https://docs.djangoproject.com/en/stable/intro/tutorial01/
+    owner: Django Software Foundation
+    license: BSD-3-Clause
+    license_url: https://github.com/django/django/blob/main/LICENSE
+    kind: docs
+    lang: en
+    skills: [django]
+    accessed: 2026-12-11
+    verdict: GREEN
+    notes: the docs are part of the django/django repo (docs/), whose license is BSD-3-Clause (GitHub API, 2026-12-11)
   - id: exercism-sqlite
     title: Exercism SQLite track (practice exercises)
     url: https://exercism.org/tracks/sqlite

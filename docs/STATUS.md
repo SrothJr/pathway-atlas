@@ -1,5 +1,20 @@
 # Status log (newest first)
 
+## Session 15 (2026-12-11): Django practice source; eval found Ollama on Vulkan, not CUDA
+Done:
+- data/prep_sources.yaml: Django tutorial (official docs, BSD-3-Clause via django/django repo, GitHub API checked,
+  URL 200, stored as stable/). get_prep_material("Django") now returns it (GREEN).
+- Agent eval moved with unchanged code (dev 15 -> 11, test 8 -> 10). Cause: since last night's crash + Ollama
+  restart, CUDA discovery fails and Ollama runs on Vulkan (server.log). Pinning num_batch/num_ctx tested and
+  rejected (no change), reverted. Django entry on the same backend: dev 11 -> 12, test 10 -> 10 (harmless).
+  Lesson 30; evaluation-protocol.md: check the backend before an eval.
+BLOCKER: restart Windows so CUDA comes back; then check server.log says `loaded CUDA backend`, then re-run
+  dev + test (expect dev 15, test 8 if the old state returns).
+Next, pick one (after CUDA is back):
+- Kotlin/Android Studio missing from the map (p05): decide how to add skills ESCO/O*NET lack (hand-written cards?).
+- Interview: shorten the fact block before the first question (owner may want it).
+- d15/t08 agent issues; grader on borderline answers (Phase 6).
+
 ## Session 14 (2026-12-10): job prep mode part 1 (workflow); eval model-state fix
 Done:
 - Baseline: with "posting + help me prepare" the agent made 1 tool call and invented the learning order and a
