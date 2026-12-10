@@ -213,7 +213,10 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
     cites, red = check_citations(answer, tool_texts), red_names(answer)
     repaired = False
     first_draft = {"unknown_urls": cites["unknown_urls"], "red_names": red}  # what triggered the repair, if any
-    no_cite = (not cites["cited"] and not DECLINED.search(answer)
+    # A real decline is just the decline sentence (28 chars in eval). A long answer that ends with "the tools do
+    # not cover <one side topic>" is NOT a decline and still needs citations (dev d08 slipped through that way).
+    declined = DECLINED.search(answer) and len(answer) < 300
+    no_cite = (not cites["cited"] and not declined
                and any(URL.search(t) for t in tool_texts))
     first_draft["no_cite"] = no_cite
     if cites["unknown_urls"] or red or no_cite:
