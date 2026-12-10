@@ -42,6 +42,7 @@ def _main() -> None:
     iv.add_argument("--questions", type=int, default=2, help="questions per gap skill")
     iv.add_argument("--skills", type=int, default=3, help="how many gap skills to practise (in learning order)")
     iv.add_argument("--llm", default=None, help="Ollama model (default qwen3.6:35b)")
+    iv.add_argument("--details", action="store_true", help="show the full cited facts (as `prep` does) first")
     pp = sub.add_parser("prep", help="job prep: learning order + practice set for a pasted posting (workflow)")
     pp.add_argument("posting", help="file with the job posting text, or - to read it from stdin")
     pp.add_argument("--have", default="", help="skills you already have, comma separated, e.g. 'Python, Git'")
@@ -199,7 +200,8 @@ def _main() -> None:
         text = Path(args.posting).read_text(encoding="utf-8")
         have = [h.strip() for h in args.have.split(",") if h.strip()]
         try:
-            asyncio.run(interview(text, have, input, print, args.llm or DEFAULT_MODEL, args.questions, args.skills))
+            asyncio.run(interview(text, have, input, print, args.llm or DEFAULT_MODEL, args.questions, args.skills,
+                                  details=args.details))
         except (EOFError, KeyboardInterrupt):
             print("\n[interview stopped]")
         return

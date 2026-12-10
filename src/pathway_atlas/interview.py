@@ -62,6 +62,34 @@ def _material(p: dict, job: str | None) -> dict:
             "importance": p["importance"]}
 
 
+def brief(g: dict, prep: list[dict]) -> str:
+    """Code-written, short version of `prep_mode.render_facts` for the interview (the owner found the full block
+    too long before the first question). One line per practised skill: its first cited fact, its url, and how many
+    more facts and practice links `--details` shows. Every fact shown keeps its url; nothing comes from the model."""
+    plan = g["plan"]
+    lines = [f"# Mock interview: {g['job'] or 'pasted posting'} (facts from the tools; --details shows all)"]
+    known = [s["input"] for s in plan["skipped"] if s["reason"] == "already known"]
+    if known:
+        lines.append("Already known (skipped): " + ", ".join(known))
+    lines.append("Skills to practise, in learning order:")
+    for i, p in enumerate(prep, 1):
+        ev, ps = p["evidence"], p["practice_sources"]
+        fact = f"{ev[0]['statement']} [{ev[0]['url']}]" if ev else "no importance data in our sources"
+        more = [f"+{len(ev) - 1} fact(s)" if len(ev) > 1 else "", f"{len(ps)} practice link(s)"]
+        lines.append(f"{i}. {p['skill']['title']}: {fact} ({', '.join(m for m in more if m)})")
+    rest = [p["skill"]["title"] for p in g["prep"][len(prep):]]
+    if rest:
+        lines.append("Other gap skills (not in this interview): " + ", ".join(rest))
+    pre = sum(not s["requested"] for s in plan["steps"])
+    other = len(plan["skipped"]) - len(known)
+    notes = ([f"{pre} prerequisite(s) to learn first"] if pre else []) + \
+        ([f"{other} skill(s) not planned"] if other else []) + \
+        ([f"{len(g['unmatched'])} posting line(s) not matched"] if g["unmatched"] else [])
+    if notes:
+        lines.append("Also: " + "; ".join(notes) + " (see --details).")
+    return "\n".join(lines)
+
+
 def summary(results: list[dict], prep: list[dict]) -> str:
     """Code-written: per skill, the verdicts; for skills not answered well, the cited practice links."""
     lines = ["## Interview summary", "(verdicts are AI-generated; practice links come from the tools)"]
@@ -80,14 +108,16 @@ def summary(results: list[dict], prep: list[dict]) -> str:
 
 
 async def interview(posting: str, known: list[str], ask: Callable[[str], str], say: Callable[[str], None],
-                    model: str = DEFAULT_MODEL, questions: int = 2, skills: int = 3, verbose: bool = True) -> dict:
+                    model: str = DEFAULT_MODEL, questions: int = 2, skills: int = 3, verbose: bool = True,
+                    details: bool = False) -> dict:
     """Run the interview. `ask(prompt) -> answer` and `say(text)` do the I/O (terminal, or scripted in tests).
     Answer a SKIP word (skip, next...) = next skill, a QUIT word (quit, exit...) = stop.
+    Before the first question: the short `brief`, or with `details` the full cited facts (same block as `prep`).
     Returns {"results", "summary", "facts", "steps"}."""
     log = _log if verbose else (lambda _: None)
     g = await gather(posting, known, log)
-    say(g["facts"])
     prep = g["prep"][:skills]
+    say(g["facts"] if details or not prep else brief(g, prep))
     if not prep:
         say("\nNo gap skill to practise (nothing matched the map, or you already have the skills).")
         return {"results": [], "summary": "", "facts": g["facts"], "steps": g["steps"]}
