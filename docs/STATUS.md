@@ -1,16 +1,28 @@
 # Status log (newest first)
 
-## Session 17 (2026-12-11): Windows restarted, CUDA back, new agent baseline
+## Session 17 (2026-12-11): CUDA back; agent d08/d11/d12 fixed; drafts approved; short interview block
 Done:
 - After the Windows restart: server.log shows `loaded CUDA backend`; qwen3.6:35b loads (no 0xc0000005).
 - Agent eval, fresh loads, --repeat 3 (Ollama 0.40.21, CUDA, 970 cards): dev 14,14,14; test 10,10,10.
   New baseline. vs old (dev 15, test 8): d15 and t03/t08 now pass; d11 (never calls get_prep_material for
   "where can I practise") and d12 (no citations) always fail. Data changed between the two baselines
   (Sessions 15-16: 13 cards, 12 edges), so the shift is not attributed to CUDA or to code.
+Then (3 subagents, owner decided each result):
+- Agent fix (agent.py): practice nudge (d11) + no-citation repair (d12). After the card approvals d08 failed 3/3:
+  the repair skipped any answer containing "tools do not cover", even a long one with a partial decline; now only
+  answers < 300 chars count as declines. Final (fresh loads, --repeat 3, CUDA): dev 16,16,16; test 10,10,10.
+  Not measured by the checks: some d12 citations are generic pages (onetcenter.org/database.html); d11/d08 still
+  name a few resources from memory (Kaggle Learn, Scrimba; not RED).
+- Interview: short fact block before Q1 (one line per practised skill + counts), `--details` = old full block.
+  First unit tests (tests/test_interview_brief.py, synthetic); pytest is a dev dependency (`uv run pytest -q`).
+- Data: owner approved all 5 draft cards + 12 draft edges. Dart is now a tool card (hand-written:tool:dart),
+  goes with VS Code too; Next.js alt label "Next" dropped. New owner edges: programming -> Swift, HTML -> Flask.
+  970 cards, 46 hand-written edges, no drafts left; eval-prep 8/8.
 Next, pick one:
-- d11 / d12 agent failures (now the only dev failures).
-- Owner: review the 5 draft cards + 12 draft edges (`uv run pathway-atlas graph-show --source hand-written`).
-- Interview: shorten the fact block (owner decides); borderline grading (Phase 6).
+- Faithfulness: answers name resources not in tool results (Kaggle Learn, Scrimba) and cite generic pages; a
+  mechanical check for named-but-uncited resources?
+- Interview: owner tries the new short block on a real posting (stays local); borderline grading (Phase 6).
+- Optional: .gitignore `.claude/worktrees/` (subagent worktrees); fix the old ruff findings.
 Open decisions: none new.
 
 ## Session 16 (2026-12-11): map gaps filled (allowlist + hand-written cards)

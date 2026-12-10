@@ -215,3 +215,7 @@
 - 2026-12-11 Per-item review flag: a hand-written card or edge may set its own `reviewed_by`, overriding the file
   value, so drafts can be added next to owner-approved items. ruff is a dev dependency; old style findings are
   not mass-fixed.
+- 2026-12-11 Agent workflow checks in code, not prompt wording (Session 17): a question mentioning practise/practice
+  that finishes without get_prep_material gets ONE nudge to call it; an answer with no citations while the tool
+  results had urls gets the existing single repair turn (only answers < 300 chars count as declines). Interview
+  shows a short fact block by default (`--details` = full). pytest is a dev dependency; tests/ uses synthetic data.
