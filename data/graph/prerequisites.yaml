@@ -77,28 +77,33 @@ edges:
      reason: "GitHub hosts Git repositories"}
   - {before: onet:tool:git, after: onet:tool:gitlab, confidence: high,
      reason: "GitLab hosts Git repositories"}
-  # added 2026-12-11 for the new map cards (Lesson 31); drafts until the owner reviews them
-  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:kotlin, confidence: high, reviewed_by: claude-draft,
+  # added 2026-12-11 for the new map cards (Lesson 31); owner-approved in Session 17
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:kotlin, confidence: high,
      reason: "programming basics before or with a first language"}
-  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: "hand-written:skill:dart", confidence: high, reviewed_by: claude-draft,
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: "hand-written:tool:dart", confidence: high,
      reason: "programming basics before or with a first language"}
-  - {before: onet:tool:kotlin, after: "hand-written:tool:android-studio", confidence: medium, reviewed_by: claude-draft,
+  - {before: onet:tool:kotlin, after: "hand-written:tool:android-studio", confidence: medium,
      reason: "Android Studio projects are written in Kotlin (or Java); the IDE is learned while writing the code"}
-  - {before: onet:tool:swift, after: onet:tool:xcode, confidence: medium, reviewed_by: claude-draft,
+  - {before: onet:tool:swift, after: onet:tool:xcode, confidence: medium,
      reason: "iOS apps in Xcode are written in Swift; the IDE is learned while writing the code"}
-  - {before: "hand-written:skill:dart", after: "hand-written:tool:flutter", confidence: high, reviewed_by: claude-draft,
+  - {before: "hand-written:tool:dart", after: "hand-written:tool:flutter", confidence: high,
      reason: "Flutter apps are written in Dart"}
-  - {before: onet:tool:php, after: "hand-written:tool:laravel", confidence: high, reviewed_by: claude-draft,
+  - {before: onet:tool:php, after: "hand-written:tool:laravel", confidence: high,
      reason: "Laravel is a PHP framework; PHP first"}
-  - {before: onet:tool:react, after: onet:tool:react-native, confidence: high, reviewed_by: claude-draft,
+  - {before: onet:tool:react, after: onet:tool:react-native, confidence: high,
      reason: "React Native uses React's components and state model for mobile apps"}
-  - {before: onet:tool:react, after: onet:tool:react-redux, confidence: high, reviewed_by: claude-draft,
+  - {before: onet:tool:react, after: onet:tool:react-redux, confidence: high,
      reason: "React Redux connects a Redux store to React components; React first"}
-  - {before: onet:tool:react, after: "hand-written:tool:nextjs", confidence: high, reviewed_by: claude-draft,
+  - {before: onet:tool:react, after: "hand-written:tool:nextjs", confidence: high,
      reason: "Next.js is a framework on top of React; React first"}
-  - {before: onet:tool:python, after: "hand-written:tool:fastapi", confidence: high, reviewed_by: claude-draft,
+  - {before: onet:tool:python, after: "hand-written:tool:fastapi", confidence: high,
      reason: "FastAPI is a Python framework built on type hints; Python first"}
-  - {before: onet:tool:python, after: "hand-written:tool:flask", confidence: high, reviewed_by: claude-draft,
+  - {before: onet:tool:python, after: "hand-written:tool:flask", confidence: high,
      reason: "Flask is a Python web framework; Python first"}
   - {before: onet:tool:cascading-style-sheets-css, after: "hand-written:tool:tailwind-css", confidence: high,
-     reviewed_by: claude-draft, reason: "Tailwind classes are CSS properties; CSS first"}
+     reason: "Tailwind classes are CSS properties; CSS first"}
+  # owner-requested in Session 17 (after the draft review)
+  - {before: "esco:skill:21d2f96d-35f7-4e3f-9745-c533d2dd6e97", after: onet:tool:swift, confidence: high,
+     reason: "programming basics before or with a first language"}
+  - {before: onet:tool:hypertext-markup-language-html, after: "hand-written:tool:flask", confidence: medium,
+     reason: "Flask pages are Jinja templates written in HTML"}
