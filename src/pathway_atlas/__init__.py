@@ -36,6 +36,11 @@ def _main() -> None:
     ag.add_argument("question")
     ag.add_argument("--llm", default=None, help="Ollama model with tool support (default qwen3.6:35b)")
     ag.add_argument("--max-steps", type=int, default=8)
+    pp = sub.add_parser("prep", help="job prep: learning order + practice set for a pasted posting (workflow)")
+    pp.add_argument("posting", help="file with the job posting text, or - to read it from stdin")
+    pp.add_argument("--have", default="", help="skills you already have, comma separated, e.g. 'Python, Git'")
+    pp.add_argument("--questions", type=int, default=3, help="practice questions per gap skill")
+    pp.add_argument("--llm", default=None, help="Ollama model (default qwen3.6:35b)")
     sub.add_parser("build-graph", help="build the prerequisite graph data/processed/graph.sqlite (gitignored)")
     gs = sub.add_parser("graph-show", help="print graph edges with titles (for review)")
     gs.add_argument("--source", choices=["hand-written", "esco", "onet"])
@@ -158,6 +163,21 @@ def _main() -> None:
         if errors:
             print(f"[{errors} tool call(s) failed; details in data/cache/logs/mcp-server.log. The answer may be "
                   f"missing sources. `uv run pathway-atlas doctor` checks the services.]", file=sys.stderr)
+        return
+
+    if args.command == "prep":
+        import asyncio
+
+        from pathway_atlas.agent import DEFAULT_MODEL
+        from pathway_atlas.prep_mode import prepare
+
+        text = sys.stdin.read() if args.posting == "-" else Path(args.posting).read_text(encoding="utf-8")
+        have = [h.strip() for h in args.have.split(",") if h.strip()]
+        r = asyncio.run(prepare(text, have, args.llm or DEFAULT_MODEL, args.questions))
+        print(r["answer"])
+        print(f"\n[{len(r['steps'])} tool calls; targets: {', '.join(r['targets'])}; practice for: "
+              f"{', '.join(r['gap_skills']) or 'none'}"
+              f"{'; guard removed %d line(s)' % len(r['removed']) if r['removed'] else ''}]")
         return
 
     if args.command == "build-graph":

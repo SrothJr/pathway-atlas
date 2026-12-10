@@ -1,5 +1,26 @@
 # Status log (newest first)
 
+## Session 14 (2026-12-10): job prep mode part 1, practice set (workflow)
+Done:
+- Baseline: with "posting + help me prepare" the agent made 1 tool call and invented the learning order and a
+  practice site (SQLZoo); asked for a practice set it labeled in prose and cited tool urls after its own answers.
+- `pathway-atlas prep posting.txt --have "Python, Git"` (src/pathway_atlas/prep_mode.py): a WORKFLOW. Code calls
+  analyze_job_requirements -> plan_learning_path -> get_prep_material per gap skill (max 5), renders the cited facts
+  itself; one model call (no tools, no urls given) writes "## Practice set (AI-generated)"; code guard drops url/RED
+  lines. Rule-based `jobs.pick` maps requirement lines to skills (exact, else names mentioned, else "Not matched
+  confidently"). Tried on 2 synthetic postings (scratch only, not committed). Lesson 27, DECISIONS, README.
+- Rejected: `named` field in analyze_job_requirements (agent dev d12 lost citations every run, A/B confirmed).
+  MCP server output is unchanged this session.
+Found: environment drift. Dev --repeat 3 gave 12,13,13 (was 15,15,15 / 14,14,15); d04 fails `cited` even at HEAD
+  (same code as last session), d15 always fails. Probably model/Ollama state changed; baselines need re-measuring.
+Next (new session), pick one:
+- Re-measure agent baselines (dev + test --repeat 3 at HEAD) and look at why d04 lost its citations.
+- Job prep mode part 2: mock interview (question -> user's answer -> feedback), built on `prep`.
+- `prep` eval: a few synthetic postings with expected gap skills / unmatched lines (pick is testable without LLM).
+- Data: Django has no cleared practice source; ML/data prerequisite edges (t03).
+- Owner: Lesson 15-27 check questions.
+Open decisions: none new.
+
 ## Session 13 (2026-12-10): d02 + d08 fixed (posting router, RED repair)
 Done:
 - Tool descriptions: analyze_job_requirements = any pasted posting; compare_occupations = not for postings.

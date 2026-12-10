@@ -14,6 +14,7 @@ set_aside makes sure nothing disappears silently. Rules were fixed from dev miss
 import re
 
 from pathway_atlas.embed import embed
+from pathway_atlas.prep import _names, _words, link_confidence
 from pathway_atlas.store import search_embedded
 
 MODEL = "bge-m3"
@@ -96,6 +97,23 @@ def split_posting(text: str) -> dict:
 MAX_REQUIREMENTS = 30  # bounds the work for very long pastes; the rest is reported, not searched
 
 
+def pick(requirement: str, matches: list[dict]) -> list[str]:
+    """Rule-based (no LLM) choice of the skills a requirement line names. Search returns something near even for
+    lines the map does not cover ("CCNA certification" -> Nexpose), so the top match alone is not trusted:
+    1. a match the line names exactly ("SQL" -> Structured query language SQL, not SQL Server): that one;
+    2. else every match whose name appears in the line ("Python and Django" -> Python, Django);
+    3. else a match whose names contain the whole line; else nothing (no confident match)."""
+    conf = [(m, link_confidence(requirement, m)) for m in matches]
+    exact = [m for m, c in conf if c == "exact"]
+    if exact:
+        return [exact[0]["title"]]
+    words = _words(requirement)
+    named = [m["title"] for m in matches if any(_words(n) and _words(n) <= words for n in _names(m))]
+    if named:
+        return list(dict.fromkeys(named))
+    return [m["title"] for m, c in conf if c == "contains"][:1]
+
+
 def analyze_posting(text: str, limit: int = 10, per_requirement: int = 3, occupations: int = 3) -> dict:
     """-> {title, occupations, matches (whole posting), requirements [{requirement, matches}], set_aside, skipped}"""
     parts = split_posting(text)
@@ -111,3 +129,4 @@ def analyze_posting(text: str, limit: int = 10, per_requirement: int = 3, occupa
         "set_aside": parts["set_aside"],
         "skipped": skipped,
     }
+

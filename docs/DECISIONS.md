@@ -193,3 +193,10 @@
 - 2026-12-10 RED names (Lesson 26): the model adds famous practice sites from memory even with tool sources in hand;
   prompt text (L25) and a practice nudge (L26) did not change that. The code layer (guard -> repair -> line
   removal) is the protection; `first_draft` records how often it is needed. Practice nudge rejected (tie).
+- 2026-12-10 Job prep mode (Lesson 27): built as a WORKFLOW (`pathway-atlas prep`), not by prompting the agent:
+  code calls analyze_job_requirements -> plan_learning_path -> get_prep_material per gap skill, renders the cited
+  facts itself, and the model writes only the practice set (no urls given or allowed). Order: practice set first,
+  mock interview (question -> user answer -> feedback) next session. Requirement lines -> skills by rule-based
+  `jobs.pick` (exact name, else names mentioned in the line, else none = reported), run client-side in `prep` on
+  local cards. Rejected: exposing it as a `named` field in analyze_job_requirements (agent dev d12 lost its
+  citations every run; A/B confirmed). MCP tool output unchanged this session.

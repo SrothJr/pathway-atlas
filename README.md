@@ -75,6 +75,16 @@ The answer cites its sources. The last line reports what the checks found, e.g.
 `[2 tool calls, 3 model turns, stopped: answered; 8 urls cited, 0 not from tools: []]`. Tool steps are printed to
 stderr. Nothing is saved, and the question only goes to your local Ollama. Typical time: 3 to 15 s.
 
+To prepare for a posting, `prep` runs fixed steps instead of letting the model choose: it finds the posting's skills,
+drops the ones you have, orders the rest with their prerequisites, and lists cited importance and cleared practice
+links per gap skill. The model then writes only a practice set (questions + model answers), labeled AI-generated:
+
+```bash
+uv run pathway-atlas prep posting.txt --have "Python, Git"      # or: cat posting.txt | ... prep - --have ...
+```
+
+Requirement lines that match no skill confidently are listed as "Not matched confidently", not guessed.
+
 ### 4. Use the tools from Claude Code or another MCP client
 
 Claude Code (stdio; `--directory` matters because the server reads data with relative paths):
