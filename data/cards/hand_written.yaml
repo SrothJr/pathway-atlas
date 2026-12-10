@@ -1,0 +1,44 @@
+# Hand-written cards for skills/tools that no source in our map has (not in our ESCO slice or O*NET).
+# OUR OWN WORK (not from any third-party source), labeled source_id=hand-written in every answer.
+# Rules: short factual text in our own words (what it is, what it is used for, what it goes with);
+# url = the official documentation (checked to answer 200 on the access date); no claims about demand or pay.
+# reviewed_by: claude-draft until the owner approves; then owner.
+reviewed_by: claude-draft
+accessed: 2026-12-11
+cards:
+  - id: hand-written:tool:android-studio
+    kind: tool
+    title: Android Studio
+    alt_labels: [Android Studio IDE]
+    url: https://developer.android.com/studio
+    text: >-
+      Android Studio is the official development environment (IDE) for building Android apps. Developers use it to
+      write Kotlin or Java code, design screens, run apps on emulators or phones, and build release packages
+      with Gradle. It goes with: Kotlin, Java, Android, Gradle.
+  - id: hand-written:tool:firebase
+    kind: tool
+    title: Firebase
+    alt_labels: [Google Firebase]
+    url: https://firebase.google.com/docs
+    text: >-
+      Firebase is Google's app development platform of hosted backend services: authentication, cloud databases
+      (Firestore, Realtime Database), file storage, push notifications, hosting and analytics. Mobile and web
+      developers use it instead of running their own server. It goes with: Android, iOS, Flutter, JavaScript.
+  - id: hand-written:tool:flutter
+    kind: tool
+    title: Flutter
+    alt_labels: [Flutter SDK]
+    url: https://docs.flutter.dev/
+    text: >-
+      Flutter is Google's open-source UI toolkit for building apps for Android, iOS, web and desktop from one
+      codebase. Apps are written in the Dart programming language. It goes with: Dart, Android Studio, Xcode,
+      Firebase.
+  - id: hand-written:tool:laravel
+    kind: tool
+    title: Laravel
+    alt_labels: [Laravel framework]
+    url: https://laravel.com/docs
+    text: >-
+      Laravel is an open-source PHP framework for building web applications and APIs, with routing, an ORM
+      (Eloquent) for databases, templates (Blade) and authentication built in. It goes with: PHP, MySQL, Composer,
+      JavaScript.

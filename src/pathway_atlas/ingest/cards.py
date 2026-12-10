@@ -8,6 +8,8 @@ Rules:
 - `text` is what gets embedded and shown to the LLM. Keep it short (well under 300 words).
 - Long lists (optional skills, all tools) go in `metadata`, not in `text`.
 - Every card carries source_id, url, license and attribution so answers can cite it.
+- Sources: ESCO, O*NET (+ allowlist data/cards/onet_extra_tools.yaml), our hand-written cards
+  (data/cards/hand_written.yaml, source_id=hand-written, for skills neither source has).
 Output: data/processed/cards.jsonl (gitignored: derived from third-party data).
 """
 
@@ -18,6 +20,8 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+import yaml
+
 from pathway_atlas.sources.esco import KEEP_ISCO, is_kept
 
 ESCO_LICENSE = "ESCO: reuse permitted for any purpose (Decision 2011/833/EU)"
@@ -26,6 +30,10 @@ ONET_LICENSE = "CC BY 4.0"
 ONET_ATTRIBUTION = ("Includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment "
                     "and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license.")
 ONET_SLICE = "15-12"  # computer occupations
+ONET_EXTRA_TOOLS = Path("data/cards/onet_extra_tools.yaml")  # O*NET tools kept despite no hot/in-demand flag
+HAND_WRITTEN_CARDS = Path("data/cards/hand_written.yaml")  # our own cards for skills no source has
+HAND_WRITTEN_LICENSE = "MIT (Pathway Atlas own work)"
+HAND_WRITTEN_ATTRIBUTION = "Written by the Pathway Atlas project, not taken from an official skills database."
 
 
 @dataclass
@@ -123,7 +131,7 @@ def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
-def onet_cards(raw_dir: Path) -> list[Card]:
+def onet_cards(raw_dir: Path, extra_path: Path = ONET_EXTRA_TOOLS) -> list[Card]:
     d = raw_dir / "onet" / "db_31_0_text"
     in_slice = lambda row: row["O*NET-SOC Code"].startswith(ONET_SLICE)  # noqa: E731
     occs = [r for r in _read_tsv(d / "Occupation Data.txt") if in_slice(r)]
@@ -159,28 +167,56 @@ def onet_cards(raw_dir: Path) -> list[Card]:
             metadata={"soc_code": soc, "job_zone": zones.get(soc), "hot_technology": hot, "in_demand": demand,
                       "reported_titles": titles[soc]}))
 
+    extra = {t["name"] for t in yaml.safe_load(extra_path.read_text())["tools"]} if extra_path.exists() else set()
+    all_tools = {r["Workplace Example"] for rows in tools.values() for r in rows}
+    if extra - all_tools:  # a typo would silently drop the tool, so stop instead
+        raise ValueError(f"{extra_path}: not in O*NET {ONET_SLICE}* Software Skills: {sorted(extra - all_tools)}")
     by_tool = defaultdict(list)
     for soc, rows in tools.items():
         for r in rows:
-            if r["Hot Technology"] == "Y" or r["In Demand"] == "Y":
+            if r["Hot Technology"] == "Y" or r["In Demand"] == "Y" or r["Workplace Example"] in extra:
                 by_tool[r["Workplace Example"]].append(r)
     for tool, rows in sorted(by_tool.items()):
         category = rows[0]["Element Name"]
         demand = sorted({title_of[r["O*NET-SOC Code"]] for r in rows if r["In Demand"] == "Y"})
         hot = sorted({title_of[r["O*NET-SOC Code"]] for r in rows if r["Hot Technology"] == "Y"})
+        listed = sorted({title_of[r["O*NET-SOC Code"]] for r in rows})
         text = _lines(("Tool", f"{tool} ({category})"), ("In demand for (US job postings)", _join(demand, 10)),
-                      ("Hot technology for", _join(hot, 10)))
+                      ("Hot technology for", _join(hot, 10)),
+                      # only for allowlisted tools, so the text of every flagged tool card stays unchanged
+                      ("Listed (not flagged in demand) for", _join(listed, 10) if not (demand or hot) else None))
         cards.append(Card(
             id=f"onet:tool:{_slug(tool)}", kind="tool", title=tool, text=text, source_id="onet",
             url="https://www.onetcenter.org/database.html", license=ONET_LICENSE, attribution=ONET_ATTRIBUTION,
-            metadata={"category": category, "in_demand_for": demand, "hot_for": hot}))
+            metadata={"category": category, "in_demand_for": demand, "hot_for": hot, "listed_for": listed}))
+    return cards
+
+
+# ---------------------------------------------------------------- hand-written
+
+def hand_written_cards(path: Path = HAND_WRITTEN_CARDS) -> list[Card]:
+    """Our own cards (data/cards/hand_written.yaml) for skills no source has. Labeled hand-written everywhere."""
+    if not path.exists():
+        return []
+    doc = yaml.safe_load(path.read_text())
+    cards = []
+    for c in doc["cards"]:
+        if not c["id"].startswith("hand-written:") or c["kind"] not in ("skill", "tool") or not c["url"]:
+            raise ValueError(f"{path}: id must start with hand-written:, kind skill|tool, url required: {c['id']}")
+        text = _lines((c["kind"].capitalize(), f"{c['title']} (hand-written card)"),
+                      ("Also called", _join(c.get("alt_labels", []))), (None, c["text"].strip()))
+        cards.append(Card(
+            id=c["id"], kind=c["kind"], title=c["title"], text=text, source_id="hand-written", url=c["url"],
+            license=HAND_WRITTEN_LICENSE, attribution=HAND_WRITTEN_ATTRIBUTION,
+            metadata={"alt_labels": c.get("alt_labels", []), "reviewed_by": doc["reviewed_by"],
+                      "accessed": str(doc["accessed"])}))
     return cards
 
 
 # ---------------------------------------------------------------- build
 
 def build(raw_dir: Path, out_path: Path) -> dict:
-    cards = esco_cards(raw_dir) + onet_cards(raw_dir)
+    cards = esco_cards(raw_dir) + onet_cards(raw_dir) + hand_written_cards()
     ids = [c.id for c in cards]
     assert len(ids) == len(set(ids)), "duplicate card ids"
     out_path.parent.mkdir(parents=True, exist_ok=True)

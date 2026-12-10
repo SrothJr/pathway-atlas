@@ -1,0 +1,9 @@
+# O*NET tools to keep even though O*NET does not flag them "Hot Technology" or "In Demand". OUR OWN LIST.
+# The card itself is built from O*NET data and cited to O*NET; it only says which occupations list the tool.
+# Add a tool only when real postings ask for it and O*NET has it under the exact name below
+# (check: grep -i "<name>" "data/raw/onet/db_31_0_text/Software Skills.txt").
+tools:
+  - {name: Kotlin, reason: "Android developer postings (eval case p05)"}
+  - {name: React Native, reason: "cross-platform mobile postings"}
+  - {name: React Redux, reason: "front-end postings name Redux next to React"}
+  - {name: Xcode, reason: "iOS developer postings"}

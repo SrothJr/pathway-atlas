@@ -207,3 +207,8 @@
 - 2026-12-10 Mock interview (Lesson 29): `pathway-atlas interview`, a code-driven loop on top of prep's tool
   steps; separate interviewer and grader calls with Ollama structured output; verdicts good/partial/wrong/no
   answer; nothing saved. Grader checked on clear-cut cases only (eval-grader 10/10 x3).
+- 2026-12-11 Map gaps (Lesson 31): skills ESCO/O*NET lack are added two ways. (1) O*NET tools without hot/in-demand
+  flags via an allowlist (data/cards/onet_extra_tools.yaml), still cited to O*NET. (2) Our own cards
+  (data/cards/hand_written.yaml, source_id=hand-written, url = official docs, reviewed_by claude-draft -> owner) only
+  when no source has the skill. Hand-written cards describe; they never count as importance evidence. Rejected:
+  dropping the O*NET filter (~1,100 obscure tools), hand-written-only (weaker citation where O*NET has the tool).

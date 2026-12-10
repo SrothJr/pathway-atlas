@@ -48,7 +48,7 @@ class Card(BaseModel):
     kind: Kind
     title: str
     text: str = Field(description="card text the score was computed on")
-    source_id: str = Field(description="data source: esco or onet")
+    source_id: str = Field(description="data source: esco, onet or hand-written (our own card)")
     url: str = Field(description="link to the original record")
     license: str
     attribution: str = Field(description="attribution text the license asks for")

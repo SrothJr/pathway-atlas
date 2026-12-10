@@ -1,5 +1,21 @@
 # Status log (newest first)
 
+## Session 16 (2026-12-11): map gaps filled (allowlist + hand-written cards)
+Done:
+- Kotlin was in O*NET but dropped by the hot/in-demand filter; Android Studio is in no source. Owner chose
+  option 1: allowlist data/cards/onet_extra_tools.yaml (Kotlin, React Native, React Redux, Xcode; cited to O*NET)
+  + hand-written cards data/cards/hand_written.yaml (Android Studio, Firebase, Flutter, Laravel; source_id
+  hand-written, official doc urls checked 200, reviewed_by: claude-draft). cards.py, prep.py (hand-written = no
+  importance/facts; "listed, not flagged" for allowlisted), MCP field description. Lesson 31, DECISIONS.
+- 8 cards added, 0 removed, 0 texts changed; cards/index/graph rebuilt. eval-prep 7/8 -> 8/8.
+STILL BLOCKED: Windows not restarted (Ollama still on Vulkan). After restart: check `loaded CUDA backend`, re-run
+  agent dev + test (old baseline dev 15, test 8; the 8 new cards may move them).
+Next, pick one (after CUDA is back):
+- Owner: review data/cards/hand_written.yaml, set reviewed_by: owner.
+- Hand-written prerequisite edges for the new cards (Java/Kotlin -> Android Studio, Dart -> Flutter, PHP -> Laravel).
+- More gaps if postings need them: FastAPI, Flask, Next.js, Tailwind (not in O*NET).
+- Interview: shorten the fact block; d15/t08 agent issues; borderline grading (Phase 6).
+
 ## Session 15 (2026-12-11): Django practice source; eval found Ollama on Vulkan, not CUDA
 Done:
 - data/prep_sources.yaml: Django tutorial (official docs, BSD-3-Clause via django/django repo, GitHub API checked,

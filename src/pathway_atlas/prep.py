@@ -97,6 +97,8 @@ def evidence(cards: list[dict], occ: dict | None) -> tuple[dict, list[dict]]:
         m, src = c["metadata"], c["source_id"]
         cite = {"card_id": c["id"], "source_id": src, "url": c["url"]}
         job = occ and occ.get(src) and occ[src]["title"]
+        if src == "hand-written":  # our own description, not evidence of importance: no fact, no importance
+            continue
         if src == "esco":
             level = ("essential" if job in m["essential_for"] else "optional" if job in m["optional_for"] else None) \
                 if job else None
@@ -108,13 +110,17 @@ def evidence(cards: list[dict], occ: dict | None) -> tuple[dict, list[dict]]:
         else:
             flags = [f for f, lst in (("in demand", m["in_demand_for"]), ("hot technology", m["hot_for"]))
                      if job and job in lst]
-            level = " + ".join(flags) or None
+            level = " + ".join(flags) or ("listed (not flagged in demand)" if job and job in m.get("listed_for", [])
+                                          else None)
             if level:
                 facts.append({**cite, "statement": f"O*NET lists '{c['title']}' as {level} for {job} "
                               "(based on US job postings)."})
             elif m["hot_for"] or m["in_demand_for"]:
                 facts.append({**cite, "statement": f"O*NET lists '{c['title']}' as a hot technology for "
                               f"{len(m['hot_for'])} and in demand for {len(m['in_demand_for'])} occupations in our map."})
+            elif m.get("listed_for"):
+                facts.append({**cite, "statement": f"O*NET lists '{c['title']}' for {len(m['listed_for'])} "
+                              "occupations in our map, without an in-demand or hot-technology flag."})
         if occ is not None:
             importance[src] = level or (f"not listed for {job}" if job else "no matching occupation in this source")
     return importance, facts
