@@ -204,3 +204,6 @@
   runs record Ollama version + model digest. Warm-load repeats were not independent (d04 failed for a whole load,
   passed after a reload). New baselines on Ollama 0.40.21: dev 15/16 (d15), test 8/10 (t03, t08), 5 identical
   runs each. `eval-prep` (eval/prep_gold.yaml) scores prep's skill picking: 7/8 (p05 = Kotlin data gap).
+- 2026-12-10 Mock interview (Lesson 29): `pathway-atlas interview`, a code-driven loop on top of prep's tool
+  steps; separate interviewer and grader calls with Ollama structured output; verdicts good/partial/wrong/no
+  answer; nothing saved. Grader checked on clear-cut cases only (eval-grader 10/10 x3).

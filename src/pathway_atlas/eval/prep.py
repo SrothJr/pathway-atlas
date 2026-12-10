@@ -49,3 +49,28 @@ def evaluate(gold_path: Path) -> list[dict]:
           f"unmatched reported {t['unmatched'] - t['not_reported']}/{t['unmatched']}, "
           f"CASES {sum(r['passed'] for r in rows)}/{len(rows)}")
     return rows
+
+
+def evaluate_grader(gold_path: Path, model: str, repeat: int = 1) -> list[dict]:
+    """Score the mock-interview grader: does its verdict match the gold verdict? Each run on a fresh model load."""
+    from pathway_atlas.eval.agent import runtime, unload
+    from pathway_atlas.interview import GRADE_SCHEMA, GRADER, json_chat
+
+    gold = yaml.safe_load(gold_path.read_text())
+    rt = runtime(model)
+    print(f"{gold_path} ({len(gold['cases'])} cases), model {model} ({rt['digest']}), Ollama {rt['ollama']}, "
+          f"{repeat} run(s)")
+    rows = []
+    for k in range(1, repeat + 1):
+        unload(model)
+        for c in gold["cases"]:
+            user = {"skill": c["skill"], "definition": c["definition"], "question": c["question"], "answer": c["answer"]}
+            got = json_chat(model, GRADER, user, GRADE_SCHEMA)["verdict"]
+            rows.append({"run": k, "id": c["id"], "want": c["verdict"], "got": got, "passed": got == c["verdict"]})
+    for c in gold["cases"]:
+        mine = [r for r in rows if r["id"] == c["id"]]
+        ok = sum(r["passed"] for r in mine)
+        print(f"  {c['id']}  {ok}/{repeat}  want {c['verdict']:9} got {', '.join(r['got'] for r in mine)}")
+    totals = [sum(r["passed"] for r in rows if r["run"] == k) for k in range(1, repeat + 1)]
+    print(f"\n  CASES runs {totals} of {len(gold['cases'])}")
+    return rows

@@ -85,6 +85,13 @@ uv run pathway-atlas prep posting.txt --have "Python, Git"      # or: cat postin
 
 Requirement lines that match no skill confidently are listed as "Not matched confidently", not guessed.
 
+For a mock interview on the same posting (questions per gap skill, you type answers, you get AI-generated
+feedback; `skip` = next skill, `quit` = stop; nothing is saved):
+
+```bash
+uv run pathway-atlas interview posting.txt --have "Python, Git"
+```
+
 ### 4. Use the tools from Claude Code or another MCP client
 
 Claude Code (stdio; `--directory` matters because the server reads data with relative paths):

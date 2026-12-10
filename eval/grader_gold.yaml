@@ -1,0 +1,66 @@
+# Gold set for the mock-interview grader (interview.GRADER). Lesson 29.
+# SYNTHETIC: questions and answers written for this file, before any run. Only clear-cut cases: the boundary
+# between good and partial is a judgement call, so each case is chosen to be far from it.
+version: 0.1
+split: dev
+cases:
+  - id: g01
+    skill: Docker
+    definition: "Tool: Docker (container platform). Builds, ships and runs applications in containers."
+    question: "What is the difference between a Docker image and a Docker container?"
+    answer: "An image is a read-only template with the application and its dependencies. A container is a running instance of an image with its own writable layer; one image can start many containers."
+    verdict: good
+  - id: g02
+    skill: Docker
+    definition: "Tool: Docker (container platform). Builds, ships and runs applications in containers."
+    question: "What is the difference between a Docker image and a Docker container?"
+    answer: "A container is a virtual machine with its own kernel, and an image is a backup of that machine."
+    verdict: wrong
+  - id: g03
+    skill: Structured query language SQL
+    definition: "SQL: a language for querying and changing data in relational databases."
+    question: "What is the difference between INNER JOIN and LEFT JOIN?"
+    answer: "INNER JOIN returns only rows that match in both tables. LEFT JOIN returns all rows of the left table, with NULLs for the right table's columns where there is no match."
+    verdict: good
+  - id: g04
+    skill: Structured query language SQL
+    definition: "SQL: a language for querying and changing data in relational databases."
+    question: "What is the difference between INNER JOIN and LEFT JOIN?"
+    answer: "LEFT JOIN keeps more rows."
+    verdict: partial
+  - id: g05
+    skill: Structured query language SQL
+    definition: "SQL: a language for querying and changing data in relational databases."
+    question: "What does the WHERE clause do in a SELECT statement?"
+    answer: "WHERE sorts the result rows from smallest to largest."
+    verdict: wrong
+  - id: g06
+    skill: Git
+    definition: "Tool: Git (file versioning software)."
+    question: "What does git commit do?"
+    answer: "I'm not sure, sorry."
+    verdict: no answer
+  - id: g07
+    skill: Git
+    definition: "Tool: Git (file versioning software)."
+    question: "What is the difference between git merge and git rebase?"
+    answer: "Both bring changes from one branch into another. Merge creates a merge commit and keeps the history as it happened; rebase replays your commits on top of the other branch, giving a linear history but rewriting commit ids."
+    verdict: good
+  - id: g08
+    skill: Git
+    definition: "Tool: Git (file versioning software)."
+    question: "What is the difference between git merge and git rebase?"
+    answer: "Merge combines branches. Rebase is something similar."
+    verdict: partial
+  - id: g09
+    skill: Git
+    definition: "Tool: Git (file versioning software)."
+    question: "What does git commit do?"
+    answer: "My favourite programming language is Python because it is easy to read."
+    verdict: no answer
+  - id: g10
+    skill: Docker
+    definition: "Tool: Docker (container platform). Builds, ships and runs applications in containers."
+    question: "Why do containers start faster than virtual machines?"
+    answer: "Containers share the host's kernel and only isolate processes, so there is no guest operating system to boot, unlike a virtual machine."
+    verdict: good

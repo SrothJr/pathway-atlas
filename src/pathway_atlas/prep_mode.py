@@ -107,32 +107,36 @@ def clean_practice(text: str) -> tuple[str, list[str]]:
     return kept, bad
 
 
-async def prepare(posting: str, known: list[str], model: str = DEFAULT_MODEL, questions: int = 3,
-                  verbose: bool = True) -> dict:
-    """Returns {"answer", "facts", "practice", "removed", "steps", "targets", "unmatched", "gap_skills"}."""
-    log = _log if verbose else (lambda _: None)
+async def gather(posting: str, known: list[str], log=_log) -> dict:
+    """The tool part of the workflow (no chat model), shared by `prep` and `interview`.
+    Returns {"job", "plan", "prep", "unmatched", "targets", "steps", "facts"}."""
     trace = []
     async with _connect() as client:
         analysis = await _call(client, "analyze_job_requirements", {"posting": posting}, trace, log)
         targets, unmatched = target_skills(analysis, cards_by_id())
-        if not targets:
-            facts = render_facts(analysis.get("title"), {"steps": [], "skipped": []}, [], unmatched)
-            return {"answer": facts + "\n\nNo skill in the posting matched the map confidently.", "facts": facts,
-                    "practice": "", "removed": [], "steps": trace, "targets": [], "unmatched": unmatched,
-                    "gap_skills": []}
-        job = analysis.get("title")
-        args = {"target_skills": targets, "known_skills": known or None}
-        if job:
-            args["occupation"] = job
-        plan = await _call(client, "plan_learning_path", args, trace, log)
-        gaps = [s["skill"]["title"] for s in plan["steps"] if s["requested"]][:MAX_SKILLS]
-        prep = []
-        for g in gaps:
-            p = await _call(client, "get_prep_material", {"skill": g, **({"occupation": job} if job else {})}, trace,
-                            log)
-            if p.get("skill"):
-                prep.append(p)
-    facts = render_facts(job, plan, prep, unmatched)
+        job, plan, prep = analysis.get("title"), {"steps": [], "skipped": []}, []
+        if targets:
+            args = {"target_skills": targets, "known_skills": known or None}
+            if job:
+                args["occupation"] = job
+            plan = await _call(client, "plan_learning_path", args, trace, log)
+            for g in [s["skill"]["title"] for s in plan["steps"] if s["requested"]][:MAX_SKILLS]:
+                p = await _call(client, "get_prep_material", {"skill": g, **({"occupation": job} if job else {})},
+                                trace, log)
+                if p.get("skill"):
+                    prep.append(p)
+    return {"job": job, "plan": plan, "prep": prep, "unmatched": unmatched, "targets": targets, "steps": trace,
+            "facts": render_facts(job, plan, prep, unmatched)}
+
+
+async def prepare(posting: str, known: list[str], model: str = DEFAULT_MODEL, questions: int = 3,
+                  verbose: bool = True) -> dict:
+    """Returns {"answer", "facts", "practice", "removed", "steps", "targets", "unmatched", "gap_skills"}."""
+    log = _log if verbose else (lambda _: None)
+    g = await gather(posting, known, log)
+    facts, prep = g["facts"], g["prep"]
+    if not g["targets"]:
+        facts += "\n\nNo skill in the posting matched the map confidently."
     practice, removed = "", []
     if prep:
         t = time.perf_counter()
@@ -143,4 +147,5 @@ async def prepare(posting: str, known: list[str], model: str = DEFAULT_MODEL, qu
         if removed:
             log(f"[guard] removed {len(removed)} line(s) with a url or RED source")
     return {"answer": facts + ("\n\n" + practice if practice else ""), "facts": facts, "practice": practice,
-            "removed": removed, "steps": trace, "targets": targets, "unmatched": unmatched, "gap_skills": [p["skill"]["title"] for p in prep]}
+            "removed": removed, "steps": g["steps"], "targets": g["targets"], "unmatched": g["unmatched"],
+            "gap_skills": [p["skill"]["title"] for p in prep]}

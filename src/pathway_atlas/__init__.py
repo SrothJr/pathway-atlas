@@ -36,6 +36,12 @@ def _main() -> None:
     ag.add_argument("question")
     ag.add_argument("--llm", default=None, help="Ollama model with tool support (default qwen3.6:35b)")
     ag.add_argument("--max-steps", type=int, default=8)
+    iv = sub.add_parser("interview", help="mock interview for a pasted posting: questions, your answers, feedback")
+    iv.add_argument("posting", help="file with the job posting text")
+    iv.add_argument("--have", default="", help="skills you already have, comma separated")
+    iv.add_argument("--questions", type=int, default=2, help="questions per gap skill")
+    iv.add_argument("--skills", type=int, default=3, help="how many gap skills to practise (in learning order)")
+    iv.add_argument("--llm", default=None, help="Ollama model (default qwen3.6:35b)")
     pp = sub.add_parser("prep", help="job prep: learning order + practice set for a pasted posting (workflow)")
     pp.add_argument("posting", help="file with the job posting text, or - to read it from stdin")
     pp.add_argument("--have", default="", help="skills you already have, comma separated, e.g. 'Python, Git'")
@@ -74,6 +80,10 @@ def _main() -> None:
     ea.add_argument("--rerank", type=int, default=0, metavar="N")
     dr = sub.add_parser("doctor", help="check Ollama, models, data files and Qdrant; print fixes")
     dr.add_argument("--llm", default=None, help="agent model to check (default: agent.DEFAULT_MODEL)")
+    eg2 = sub.add_parser("eval-grader", help="score the mock-interview grader's verdicts on a grader gold set")
+    eg2.add_argument("--gold", type=Path, default=Path("eval/grader_gold.yaml"))
+    eg2.add_argument("--llm", default=None, help="Ollama model (default qwen3.6:35b)")
+    eg2.add_argument("--repeat", type=int, default=1, help="runs, each on a fresh model load")
     ep = sub.add_parser("eval-prep", help="score prep's skill picking on a prep gold set (no chat model)")
     ep.add_argument("--gold", type=Path, default=Path("eval/prep_gold.yaml"))
     eg = sub.add_parser("eval-agent", help="run the agent on an agent gold set and score it (mechanical checks)")
@@ -99,6 +109,13 @@ def _main() -> None:
         from pathway_atlas.doctor import run as doctor
 
         sys.exit(doctor("bge-m3", args.llm or DEFAULT_MODEL))
+
+    if args.command == "eval-grader":
+        from pathway_atlas.agent import DEFAULT_MODEL
+        from pathway_atlas.eval.prep import evaluate_grader
+
+        evaluate_grader(args.gold, args.llm or DEFAULT_MODEL, max(1, args.repeat))
+        return
 
     if args.command == "eval-prep":
         from pathway_atlas.eval.prep import evaluate as evaluate_prep
@@ -171,6 +188,20 @@ def _main() -> None:
         if errors:
             print(f"[{errors} tool call(s) failed; details in data/cache/logs/mcp-server.log. The answer may be "
                   f"missing sources. `uv run pathway-atlas doctor` checks the services.]", file=sys.stderr)
+        return
+
+    if args.command == "interview":
+        import asyncio
+
+        from pathway_atlas.agent import DEFAULT_MODEL
+        from pathway_atlas.interview import interview
+
+        text = Path(args.posting).read_text(encoding="utf-8")
+        have = [h.strip() for h in args.have.split(",") if h.strip()]
+        try:
+            asyncio.run(interview(text, have, input, print, args.llm or DEFAULT_MODEL, args.questions, args.skills))
+        except (EOFError, KeyboardInterrupt):
+            print("\n[interview stopped]")
         return
 
     if args.command == "prep":

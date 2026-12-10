@@ -16,8 +16,13 @@ Then (Lesson 28): the dev drop was MODEL STATE, not the Ollama auto-update (0.40
   --repeat run and records Ollama version + digest: 5 identical runs. Baselines (0.40.21, fresh loads): dev 15/16
   (d15), test 8/10 (t03 cited, t08 no_red). `eval-prep` + eval/prep_gold.yaml: 7/8 (p05: Kotlin/Android Studio
   not in the map). Warm-load results from L25/L26 may contain load noise (noted in evaluation-protocol.md).
+Then (Lesson 29): `pathway-atlas interview posting.txt --have ...`: mock interview. prep_mode.gather() shared with
+  prep; per gap skill an interviewer call (question) and a grader call (verdict/feedback/better answer), both via
+  Ollama structured output (JSON schema); code handles skip/quit/empty, guard drops url/RED lines, code-written
+  summary with cited practice links. `eval-grader` (eval/grader_gold.yaml, 10 clear-cut synthetic): 10,10,10.
 Next, pick one:
-- Job prep mode part 2: mock interview (question -> user's answer -> feedback), built on `prep`.
+- Owner: try `interview` yourself on a real posting you have (stays local), report what felt wrong.
+- Grader on borderline answers (needs an LLM judge or owner labels; Phase 6).
 - Data: Kotlin/Android (p05), Django practice source, ML/data prerequisite edges (t03).
 - d15 / t08: invented urls and RED names in the agent (now measurable without load noise).
 - Owner: Lesson 15-28 check questions.

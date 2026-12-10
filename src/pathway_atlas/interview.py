@@ -1,0 +1,119 @@
+"""Job prep mode, part 2: mock interview (Lesson 29). A workflow with a conversation loop.
+
+Code holds the state (which skill, which question, the answers); the model plays two separate roles:
+  interviewer: one question for a gap skill (sees the skill's definition and the questions already asked)
+  grader:      verdict + feedback + a better answer for the user's answer to that question
+Both replies use Ollama structured output (a JSON schema), so code never parses free text.
+Skills, order and practice links come from `prep_mode.gather` (MCP tools, cited). Everything the model writes is
+AI-generated and shown so. Privacy: answers go only to local Ollama; nothing is saved.
+"""
+
+import asyncio
+import json
+from collections.abc import Callable
+
+import httpx
+
+from pathway_atlas.agent import DEFAULT_MODEL, _log
+from pathway_atlas.config import ollama_url
+from pathway_atlas.prep_mode import DEFINITION_CHARS, clean_practice, gather
+
+VERDICTS = ["good", "partial", "wrong", "no answer"]
+SKIP, QUIT = "skip", "quit"
+
+INTERVIEWER = """You are the interviewer in a practice interview for a job seeker (skill practice, not the
+employer's real interview). You get one skill, its definition, the target job and the questions already asked.
+Ask ONE new question about this skill as the job would use it: question {k} of {n}, so start basic and get harder.
+Short and clear, answerable in a few sentences. No urls, no website or book names."""
+
+GRADER = """You grade one answer in a practice interview for a job seeker. You get the skill, its definition, the
+question and the candidate's answer. Judge the content, not the English. Be fair and specific: say what was right
+and what was missing or wrong, in 2-3 sentences. Then give a short better answer. No urls, no website or book
+names. Verdicts: good (correct and complete enough), partial (on the right track, key parts missing), wrong
+(mostly incorrect), no answer (empty, off-topic or "I don't know")."""
+
+QUESTION_SCHEMA = {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}
+GRADE_SCHEMA = {"type": "object", "properties": {
+    "verdict": {"type": "string", "enum": VERDICTS}, "feedback": {"type": "string"},
+    "better_answer": {"type": "string"}}, "required": ["verdict", "feedback", "better_answer"]}
+
+
+def json_chat(model: str, system: str, user: dict, schema: dict) -> dict:
+    """One chat call whose reply must match `schema` (Ollama structured output). Temperature 0, no thinking."""
+    body = {"model": model, "stream": False, "think": False, "options": {"temperature": 0}, "format": schema,
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]}
+    r = httpx.post(ollama_url("/api/chat"), json=body, timeout=900)
+    r.raise_for_status()
+    return json.loads(r.json()["message"]["content"])
+
+
+def clean(text: str) -> str:
+    """Same guard as `prep`: lines with a url or a RED source name are dropped."""
+    return clean_practice(text)[0].strip()
+
+
+def _material(p: dict, job: str | None) -> dict:
+    return {"skill": p["skill"]["title"], "definition": p["skill"]["text"][:DEFINITION_CHARS], "job": job or "",
+            "importance": p["importance"]}
+
+
+def summary(results: list[dict], prep: list[dict]) -> str:
+    """Code-written: per skill, the verdicts; for skills not answered well, the cited practice links."""
+    lines = ["## Interview summary", "(verdicts are AI-generated; practice links come from the tools)"]
+    for p in prep:
+        title = p["skill"]["title"]
+        mine = [r["verdict"] for r in results if r["skill"] == title]
+        if not mine:
+            continue
+        lines.append(f"- {title}: " + ", ".join(mine))
+        if any(v != "good" for v in mine):
+            for s in p["practice_sources"]:
+                lines.append(f"  - practise: {s['title']} ({s['verdict']}: {s['use']}) [{s['url']}]")
+            if not p["practice_sources"]:
+                lines.append("  - no cleared practice source for this skill in our list")
+    return "\n".join(lines)
+
+
+async def interview(posting: str, known: list[str], ask: Callable[[str], str], say: Callable[[str], None],
+                    model: str = DEFAULT_MODEL, questions: int = 2, skills: int = 3, verbose: bool = True) -> dict:
+    """Run the interview. `ask(prompt) -> answer` and `say(text)` do the I/O (terminal, or scripted in tests).
+    Answer "skip" = next skill, "quit" = stop. Returns {"results", "summary", "facts", "steps"}."""
+    log = _log if verbose else (lambda _: None)
+    g = await gather(posting, known, log)
+    say(g["facts"])
+    prep = g["prep"][:skills]
+    if not prep:
+        say("\nNo gap skill to practise (nothing matched the map, or you already have the skills).")
+        return {"results": [], "summary": "", "facts": g["facts"], "steps": g["steps"]}
+    say(f"\n## Mock interview (AI-generated questions and feedback)\n{len(prep)} skill(s), up to {questions} "
+        f"question(s) each. Type your answer; '{SKIP}' = next skill, '{QUIT}' = stop. Skill practice, not the "
+        f"employer's real interview.")
+    results, stop = [], False
+    for p in prep:
+        m, asked = _material(p, g["job"]), []
+        say(f"\n### {m['skill']}")
+        for k in range(1, questions + 1):
+            q = (await asyncio.to_thread(json_chat, model, INTERVIEWER.format(k=k, n=questions),
+                                         {**m, "already_asked": asked}, QUESTION_SCHEMA))["question"]
+            q = clean(q) or "(question removed by the guard)"
+            asked.append(q)
+            answer = ask(f"\nQ{k}: {q}\n> ").strip()
+            if answer.lower() == QUIT:
+                stop = True
+                break
+            if answer.lower() == SKIP:
+                break
+            if not answer:
+                grade = {"verdict": "no answer", "feedback": "No answer given.", "better_answer": ""}
+            else:
+                grade = await asyncio.to_thread(json_chat, model, GRADER, {**m, "question": q, "answer": answer},
+                                                GRADE_SCHEMA)
+            feedback, better = clean(grade["feedback"]), clean(grade.get("better_answer", ""))
+            say(f"[{grade['verdict']}] {feedback}" + (f"\nBetter answer: {better}" if better else ""))
+            results.append({"skill": m["skill"], "question": q, "verdict": grade["verdict"]})
+        if stop:
+            break
+    s = summary(results, prep)
+    say("\n" + s)
+    return {"results": results, "summary": s, "facts": g["facts"], "steps": g["steps"]}
