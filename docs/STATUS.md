@@ -1,5 +1,24 @@
 # Status log (newest first)
 
+## Session 18 (2026-12-11): CV-ready showcase (audit, lint, CI, eval report, README)
+Done:
+- Pre-public audit: no secrets, emails or home paths in tracked files; all 77 commits by the no-reply identity, no
+  attribution lines; no deleted files in history; all eval sets labeled SYNTHETIC; NSDA catalog = titles/links
+  only (owner OK to publish).
+- ruff 34 -> 0 (safe autofixes; f-strings; parenthesized concatenations; noqa with a reason on deliberate broad
+  excepts). Tests 10/10, eval-prep 8/8. CI: .github/workflows/ci.yml (uv sync --locked, ruff, pytest; no
+  Ollama/Qdrant needed; checked in a clean clone).
+- docs/eval-report.md: fresh retrieval numbers on held-out v1 (hybrid hit@1 0.70, MRR 0.81; kind filter 0.85),
+  agent 16/16 dev and 10/10 test (3/3 runs), prep 8/8, negative results, limits.
+- README: badges, Mermaid architecture, results table, roadmap; stale numbers fixed (970 cards, Lessons 1-32).
+Found: retrieval hit@1 on v1 dropped since Lesson 8 (hybrid 0.79 -> 0.70, kind filter 0.94 -> 0.85) as the map
+  grew; hit@5 still 0.94. Investigate on dev (v0), not v1.
+Next:
+- Owner: make the repo public (gh repo edit --visibility public) and push; check the CI badge goes green.
+- Owner: record a ~60 s terminal demo (prep on a synthetic posting) and add it to the README.
+- Interview prep: Lesson 15-32 check questions. Then: fresh agent test set; retrieval regression on dev.
+Open decisions: none new.
+
 ## Session 17 (2026-12-11): CUDA back; agent d08/d11/d12 fixed; drafts approved; short interview block; unsourced-site count
 Done:
 - After the Windows restart: server.log shows `loaded CUDA backend`; qwen3.6:35b loads (no 0xc0000005).
