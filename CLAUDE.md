@@ -5,7 +5,8 @@ Start every session by reading `docs/STATUS.md`, then the phase you are working 
 ## Project
 Independent RAG + MCP + agent backend for Bangladesh career/learning pathways. English-first (Bangla later).
 Local-first: Ollama runs on the Windows host and is reachable from WSL at http://localhost:11434.
-No Anthropic API key. Public repo (currently private until audited).
+No Anthropic API key. Public repo (github.com/SrothJr/pathway-atlas, public since 2026-12-11): every commit is visible,
+so keep README and docs/eval-report.md numbers in sync with changes, and check CI after pushing.
 
 ## Hard rules
 - Commits and PRs: NO Co-Authored-By, NO "Generated with Claude" lines, no Claude attribution of any kind.

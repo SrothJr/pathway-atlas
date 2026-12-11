@@ -1,33 +1,43 @@
 # Status log (newest first)
 
-## Session 18 (2026-12-11): CV-ready showcase (audit, lint, CI, eval report, README)
+## Session 18 (2026-12-11): CV-ready showcase: public repo, CI, eval report, web UI, demo video
+Why: owner wants the project on their CV for AI job applications. Repo is PUBLIC now: github.com/SrothJr/pathway-atlas.
 Done:
-- Pre-public audit: no secrets, emails or home paths in tracked files; all 77 commits by the no-reply identity, no
-  attribution lines; no deleted files in history; all eval sets labeled SYNTHETIC; NSDA catalog = titles/links
-  only (owner OK to publish).
-- ruff 34 -> 0 (safe autofixes; f-strings; parenthesized concatenations; noqa with a reason on deliberate broad
-  excepts). Tests 10/10, eval-prep 8/8. CI: .github/workflows/ci.yml (uv sync --locked, ruff, pytest; no
-  Ollama/Qdrant needed; checked in a clean clone).
-- docs/eval-report.md: fresh retrieval numbers on held-out v1 (hybrid hit@1 0.70, MRR 0.81; kind filter 0.85),
-  agent 16/16 dev and 10/10 test (3/3 runs), prep 8/8, negative results, limits.
-- README: badges, Mermaid architecture, results table, roadmap; stale numbers fixed (970 cards, Lessons 1-32).
-Found: retrieval hit@1 on v1 dropped since Lesson 8 (hybrid 0.79 -> 0.70, kind filter 0.94 -> 0.85) as the map
-  grew; hit@5 still 0.94. Investigate on dev (v0), not v1.
-Next:
-- DONE same session: pushed and made public (gh 2.46 lacks the confirm flag: used `gh api -X PATCH repos/SrothJr/pathway-atlas -f visibility=public`).
-  First CI run failed (pytest collected tools/reranker/smoke_test.py, needs Ollama); testpaths = tests -> green.
-  Undo: same API call with visibility=private.
-- Demo recording: Snipping Tool saved nothing over AnyDesk; owner found the terminal output too cluttered anyway.
-  -> Built the web UI instead (`uv run pathway-atlas web`, http://127.0.0.1:8080/?example; DECISIONS). Checked with
-  headless Chrome screenshots; README shows docs/demo/ui.png. Fixed on the way: "essential for 0" (prep.py, zero
-  ESCO counts dropped) and code-font ligatures (>= showed as a single symbol). prep_mode.write_practice extracted.
-  Demo video DONE: owner recorded the web UI with OBS (first take had an empty skills field: Chrome autofill preview
-  -> autocomplete off + "none entered"). Edited with ffmpeg (cut a 3rd-party site detour + OBS at the end, cropped
-  to the page, audio dropped): 37.5 s, 2 MB, uploaded via GitHub's comment box, in README. The bare
-  user-attachments url 404s for logged-out users; the rendered README gives them a signed url that works (checked).
-  No unit test yet for web._ui_plan.
-- Interview prep: Lesson 15-32 check questions. Then: fresh agent test set; retrieval regression on dev.
-Open decisions: none new.
+- Pre-public audit (no secrets, emails, home paths, third-party data; all commits no-reply, no attribution; eval sets
+  labeled SYNTHETIC; NSDA catalog = titles/links, owner OK). Made public with
+  `gh api -X PATCH repos/SrothJr/pathway-atlas -f visibility=public` (gh 2.46 lacks the confirm flag; undo: =private).
+- ruff 34 -> 0. CI (.github/workflows/ci.yml): uv sync --locked, ruff, pytest; no Ollama/Qdrant. pytest
+  testpaths = tests (it had collected tools/reranker/smoke_test.py, which needs Ollama). Green.
+- docs/eval-report.md: retrieval on held-out v1 (hybrid hit@1 0.70, hit@5 0.94, MRR 0.81; dense 0.67; kind filter
+  0.85), agent 16/16 dev + 10/10 test (3/3 runs, repair turn rewrote 24/48 dev drafts), prep 8/8, negative results,
+  limits. README: badges, Mermaid architecture, results table, roadmap, demo video, screenshot.
+- Web UI `uv run pathway-atlas web` (src/pathway_atlas/web.py + web_ui/index.html; DECISIONS): /api/plan (tools,
+  ~1.5 s) then /api/practice (one model call, ~6 s); 127.0.0.1 only; autofill off; `?example` runs the synthetic
+  posting (docs/demo/posting.txt). prep_mode.write_practice extracted. Fixed: "essential for 0" (prep.py), code
+  ligatures (>= showed as one glyph).
+- Demo video: owner recorded the UI with OBS (Snipping Tool fails over AnyDesk); Claude edited with ffmpeg (cut,
+  crop to page, no audio): 37.5 s, 2 MB, uploaded via a GitHub comment box (not submitted), linked in README.
+  Bare user-attachments url 404s logged out; the rendered README gives a signed url that works (checked).
+Found: retrieval hit@1 on v1 fell since Lesson 8 (hybrid 0.79 -> 0.70, kind filter 0.94 -> 0.85) as the map grew
+  to 970 cards; hit@5 still 0.94.
+Rule from now on: the repo is public. After any change that moves a number, update docs/eval-report.md and the
+  README results table in the same session; re-check CI is green after pushing.
+Next (backlog, in order; one per session):
+1. Interview prep for the owner: Lesson 15-32 check questions (RRF, kind filter, citation check, MCP without LLM,
+   dev/test protocol, model state). Highest value for job applications.
+2. Retrieval regression (Phase 6): reproduce hit@1 drop on dev v0, read misses (near-duplicate cards?), fix on
+   dev only, then measure v1 once.
+3. Fresh held-out agent test set (v2, ~10 cases, written before any run); current test set has been seen often.
+4. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+5. Specific citations: per-tool O*NET urls instead of onetcenter.org/database.html; doc urls for hand-written cards
+   via get_prep_material (also stops the d15 invented-url first drafts).
+6. Unit tests: web._ui_plan, prep fact wording (zero counts); keep tests synthetic and offline (CI has no Ollama).
+7. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent compared on the same gold set.
+8. Later: hosted read-only MCP (Lesson 14 notes), fetch-on-demand for local_only catalog sources, Bangla layer.
+Housekeeping: CI warns actions/checkout@v4 and astral-sh/setup-uv@v6 run on deprecated Node 20; bump when a
+  Node 24 major is confirmed. Recording tools: ffmpeg installed via apt (undo: sudo apt remove ffmpeg);
+  asciinema/agg NOT installed.
+Open decisions: none.
 
 ## Session 17 (2026-12-11): CUDA back; agent d08/d11/d12 fixed; drafts approved; short interview block; unsourced-site count
 Done:
