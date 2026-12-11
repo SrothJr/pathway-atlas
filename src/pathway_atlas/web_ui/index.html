@@ -99,14 +99,14 @@
 </header>
 
 <main>
-  <form class="card form" id="form">
+  <form class="card form" id="form" autocomplete="off">
     <div class="field">
       <label for="posting">Job posting</label>
-      <textarea id="posting" placeholder="Paste the posting text here"></textarea>
+      <textarea id="posting" autocomplete="off" spellcheck="false" placeholder="Paste the posting text here"></textarea>
     </div>
     <div class="field">
       <label for="have">Skills you already have</label>
-      <input id="have" placeholder="e.g. Python, Git">
+      <input id="have" autocomplete="off" spellcheck="false" placeholder="e.g. Python, Git">
     </div>
     <div class="row">
       <button type="submit" id="go">Analyze</button>
@@ -166,14 +166,14 @@ function markdown(md) {
   return out.join("\n").replace(/\u0000(\d+)\u0000/g, (_, i) => blocks[+i]);
 }
 
-function renderPlan(d) {
+function renderPlan(d, haveText) {
   const occ = d.occupation
     ? `Closest standard occupation: <strong>${esc(d.occupation.title)}</strong> ${src(d.occupation.url, "O*NET")}` +
       (d.job_zone ? ` &middot; ${esc(d.job_zone.name)}` : "")
     : "";
   const gaps = d.steps.filter((s) => s.role === "gap");
   const rows = [];
-  rows.push(`<dt>You have</dt><dd class="chips">${d.known.length ? d.known.map((k) => `<span class="chip">${esc(k)}</span>`).join("") : '<span class="none">none matched</span>'}</dd>`);
+  rows.push(`<dt>You have</dt><dd class="chips">${d.known.length ? d.known.map((k) => `<span class="chip">${esc(k)}</span>`).join("") : `<span class="none">${haveText.trim() ? "none of these matched the posting" : "none entered"}</span>`}</dd>`);
   rows.push(`<dt>To learn</dt><dd class="chips">${gaps.length ? gaps.map((s) => `<span class="chip gap">${esc(s.title)}</span>`).join("") : '<span class="none">no gaps found</span>'}</dd>`);
   if (d.unmatched.length)
     rows.push(`<dt>Not matched</dt><dd class="chips">${d.unmatched.map((u) => `<span class="chip warn" title="near: ${esc(u.near.join(", "))}">${esc(u.requirement)}</span>`).join("")}</dd>`);
@@ -234,7 +234,7 @@ $("form").onsubmit = async (ev) => {
   $("out").innerHTML = '<div class="card"><div class="loading"><div class="spinner"></div>Reading the posting and planning&hellip;</div></div>';
   try {
     const plan = await post("/api/plan", body);
-    $("out").innerHTML = renderPlan(plan);
+    $("out").innerHTML = renderPlan(plan, body.have);
     if (plan.skills.length) {
       try {
         const pr = await post("/api/practice", body);
