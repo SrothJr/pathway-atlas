@@ -18,7 +18,12 @@ skill-targeted practice for that role, all running privately on your machine.
 - **Reusable:** an MCP server exposes 6 tools to any MCP client (Claude Code, Claude Desktop, your own agent).
   The tools need no LLM; the reasoning happens in the client.
 
-**Status:** working end to end (search, MCP server, agent, job-prep and mock-interview modes), English only.
+![Pathway Atlas web UI: a pasted posting, the skills you have and lack, a learning order with reasons, and
+license-checked practice links](docs/demo/ui.png)
+
+*The local web UI on a synthetic posting (`uv run pathway-atlas web`, then open http://127.0.0.1:8080/?example).*
+
+**Status:** working end to end (search, MCP server, agent, job-prep web UI and mock-interview modes), English only.
 Evaluated on synthetic gold sets: [docs/eval-report.md](docs/eval-report.md). Roadmap below.
 
 ## How it works
@@ -139,6 +144,15 @@ feedback; `skip` = next skill, `quit` = stop; nothing is saved):
 ```bash
 uv run pathway-atlas interview posting.txt --have "Python, Git"
 ```
+
+Or use the web UI (same workflow as `prep`, as a page; serves on 127.0.0.1 only, nothing is saved):
+
+```bash
+uv run pathway-atlas web          # then open http://127.0.0.1:8080 (add ?example to run the synthetic example)
+```
+
+The skill gap and learning order appear in about a second, using the tools only. The practice questions follow a few
+seconds later from the local model, labeled AI-generated.
 
 ### 4. Use the tools from Claude Code or another MCP client
 

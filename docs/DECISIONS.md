@@ -224,3 +224,9 @@
   nothing removed. Rejected: flagging every capitalized name (mostly noise). Same session: unsourced names in the
   first draft join the single repair turn (dev 6 -> 3 answers, only false alarms left). Interview summary keeps
   skipped / not-reached skills with their practice links.
+- 2026-12-11 Repo made public after an audit (no secrets, no third-party data, synthetic sets labeled; NSDA catalog
+  = titles/links only, owner OK). CI on GitHub Actions: ruff + pytest only (no Ollama/Qdrant); pytest collects tests/.
+- 2026-12-11 Demo UI (owner asked: terminal output too cluttered to record). `pathway-atlas web`: Starlette + uvicorn
+  (already installed via the MCP SDK, now declared) + one static HTML page with plain JS, no build step, no CDN,
+  127.0.0.1 only. Two requests: /api/plan (tools only, ~1.5 s) then /api/practice (the one model call, ~6 s).
+  Model Markdown is HTML-escaped before rendering. Rejected for now: Streamlit/Gradio (heavy deps, less control).

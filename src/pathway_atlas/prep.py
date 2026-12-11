@@ -105,8 +105,10 @@ def evidence(cards: list[dict], occ: dict | None) -> tuple[dict, list[dict]]:
             if level:
                 facts.append({**cite, "statement": f"ESCO lists '{c['title']}' as an {level} skill for {job}."})
             elif m["essential_for"] or m["optional_for"]:
-                facts.append({**cite, "statement": f"ESCO lists '{c['title']}' as essential for "
-                              f"{len(m['essential_for'])} and optional for {len(m['optional_for'])} occupations in our map."})
+                counts = " and ".join(f"{kind} for {n} occupation{'s' if n > 1 else ''}"  # zero counts left out
+                                      for kind, n in (("essential", len(m["essential_for"])),
+                                                      ("optional", len(m["optional_for"]))) if n)
+                facts.append({**cite, "statement": f"ESCO lists '{c['title']}' as {counts} in our map."})
         else:
             flags = [f for f, lst in (("in demand", m["in_demand_for"]), ("hot technology", m["hot_for"]))
                      if job and job in lst]

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathway Atlas: job prep</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2433; --muted: #5d6779; --line: #e3e6eb;
+    --accent: #2f5bea; --accent-soft: #eaf0ff; --gap: #2f5bea; --pre: #8a6d1f; --pre-soft: #fbf3dc;
+    --green: #1f7a4d; --green-soft: #e3f4ea; --yellow: #8a6d1f; --yellow-soft: #fbf3dc;
+    --code: #f1f3f6; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 22px 32px 6px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 24px; padding: 18px 32px 40px;
+         align-items: start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .form { position: sticky; top: 16px; }
+  label { display: block; font-weight: 600; margin: 0 0 6px; }
+  textarea, input { width: 100%; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px;
+                    padding: 10px 12px; background: #fcfcfd; }
+  textarea { min-height: 240px; resize: vertical; font-size: 14px; }
+  textarea:focus, input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .field { margin-bottom: 14px; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  button { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer;
+           border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+  button.ghost { background: transparent; color: var(--accent); }
+  button:disabled { opacity: 0.55; cursor: default; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .empty { color: var(--muted); text-align: center; padding: 48px 20px; }
+  .error { border-color: #e7b4b4; background: #fdf2f2; color: #8a1f1f; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  h2 small { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+  .summary h2 { font-size: 20px; margin-bottom: 4px; }
+  .meta { color: var(--muted); margin: 0 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px;
+          background: var(--green-soft); color: var(--green); }
+  .chip.gap { background: var(--accent-soft); color: var(--gap); }
+  .chip.warn { background: var(--yellow-soft); color: var(--yellow); }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px; align-items: start; }
+  .kv dt { color: var(--muted); font-size: 13px; padding-top: 2px; }
+  .kv dd { margin: 0; }
+  ol.path { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  ol.path li { position: relative; padding: 0 0 16px 44px; counter-increment: step; }
+  ol.path li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px;
+                       border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px;
+                       background: var(--accent); color: #fff; }
+  ol.path li.prerequisite::before { background: var(--pre); }
+  ol.path li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px;
+                                       width: 2px; background: var(--line); }
+  .step-title { font-weight: 600; }
+  .tag { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-left: 6px;
+         vertical-align: 1px; background: var(--accent-soft); color: var(--gap); }
+  .tag.prerequisite { background: var(--pre-soft); color: var(--pre); }
+  .why { color: var(--muted); font-size: 14px; }
+  .src { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+  .src:hover { color: var(--accent); border-color: var(--accent); }
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .skill h3 { margin: 0 0 6px; font-size: 15px; }
+  .skill p { margin: 0 0 10px; font-size: 14px; }
+  .skill ul { list-style: none; margin: 0; padding: 0; }
+  .skill li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .skill li a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .skill li a:hover { color: var(--accent); text-decoration: underline; }
+  .lic { font-size: 11px; font-weight: 700; border-radius: 4px; padding: 0 5px; margin-right: 6px;
+         background: var(--green-soft); color: var(--green); }
+  .lic.YELLOW { background: var(--yellow-soft); color: var(--yellow); }
+  .none { color: var(--muted); font-size: 14px; }
+  .ai-banner { display: flex; gap: 10px; align-items: center; background: var(--yellow-soft); color: #5e4a12;
+               border-radius: 8px; padding: 8px 12px; font-size: 14px; margin-bottom: 12px; }
+  .practice h3 { font-size: 16px; margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .practice h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 4px; }
+  .practice p { margin: 8px 0; }
+  .practice pre { background: var(--code); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 13px; }
+  .practice code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.92em;
+                   font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }  /* show >= as typed */
+  .practice p code, .practice li code { background: var(--code); padding: 1px 4px; border-radius: 4px; }
+  .loading { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+  .spinner { width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent);
+             border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .note { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 13px; padding: 0 32px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pathway Atlas</h1>
+  <p>Paste a job posting. Get your skill gaps, a learning order and practice. Runs on your machine; nothing is saved.</p>
+</header>
+
+<main>
+  <form class="card form" id="form">
+    <div class="field">
+      <label for="posting">Job posting</label>
+      <textarea id="posting" placeholder="Paste the posting text here"></textarea>
+    </div>
+    <div class="field">
+      <label for="have">Skills you already have</label>
+      <input id="have" placeholder="e.g. Python, Git">
+    </div>
+    <div class="row">
+      <button type="submit" id="go">Analyze</button>
+      <button type="button" class="ghost" id="example">Load example</button>
+    </div>
+    <p class="hint">The example is a synthetic posting written for this demo.</p>
+  </form>
+
+  <div id="out">
+    <div class="card empty">Results appear here.</div>
+  </div>
+</main>
+
+<footer>
+  Skill data: ESCO classification (European Commission) and O*NET 31.0 (USDOL/ETA, CC BY 4.0).
+  Practice questions are AI-generated: skill practice, not the employer's real test.
+</footer>
+
+<script>
+const EXAMPLE = `Junior Backend Developer (Python)
+
+Requirements:
+- Python
+- Django and REST APIs
+- SQL (PostgreSQL)
+- Git
+- Docker
+- Linux command line`;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
+  (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+const src = (url, text = "source") =>
+  url ? `<a class="src" href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : "";
+
+// Minimal Markdown for the model's practice set. Everything is escaped first, so model text cannot add HTML.
+function markdown(md) {
+  const blocks = [];
+  let text = esc(md).replace(/```[a-z0-9+-]*\n([\s\S]*?)```/gi, (_, code) => {
+    blocks.push(`<pre><code>${code.replace(/\n$/, "")}</code></pre>`);
+    return `\u0000${blocks.length - 1}\u0000`;
+  });
+  const inline = (s) => s.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  const out = [];
+  for (const para of text.split(/\n{2,}/)) {
+    const p = para.trim();
+    if (!p) continue;
+    if (/^\u0000\d+\u0000$/.test(p)) { out.push(p); continue; }
+    if (/^## /.test(p)) continue;                        // the "Practice set (AI-generated)" title: shown as a banner
+    const h = p.match(/^###\s+(.*)$/m);
+    if (h && p.startsWith("###")) { out.push(`<h3>${inline(h[1])}</h3>`); const rest = p.split("\n").slice(1).join("\n").trim();
+      if (rest) out.push(`<p>${inline(rest).replace(/\n/g, "<br>")}</p>`); continue; }
+    if (/^[-*] /.test(p)) { out.push("<ul>" + p.split(/\n(?=[-*] )/).map((li) => `<li>${inline(li.slice(2))}</li>`).join("") + "</ul>"); continue; }
+    out.push(`<p>${inline(p).replace(/\n/g, "<br>")}</p>`);
+  }
+  return out.join("\n").replace(/\u0000(\d+)\u0000/g, (_, i) => blocks[+i]);
+}
+
+function renderPlan(d) {
+  const occ = d.occupation
+    ? `Closest standard occupation: <strong>${esc(d.occupation.title)}</strong> ${src(d.occupation.url, "O*NET")}` +
+      (d.job_zone ? ` &middot; ${esc(d.job_zone.name)}` : "")
+    : "";
+  const gaps = d.steps.filter((s) => s.role === "gap");
+  const rows = [];
+  rows.push(`<dt>You have</dt><dd class="chips">${d.known.length ? d.known.map((k) => `<span class="chip">${esc(k)}</span>`).join("") : '<span class="none">none matched</span>'}</dd>`);
+  rows.push(`<dt>To learn</dt><dd class="chips">${gaps.length ? gaps.map((s) => `<span class="chip gap">${esc(s.title)}</span>`).join("") : '<span class="none">no gaps found</span>'}</dd>`);
+  if (d.unmatched.length)
+    rows.push(`<dt>Not matched</dt><dd class="chips">${d.unmatched.map((u) => `<span class="chip warn" title="near: ${esc(u.near.join(", "))}">${esc(u.requirement)}</span>`).join("")}</dd>`);
+  if (d.not_planned.length)
+    rows.push(`<dt>Not planned</dt><dd>${d.not_planned.map((s) => `${esc(s.skill)} <span class="why">(${esc(s.reason)})</span>`).join("; ")}</dd>`);
+
+  const path = d.steps.map((s) => {
+    const why = s.before.map((b) => `before <strong>${esc(b.title)}</strong>${b.reason ? `: ${esc(b.reason)}` : ""}`).join("<br>");
+    return `<li class="${s.role}">
+      <span class="step-title">${esc(s.title)}</span><span class="tag ${s.role}">${s.role === "gap" ? "gap skill" : "prerequisite"}</span>
+      ${src(s.url)}
+      ${why ? `<div class="why">${why}</div>` : ""}
+    </li>`;
+  }).join("");
+
+  const skills = d.skills.map((k) => `
+    <div class="card skill">
+      <h3>${esc(k.title)}</h3>
+      ${k.evidence.map((e) => `<p>${esc(e.statement)} ${src(e.url)}</p>`).join("")}
+      ${k.practice.length ? `<ul>${k.practice.map((p) => `<li><span class="lic ${esc(p.verdict)}" title="${esc(p.use)}">${p.verdict === "GREEN" ? "OPEN" : "LINK"}</span><a href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></li>`).join("")}</ul>`
+        : '<p class="none">No license-checked practice source for this skill yet.</p>'}
+    </div>`).join("");
+
+  return `
+    <section class="card summary">
+      <h2>${esc(d.job || "Pasted posting")}</h2>
+      <p class="meta">${occ}</p>
+      <dl class="kv">${rows.join("")}</dl>
+    </section>
+    ${d.steps.length ? `<section class="card">
+      <h2>Learning order <small>from the prerequisite graph</small></h2>
+      <ol class="path">${path}</ol>
+      <p class="note">${esc(d.note)}</p>
+    </section>` : ""}
+    ${d.skills.length ? `<section>
+      <h2>Why each skill matters, and where to practise <small>OPEN = open license &middot; LINK = link only</small></h2>
+      <div class="skills">${skills}</div>
+    </section>` : ""}
+    ${d.skills.length ? `<section class="card practice" id="practice">
+      <h2>Practice questions</h2>
+      <div class="loading"><div class="spinner"></div>Writing practice questions with the local model&hellip;</div>
+    </section>` : ""}`;
+}
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await r.json().catch(() => ({error: `Server error (${r.status}). See the terminal running the UI.`}));
+  if (!r.ok || data.error) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+
+$("example").onclick = () => { $("posting").value = EXAMPLE; $("have").value = "Python, Git"; $("posting").focus(); };
+
+$("form").onsubmit = async (ev) => {
+  ev?.preventDefault();
+  const body = {posting: $("posting").value, have: $("have").value};
+  $("go").disabled = true;
+  $("out").innerHTML = '<div class="card"><div class="loading"><div class="spinner"></div>Reading the posting and planning&hellip;</div></div>';
+  try {
+    const plan = await post("/api/plan", body);
+    $("out").innerHTML = renderPlan(plan);
+    if (plan.skills.length) {
+      try {
+        const pr = await post("/api/practice", body);
+        $("practice").innerHTML = `<h2>Practice questions</h2>
+          <div class="ai-banner"><strong>AI-generated</strong> by the local model: skill practice, not the employer's real test.</div>
+          ${markdown(pr.markdown)}`;
+      } catch (e) {
+        $("practice").innerHTML = `<h2>Practice questions</h2><p class="error card">${esc(e.message)}</p>`;
+      }
+    }
+  } catch (e) {
+    $("out").innerHTML = `<div class="card error">${esc(e.message)}</div>`;
+  } finally {
+    $("go").disabled = false;
+  }
+};
+
+// http://127.0.0.1:8080/?example loads the synthetic example and runs it (for demos and screenshots).
+if (new URLSearchParams(location.search).has("example")) { $("example").onclick(); $("form").onsubmit(); }
+</script>
+</body>
+</html>

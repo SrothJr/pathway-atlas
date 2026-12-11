@@ -573,6 +573,8 @@ dependencies = [
     { name = "mcp" },
     { name = "pyyaml" },
     { name = "qdrant-client" },
+    { name = "starlette" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -587,6 +589,8 @@ requires-dist = [
     { name = "mcp", specifier = ">=2.3,<2.4" },
     { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "qdrant-client", specifier = ">=1.20,<1.21" },
+    { name = "starlette", specifier = ">=1.10,<2" },
+    { name = "uvicorn", specifier = ">=0.56" },
 ]
 
 [package.metadata.requires-dev]

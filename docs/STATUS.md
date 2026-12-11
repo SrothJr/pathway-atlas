@@ -17,7 +17,12 @@ Next:
 - DONE same session: pushed and made public (gh 2.46 lacks the confirm flag: used `gh api -X PATCH repos/SrothJr/pathway-atlas -f visibility=public`).
   First CI run failed (pytest collected tools/reranker/smoke_test.py, needs Ollama); testpaths = tests -> green.
   Undo: same API call with visibility=private.
-- Owner: record a ~60 s terminal demo (prep on a synthetic posting) and add it to the README.
+- Demo recording: Snipping Tool saved nothing over AnyDesk; owner found the terminal output too cluttered anyway.
+  -> Built the web UI instead (`uv run pathway-atlas web`, http://127.0.0.1:8080/?example; DECISIONS). Checked with
+  headless Chrome screenshots; README shows docs/demo/ui.png. Fixed on the way: "essential for 0" (prep.py, zero
+  ESCO counts dropped) and code-font ligatures (>= showed as a single symbol). prep_mode.write_practice extracted.
+  Not done: a moving demo (GIF/video); asciinema + agg install was blocked by the permission check, awaiting owner.
+  No unit test yet for web._ui_plan.
 - Interview prep: Lesson 15-32 check questions. Then: fresh agent test set; retrieval regression on dev.
 Open decisions: none new.
 

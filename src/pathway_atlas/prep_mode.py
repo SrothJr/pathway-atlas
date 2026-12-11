@@ -137,6 +137,22 @@ async def gather(posting: str, known: list[str], log=_log) -> dict:
             "facts": render_facts(job, plan, prep, unmatched)}
 
 
+async def write_practice(prep: list[dict], model: str = DEFAULT_MODEL, questions: int = 3,
+                         log=_log) -> tuple[str, list[str]]:
+    """The one model call: practice questions for the gap skills in `prep`, then the code guard.
+    Returns (practice markdown, removed lines); ("", []) when there is no gap skill."""
+    if not prep:
+        return "", []
+    t = time.perf_counter()
+    msg = await asyncio.to_thread(_chat, model, [{"role": "system", "content": WRITER.format(n=questions)},
+                                                 {"role": "user", "content": writer_input(prep)}], None)
+    log(f"[writer] model {time.perf_counter() - t:.1f}s")
+    practice, removed = clean_practice(msg["content"])
+    if removed:
+        log(f"[guard] removed {len(removed)} line(s) with a url or RED source")
+    return practice, removed
+
+
 async def prepare(posting: str, known: list[str], model: str = DEFAULT_MODEL, questions: int = 3,
                   verbose: bool = True) -> dict:
     """Returns {"answer", "facts", "practice", "removed", "steps", "targets", "unmatched", "gap_skills"}."""
@@ -145,15 +161,7 @@ async def prepare(posting: str, known: list[str], model: str = DEFAULT_MODEL, qu
     facts, prep = g["facts"], g["prep"]
     if not g["targets"]:
         facts += "\n\nNo skill in the posting matched the map confidently."
-    practice, removed = "", []
-    if prep:
-        t = time.perf_counter()
-        msg = await asyncio.to_thread(_chat, model, [{"role": "system", "content": WRITER.format(n=questions)},
-                                                     {"role": "user", "content": writer_input(prep)}], None)
-        log(f"[writer] model {time.perf_counter() - t:.1f}s")
-        practice, removed = clean_practice(msg["content"])
-        if removed:
-            log(f"[guard] removed {len(removed)} line(s) with a url or RED source")
+    practice, removed = await write_practice(prep, model, questions, log)
     return {"answer": facts + ("\n\n" + practice if practice else ""), "facts": facts, "practice": practice,
             "removed": removed, "steps": g["steps"], "targets": g["targets"], "unmatched": g["unmatched"],
             "gap_skills": [p["skill"]["title"] for p in prep]}

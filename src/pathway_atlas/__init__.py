@@ -97,8 +97,17 @@ def _main() -> None:
     mc.add_argument("--http", action="store_true", help="Streamable HTTP instead of stdio")
     mc.add_argument("--host", default="127.0.0.1", help="loopback only: 127.0.0.1, localhost or ::1")
     mc.add_argument("--port", type=int, default=8000)
+    wb = sub.add_parser("web", help="local web UI for job prep at http://127.0.0.1:PORT (loopback only)")
+    wb.add_argument("--port", type=int, default=8080)
+    wb.add_argument("--questions", type=int, default=2, help="practice questions per gap skill")
+    wb.add_argument("--llm", default=None, help="Ollama model (default qwen3.6:35b)")
     args = parser.parse_args()
 
+    if args.command == "web":
+        from pathway_atlas.web import main as web
+
+        web(port=args.port, model=args.llm, questions=args.questions)
+        return
     if args.command == "mcp":
         from pathway_atlas.mcp_server import main as serve
 
