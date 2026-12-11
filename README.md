@@ -18,6 +18,11 @@ skill-targeted practice for that role, all running privately on your machine.
 - **Reusable:** an MCP server exposes 6 tools to any MCP client (Claude Code, Claude Desktop, your own agent).
   The tools need no LLM; the reasoning happens in the client.
 
+https://github.com/user-attachments/assets/3d1add39-a00f-44d3-a44f-c3fcc25c2aab
+
+*37 s demo: paste a posting, get the gap, a learning order with reasons, practice links, then AI-generated practice
+questions. Recorded on the local web UI with a synthetic posting.*
+
 ![Pathway Atlas web UI: a pasted posting, the skills you have and lack, a learning order with reasons, and
 license-checked practice links](docs/demo/ui.png)
 
