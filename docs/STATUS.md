@@ -21,7 +21,10 @@ Next:
   -> Built the web UI instead (`uv run pathway-atlas web`, http://127.0.0.1:8080/?example; DECISIONS). Checked with
   headless Chrome screenshots; README shows docs/demo/ui.png. Fixed on the way: "essential for 0" (prep.py, zero
   ESCO counts dropped) and code-font ligatures (>= showed as a single symbol). prep_mode.write_practice extracted.
-  Not done: a moving demo (GIF/video); asciinema + agg install was blocked by the permission check, awaiting owner.
+  Demo video DONE: owner recorded the web UI with OBS (first take had an empty skills field: Chrome autofill preview
+  -> autocomplete off + "none entered"). Edited with ffmpeg (cut a 3rd-party site detour + OBS at the end, cropped
+  to the page, audio dropped): 37.5 s, 2 MB, uploaded via GitHub's comment box, in README. The bare
+  user-attachments url 404s for logged-out users; the rendered README gives them a signed url that works (checked).
   No unit test yet for web._ui_plan.
 - Interview prep: Lesson 15-32 check questions. Then: fresh agent test set; retrieval regression on dev.
 Open decisions: none new.
