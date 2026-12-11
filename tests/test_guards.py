@@ -1,0 +1,70 @@
+"""Rule-based pieces with no model: jobs.pick (requirement line -> skills), the agent's decline/repair rule and
+the practice-set guard. All inputs are SYNTHETIC (made-up answers, cards and example.org urls); the one model
+call in the repair turn is replaced by a stub."""
+
+import asyncio
+
+from pathway_atlas import agent
+from pathway_atlas.jobs import pick
+from pathway_atlas.prep_mode import clean_practice
+
+
+def _card(title, *alts):
+    return {"id": f"synthetic:{title}", "title": title, "metadata": {"alt_labels": list(alts)}}
+
+
+def test_pick_prefers_exact_name_over_a_longer_match():
+    matches = [_card("SQL Server"), _card("Structured query language SQL")]
+    assert pick("SQL", matches) == ["Structured query language SQL"]
+
+
+def test_pick_takes_every_skill_named_in_the_line():
+    assert pick("Python and Django", [_card("Django"), _card("Python"), _card("Flask")]) == ["Django", "Python"]
+
+
+def test_pick_returns_nothing_for_a_near_but_unrelated_match():
+    assert pick("CCNA certification", [_card("Nexpose"), _card("Network scanner")]) == []
+
+
+def _finish(answer, tool_texts, monkeypatch):
+    calls = []
+
+    def fake_chat(model, messages, tools):
+        calls.append(messages[-1]["content"])
+        return {"content": "Rewritten answer [https://example.org/a]"}
+    monkeypatch.setattr(agent, "_chat", fake_chat)
+    out = asyncio.run(agent._finish("m", [], answer, [], tool_texts, 1, "done", lambda _m: None))
+    return out, calls
+
+
+TOOLS = ["SQL card [https://example.org/a]"]
+
+
+def test_short_decline_is_not_repaired(monkeypatch):
+    out, calls = _finish("The tools do not cover this topic.", TOOLS, monkeypatch)
+    assert not out["repaired"] and calls == []
+
+
+def test_long_answer_with_a_partial_decline_still_needs_citations(monkeypatch):
+    answer = "Learn SQL joins and indexes first. " * 10 + "The tools do not cover salaries."
+    assert len(answer) >= 300
+    out, calls = _finish(answer, TOOLS, monkeypatch)
+    assert len(calls) == 1 and out["repaired"] and out["first_draft"]["no_cite"]
+    assert out["answer"] == "Rewritten answer [https://example.org/a]"
+
+
+def test_red_name_kept_after_repair_is_removed_in_code(monkeypatch):
+    def fake_chat(model, messages, tools):
+        return {"content": "Use the SQL card [https://example.org/a]\nTry LeetCode too."}
+    monkeypatch.setattr(agent, "_chat", fake_chat)
+    out = asyncio.run(agent._finish("m", [], "Try LeetCode [https://example.org/a]", [], TOOLS, 1, "done",
+                                    lambda _m: None))
+    assert out["repaired"] and out["red_removed"] == ["Try LeetCode too."]
+    assert "LeetCode" not in out["answer"] and out["red_names"] == []
+
+
+def test_practice_guard_drops_url_and_red_lines():
+    text = "Q1. What is a JOIN?\nSee https://example.org/x\nA1. It combines rows.\nPractise on HackerRank."
+    kept, removed = clean_practice(text)
+    assert kept == "Q1. What is a JOIN?\nA1. It combines rows."
+    assert sorted(removed) == ["Practise on HackerRank.", "See https://example.org/x"]

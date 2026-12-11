@@ -80,6 +80,10 @@ def link_skill(text: str, candidates: int = 6) -> dict:
             "alternatives": [h for h in hits if h is not top and h["id"] not in twin_ids]}
 
 
+def _occupations(n: int) -> str:
+    return f"{n} occupation{'s' if n != 1 else ''}"
+
+
 def link_occupation(text: str) -> dict:
     """Best occupation per source: {"esco": card | None, "onet": card | None}."""
     best = {"esco": None, "onet": None}
@@ -118,13 +122,13 @@ def evidence(cards: list[dict], occ: dict | None) -> tuple[dict, list[dict]]:
                 facts.append({**cite, "statement": f"O*NET lists '{c['title']}' as {level} for {job} "
                               "(based on US job postings)."})
             elif m["hot_for"] or m["in_demand_for"]:
-                parts = [f"{what} for {len(m[key])}" for what, key in
+                parts = [f"{what} for {_occupations(len(m[key]))}" for what, key in
                          (("a hot technology", "hot_for"), ("in demand", "in_demand_for")) if m[key]]
                 facts.append({**cite, "statement": f"O*NET lists '{c['title']}' as " + " and ".join(parts)
-                              + " occupations in our map."})
+                              + " in our map."})
             elif m.get("listed_for"):
-                facts.append({**cite, "statement": f"O*NET lists '{c['title']}' for {len(m['listed_for'])} "
-                              "occupations in our map, without an in-demand or hot-technology flag."})
+                facts.append({**cite, "statement": f"O*NET lists '{c['title']}' for {_occupations(len(m['listed_for']))} "
+                              "in our map, without an in-demand or hot-technology flag."})
         if occ is not None:
             importance[src] = level or (f"not listed for {job}" if job else "no matching occupation in this source")
     return importance, facts
