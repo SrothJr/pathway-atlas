@@ -18,6 +18,7 @@ from pathlib import Path
 import yaml
 
 from pathway_atlas.embed import embed
+from pathway_atlas.store import index_text
 
 
 def load_cards(path: Path) -> list[dict]:
@@ -70,7 +71,7 @@ def judge(g: dict, order: list[str]) -> dict:
 def score(cards: list[dict], gold: list[dict], model: str, backend: str = "brute", oracle_kind: bool = False,
           mode: str = "dense", rerank_n: int = 0, instruct: str = "strict") -> dict:
     t0 = time.perf_counter()
-    doc_vecs = [_normalize(v) for v in embed([c["text"] for c in cards], model, "document")]
+    doc_vecs = [_normalize(v) for v in embed([index_text(c) for c in cards], model, "document")]
     t1 = time.perf_counter()
     q_vecs = [_normalize(v) for v in embed([g["q"] for g in gold], model, "query")]
     by_id = {c["id"]: c for c in cards}

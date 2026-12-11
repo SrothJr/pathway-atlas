@@ -5,6 +5,7 @@ attribution, metadata), so a search hit already carries everything needed to cit
 Qdrant runs from compose.yaml (`docker compose up -d`), data in ./qdrant_storage (gitignored).
 """
 
+import re
 import uuid
 
 from qdrant_client import QdrantClient, models
@@ -35,15 +36,25 @@ CANDIDATES = 100  # hybrid: how many hits each side contributes before RRF fusio
 TITLE_REPEAT = 2  # extra copies of the card title in the BM25 text (title words count more); set from Lesson 5 sweep
 RRF_WEIGHTS = (1.0, 0.3)  # (dense, sparse) weights in RRF fusion; set from Lesson 5 sweep
 
+# Hand-written cards end with "It goes with: Python, REST APIs, ...". Those are the names of OTHER cards, so they
+# made e.g. FastAPI outrank "RESTful API" for "Build and consume REST APIs" (retrieval regression, gold v0 dev).
+# The sentence stays in the card text and payload (the agent still reads it); it is only left out of the vectors.
+GOES_WITH = re.compile(r"\s*It goes with:[^\n]*")
+
+
+def index_text(card: dict) -> str:
+    """The text we embed and BM25-index for a card: its text minus neighbour lists on hand-written cards."""
+    return GOES_WITH.sub("", card["text"]) if card["source_id"] == "hand-written" else card["text"]
+
 
 def build_index(cards: list[dict], model: str, batch: int = 128, title_repeat: int = TITLE_REPEAT,
                 name: str | None = None) -> dict:
     """(Re)create the collection for `model` and load every card with a dense and a BM25 vector. Safe to re-run."""
     qc = client()
     name = name or collection_name(model)
-    texts = [c["text"] for c in cards]
+    texts = [index_text(c) for c in cards]
     vecs = embed(texts, model, "document")
-    sparse = doc_vectors([(c["title"] + "\n") * title_repeat + c["text"] for c in cards])
+    sparse = doc_vectors([(c["title"] + "\n") * title_repeat + t for c, t in zip(cards, texts)])
     if qc.collection_exists(name):
         qc.delete_collection(name)
     qc.create_collection(
