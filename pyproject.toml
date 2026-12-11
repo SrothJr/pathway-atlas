@@ -27,3 +27,7 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+
+[tool.pytest.ini_options]
+# Unit tests only. tools/reranker/smoke_test.py is a manual script that needs Ollama; pytest must not collect it.
+testpaths = ["tests"]
