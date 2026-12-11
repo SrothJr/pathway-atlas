@@ -1,0 +1,9 @@
+Junior Backend Developer (Python)
+
+Requirements:
+- Python
+- Django and REST APIs
+- SQL (PostgreSQL)
+- Git
+- Docker
+- Linux command line
