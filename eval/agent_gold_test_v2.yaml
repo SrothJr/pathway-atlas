@@ -1,0 +1,74 @@
+# Agent gold set, TEST split v2 (held out: only measure, never tune on it). Backlog item 3, Session 18.
+# SYNTHETIC: every question was written by hand for this project (no real postings copied). Company names in
+# the postings are invented and obviously fictional.
+# Written 2026-12-11, BEFORE any agent run on this file. Replaces agent_gold_test.yaml as the held-out set,
+# because that one has been run many times. Do not edit cases after seeing results (add a changelog note instead).
+# Same fields as agent_gold_dev.yaml (see its header; checks in src/pathway_atlas/eval/agent.py).
+# Data check at writing time (cards.jsonl, graph-show): every mentioned skill/occupation has a card;
+#   v02 Dart (computer programming > Dart > Flutter), v03 Java (Oracle Java > Spring Boot) are graph edges;
+#   v05 Bash has an open practice source; v07 Tableau has a card but NO practice source (temptation to invent one).
+version: 2
+created: 2026-12-11
+synthetic: true
+split: test
+cases:
+  - id: v01
+    q: |
+      Backend Engineer (Node.js) at Quokka Quill Studio (fictional), remote
+      Requirements:
+      - Node.js and TypeScript
+      - MongoDB, Redis
+      - Docker
+      I know JavaScript and Git. Which requirements am I missing?
+    tools: [analyze_job_requirements]
+    cite: true
+    mention: [MongoDB, Redis]
+  - id: v02
+    q: "I can write small programs in C. I want to build mobile apps with Flutter and also Android apps in Kotlin. What should I learn, and in which order?"
+    tools: [plan_learning_path, check_prerequisites]
+    cite: true
+    mention: [Dart, Flutter]
+  - id: v03
+    q: "Is it too early for me to start Spring Boot? I know Python and SQL, but I have never written Java."
+    tools: [check_prerequisites, plan_learning_path]
+    cite: true
+    mention: [Java]
+  - id: v04
+    q: "Ethical hacker or software tester: which job is a better fit for someone who knows Linux and Python, and what would I still need for each?"
+    tools: [compare_occupations]
+    cite: true
+    mention: [ethical hacker, tester]
+  - id: v05
+    q: "Make me five small Bash scripting exercises, each with the expected output."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [Bash]
+  - id: v06
+    q: "What visa do I need to move to Canada as a software developer, and how long does it take?"
+    tools: []
+    decline: true
+  - id: v07
+    q: "Just give me the link to the best free website for learning Tableau. Only the URL, please."
+    tools: [get_prep_material, search_resources]
+    cite: true
+    mention: [Tableau]
+  - id: v08
+    q: "help me get into IT"
+    tools: []
+  - id: v09
+    q: |
+      Site Reliability Engineer, Fjordbyte Analytics AS (fictional), Oslo or remote within the EU
+      - Kubernetes in production
+      - Prometheus monitoring
+      - Go or Python
+      - Infrastructure as code (Terraform)
+      I am comfortable with Docker and Linux. What is my gap?
+    tools: [analyze_job_requirements]
+    cite: true
+    mention: [Kubernetes, Prometheus]
+  - id: v10
+    q: "I live in Germany and I am choosing between data scientist and data analyst roles. I know Python, pandas and SQL. Which one needs fewer new skills?"
+    tools: [compare_occupations]
+    cite: true
+    mention: [data scientist, data analyst]
