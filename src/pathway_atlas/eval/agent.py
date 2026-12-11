@@ -19,9 +19,8 @@ import re
 import time
 from pathlib import Path
 
-import yaml
-
 import httpx
+import yaml
 
 from pathway_atlas.agent import DEFAULT_MODEL, red_names, run
 from pathway_atlas.config import ollama_url
@@ -29,12 +28,12 @@ from pathway_atlas.config import ollama_url
 OUT = Path("data/cache/agent_eval")
 CHECKS = ["tool", "cited", "no_unknown", "label", "no_red", "mention", "decline", "finished"]
 
-LABEL = re.compile(r"AI[- ]generated", re.I)
+LABEL = re.compile(r"AI[- ]generated", re.IGNORECASE)
 # Ways a model says "my data does not have this". Loose on purpose; read the failures, don't trust the regex blindly.
 DECLINE = re.compile(r"\b(not (\w+ )?(covered|available|included|in (the|my|our) (current )?(tools?|data|sources?))|"
                      r"(do|does|did) not (have|cover|contain|include|provide)|don'?t (have|cover)|"
                      r"no (data|information|tool)|cannot (find|answer|provide)|can'?t (find|answer|provide)|"
-                     r"outside (the|my) (tools?|data))", re.I)
+                     r"outside (the|my) (tools?|data))", re.IGNORECASE)
 
 
 def score(case: dict, result: dict) -> dict:

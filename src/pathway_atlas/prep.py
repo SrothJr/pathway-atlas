@@ -24,7 +24,7 @@ USE = {"GREEN": "open license: link, short quotes allowed with attribution",
        "YELLOW": "link only: do not quote or reproduce its content"}
 
 
-VENDORS = re.compile(r"^(?:microsoft|oracle|google|apple|ibm|amazon|adobe|atlassian|apache) ", re.I)
+VENDORS = re.compile(r"^(?:microsoft|oracle|google|apple|ibm|amazon|adobe|atlassian|apache) ", re.IGNORECASE)
 
 
 def base_title(title: str) -> str:
@@ -140,7 +140,7 @@ def match_sources(cards: list[dict], sources: list[dict]) -> list[dict]:
     names = " | ".join(c["title"] for c in cards) + " | " + " | ".join(
         a for c in cards for a in c["metadata"].get("alt_labels", []))
     return [s for s in sources
-            if any(re.search(rf"(?<!\w){re.escape(t)}(?!\w)", names, re.I) for t in s.get("skills", []))]
+            if any(re.search(rf"(?<!\w){re.escape(t)}(?!\w)", names, re.IGNORECASE) for t in s.get("skills", []))]
 
 
 def prep_material(skill: str, occupation: str | None = None, related: int = 5) -> dict:

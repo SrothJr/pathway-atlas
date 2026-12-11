@@ -17,12 +17,12 @@ ONET = Path("data/raw/onet/db_31_0_text")
 def esco_edges():
     skills = {p.stem: json.loads(p.read_text()) for p in ESCO.glob("*.json")}
     kinds = {"hasEssentialSkill": [], "hasOptionalSkill": [], "broaderSkill": []}
-    for sid, s in skills.items():
+    for s in skills.values():
         name = s["preferredLabel"]["en"]
-        for kind in kinds:
+        for kind, edges in kinds.items():
             for link in s["_links"].get(kind, []):
                 target = link["uri"].rsplit("/", 1)[-1]
-                kinds[kind].append((name, link["title"], target in skills))
+                edges.append((name, link["title"], target in skills))
     print(f"ESCO slice: {len(skills)} skills")
     for kind, edges in kinds.items():
         inside = sum(1 for e in edges if e[2])

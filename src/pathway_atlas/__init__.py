@@ -184,7 +184,7 @@ def _main() -> None:
         print(f"\n[{len(r['steps'])} tool calls, {r['turns']} model turns, stopped: {r['stopped']}; "
               f"{c['cited']} urls cited, {len(c['unknown_urls'])} not from tools: {c['unknown_urls']}"
               f"{'; RED sources named: ' + ', '.join(r['red_names']) if r['red_names'] else ''}"
-              f"{'; RED lines removed: %d' % len(r['red_removed']) if r['red_removed'] else ''}]")
+              f"{'; RED lines removed: ' + str(len(r['red_removed'])) if r['red_removed'] else ''}]")
         errors = sum(s["is_error"] for s in r["steps"])
         if errors:
             print(f"[{errors} tool call(s) failed; details in data/cache/logs/mcp-server.log. The answer may be "
@@ -218,7 +218,7 @@ def _main() -> None:
         print(r["answer"])
         print(f"\n[{len(r['steps'])} tool calls; targets: {', '.join(r['targets'])}; practice for: "
               f"{', '.join(r['gap_skills']) or 'none'}"
-              f"{'; guard removed %d line(s)' % len(r['removed']) if r['removed'] else ''}]")
+              f"{'; guard removed ' + str(len(r['removed'])) + ' line(s)' if r['removed'] else ''}]")
         return
 
     if args.command == "build-graph":

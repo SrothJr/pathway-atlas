@@ -15,7 +15,7 @@ import csv
 import json
 import sqlite3
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
@@ -128,7 +128,7 @@ def build(cards_path: Path, raw_dir: Path, out: Path = GRAPH_DB,
         except sqlite3.IntegrityError as e:
             raise GraphError(f"bad or duplicate edge: {e}") from e
         db.executemany("INSERT INTO meta VALUES (?, ?)", [
-            ("built_at", datetime.now(timezone.utc).isoformat(timespec="seconds")),
+            ("built_at", datetime.now(UTC).isoformat(timespec="seconds")),
             ("cards", str(cards_path))])
         db.commit()
     except BaseException:

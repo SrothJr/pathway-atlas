@@ -37,6 +37,6 @@ def run(llms: list[str], cards_path: Path, gold_path: Path, rerank_n: int = 0) -
                 f.write(json.dumps({"q": g["q"], "answer": res["answer"], "used": [u["title"] for u in res["used"]],
                                     "check": c, "generate_s": res["generate_s"]}) + "\n")
         n = len(rows)
-        avg = lambda k: sum(r[k] for r in rows) / n
+        avg = lambda k, rows=rows, n=n: sum(r[k] for r in rows) / n
         print(f"{llm:16} {avg('has'):6.2f} {avg('invalid'):8.2f} {avg('uncited'):8.2f} {avg('src_gold'):9.2f} "
               f"{avg('cites_gold'):11.2f} {avg('gen_s'):6.1f}", flush=True)

@@ -20,7 +20,15 @@ import asyncio
 import json
 import time
 
-from pathway_atlas.agent import DEFAULT_MODEL, URL, _chat, _connect, _log, red_lines, strip_red_lines
+from pathway_atlas.agent import (
+    DEFAULT_MODEL,
+    URL,
+    _chat,
+    _connect,
+    _log,
+    red_lines,
+    strip_red_lines,
+)
 from pathway_atlas.jobs import pick
 from pathway_atlas.prereq import cards_by_id
 

@@ -133,7 +133,7 @@ def _slug(text: str) -> str:
 
 def onet_cards(raw_dir: Path, extra_path: Path = ONET_EXTRA_TOOLS) -> list[Card]:
     d = raw_dir / "onet" / "db_31_0_text"
-    in_slice = lambda row: row["O*NET-SOC Code"].startswith(ONET_SLICE)  # noqa: E731
+    in_slice = lambda row: row["O*NET-SOC Code"].startswith(ONET_SLICE)
     occs = [r for r in _read_tsv(d / "Occupation Data.txt") if in_slice(r)]
     tasks, titles, zones = defaultdict(list), defaultdict(list), {}
     for r in _read_tsv(d / "Task Statements.txt"):

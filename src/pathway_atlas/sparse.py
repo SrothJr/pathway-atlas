@@ -17,8 +17,7 @@ K1, B = 1.2, 0.75
 # Keeps tech tokens intact: "c++", "c#", "pl/sql" -> "pl", "sql"; "node.js" -> "node", "js".
 TOKEN_RE = re.compile(r"[a-z0-9]+[+#]*")
 STOPWORDS = frozenset(
-    "a an and are as at be by can do does for from has have how i in is it its of on or our the this to we what "
-    "which who with you your must will should may also".split()
+    ["a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "has", "have", "how", "i", "in", "is", "it", "its", "of", "on", "or", "our", "the", "this", "to", "we", "what", "which", "who", "with", "you", "your", "must", "will", "should", "may", "also"]
 )
 
 

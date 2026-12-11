@@ -14,7 +14,12 @@ from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
-from pathway_atlas.graph import connect, missing_prerequisites, order_plan, stepping_stones_into
+from pathway_atlas.graph import (
+    connect,
+    missing_prerequisites,
+    order_plan,
+    stepping_stones_into,
+)
 from pathway_atlas.prep import link_occupation, link_skill
 
 CARDS = Path("data/processed/cards.jsonl")

@@ -23,7 +23,7 @@ MODEL = "bge-m3"
 # capital/Bangla letter, so "B.Sc. in CSE", Node.js and .NET survive), Bangla danda, ';'.
 # Level 2 = pieces inside a unit: ',' (not "60,000"), ':' and brackets. Never "and" or "/": "hardware and software
 # troubleshooting" and "CI/CD" stay whole.
-UNITS = re.compile(r"\n|^\s*(?:[-*•▪●]|\d+[.)])\s+|\.(?=\s+[A-Zঀ-৿]|\s*$)|[।;]", re.M)
+UNITS = re.compile(r"\n|^\s*(?:[-*•▪●]|\d+[.)])\s+|\.(?=\s+[A-Zঀ-৿]|\s*$)|[।;]", re.MULTILINE)
 PIECES = re.compile(r",(?!\d)|[:()\[\]]")
 
 LEAD_INS = re.compile(
@@ -31,10 +31,10 @@ LEAD_INS = re.compile(
     r"must (?:have|know)|should (?:have|know)|good|strong|solid|excellent|hands-on|basic|working|"
     r"(?:experience|knowledge|familiarity|proficiency|expertise|skilled) (?:with|in|of)|proficient (?:with|in)|"
     r"ability to|able to|and|or)\b[\s:-]*",
-    re.I,
+    re.IGNORECASE,
 )
 TRAILERS = re.compile(r"\s*\b(?:is a plus|preferred|required|is required|wanted|(?:is )?a must|mandatory|"
-                      r"(?:is an|will be an) (?:added )?advantage)\s*$", re.I)
+                      r"(?:is an|will be an) (?:added )?advantage)\s*$", re.IGNORECASE)
 
 # About the candidate or the job ad, not a skill to learn. Shown back as set_aside. Inside a unit, everything
 # after a set-aside piece is set aside too ("Graduate in CSE, Statistics or a related subject").
@@ -45,19 +45,19 @@ NON_SKILL = re.compile(
     r"\d+\+?\s*(?:years?|yrs?)|fresh(?:er|ers)?|may apply|apply|salary|negotiable|location|deadline|"
     r"age\b|full[- ]time|part[- ]time|remote|on-?site|benefits?|bonus|joining|working hours|"
     r"(?:mid|entry|senior|junior)[- ]level)\b|স্নাতক|বছর|অভিজ্ঞতা|বেতন|আলোচনা সাপেক্ষে|প্রতিষ্ঠান",
-    re.I,
+    re.IGNORECASE,
 )
 JOB_WORDS = re.compile(
     r"\b(?:engineer|developer|programmer|analyst|officer|administrator|admin|manager|specialist|technician|"
     r"designer|architect|intern|executive|tester|consultant|scientist|lead|support)s?\b",
-    re.I,
+    re.IGNORECASE,
 )
 # Section headers: dropped, not searched, not set aside.
 HEADER = re.compile(
     r"^(?:(?:job|key|additional|educational|experience) )?(?:responsibilities|requirements?|qualifications?|"
     r"description|context)$|^(?:skills|about the role|what you will do|what we are looking for|we offer|"
     r"employment status)$|^(?:দায়িত্বসমূহ|যোগ্যতা|পদের নাম)$",
-    re.I,
+    re.IGNORECASE,
 )
 
 

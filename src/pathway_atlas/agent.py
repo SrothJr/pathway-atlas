@@ -49,7 +49,7 @@ Rules:
 
 
 # Lines like "- React", "* SQL", "• Git", "1. Docker": requirement lines of a pasted posting.
-REQ_LINE = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+\S", re.M)
+REQ_LINE = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+\S", re.MULTILINE)
 
 POSTING_NOTE = """
 This message contains a pasted job posting. Call analyze_job_requirements with the posting text first (not
@@ -98,7 +98,7 @@ async def _connect():
     """Start our MCP server and connect. Its stderr (tracebacks when Ollama/Qdrant fail) goes to SERVER_LOG, not
     the user's terminal; the trace line shows ERROR and the CLI points here. Overwritten per run; holds no user text."""
     SERVER_LOG.parent.mkdir(parents=True, exist_ok=True)
-    with SERVER_LOG.open("w") as errlog:
+    with SERVER_LOG.open("w") as errlog:  # noqa: ASYNC230 - opened once at startup, before any concurrent work
         async with Client(stdio_client(_server(), errlog=errlog)) as client:
             yield client
 
@@ -206,7 +206,7 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
                 try:
                     res = await client.call_tool(name, args)
                     text, is_error = (res.content[0].text if res.content else ""), bool(res.is_error)
-                except Exception as exc:  # unknown tool name, transport error: tell the model, keep going
+                except Exception as exc:  # noqa: BLE001 - unknown tool name, transport error: tell the model, keep going
                     text, is_error = f"tool call failed: {exc}", True
                 if len(text) > MAX_TOOL_CHARS:
                     text = text[:MAX_TOOL_CHARS] + f"\n[cut: result was {len(text)} characters]"

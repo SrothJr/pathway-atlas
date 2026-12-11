@@ -1,5 +1,9 @@
 """Smoke test: score 5 synthetic passages for 2 questions with qwen3-reranker-0.6b in Ollama (stdlib only)."""
-import json, math, time, urllib.request
+import json
+import math
+import time
+import urllib.request
+
 MODEL = "qwen3-reranker-0.6b"
 PREFIX = ('<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct '
           'provided. Note that the answer can only be "yes" or "no".<|im_end|>\n<|im_start|>user\n')

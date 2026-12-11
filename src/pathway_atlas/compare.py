@@ -18,13 +18,13 @@ JOB_ZONES = {
     2: ("Job Zone 1-2: Very Little to Some Preparation Needed",
         "Usually requires a high school diploma or GED, though some occupations may not."),
     3: ("Job Zone Three: Medium Preparation Needed",
-        "Most occupations in this zone require training in vocational schools, related on-the-job experience, "
-        "or an associate's degree."),
+        ("Most occupations in this zone require training in vocational schools, related on-the-job experience, "
+         "or an associate's degree.")),
     4: ("Job Zone Four: Considerable Preparation Needed",
         "Most of these occupations require a four-year bachelor's degree, but some do not."),
     5: ("Job Zone Five: Extensive Preparation Needed",
-        "Most of these occupations require graduate school. For example, they may require a master's degree, "
-        "and some require a Ph.D., M.D., or J.D. (law degree)."),
+        ("Most of these occupations require graduate school. For example, they may require a master's degree, "
+         "and some require a Ph.D., M.D., or J.D. (law degree).")),
 }
 JOB_ZONES[1] = JOB_ZONES[2]  # O*NET 31.0 describes zones 1 and 2 together
 

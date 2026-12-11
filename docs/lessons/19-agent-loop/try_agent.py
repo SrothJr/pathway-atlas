@@ -11,8 +11,8 @@ from pathway_atlas.agent import run
 
 QUESTIONS = [  # SYNTHETIC, written for this lesson
     "I know Python and HTML. I want to become a Django web developer. What should I learn, in what order?",
-    "Junior Backend Developer (Java)\nRequirements:\n- Java, Spring Boot\n- SQL, PostgreSQL\n- Git\n- Docker is a "
-    "plus\nMy skills: Java, Git, HTML. What am I missing and how should I prepare?",
+    ("Junior Backend Developer (Java)\nRequirements:\n- Java, Spring Boot\n- SQL, PostgreSQL\n- Git\n- Docker is a "
+     "plus\nMy skills: Java, Git, HTML. What am I missing and how should I prepare?"),
     "Am I ready to learn Kubernetes? I know Linux and Python.",
     "Compare data analyst and database administrator for someone who knows Excel and SQL.",
     "What is the average salary of a software engineer in Dhaka?",

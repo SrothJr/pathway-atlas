@@ -75,21 +75,21 @@ def _one(e: BaseException) -> str | None:
 def _is_ollama(e: httpx.HTTPError) -> bool:
     try:  # httpx raises if no request is attached
         return str(e.request.url).startswith(ollama_url())
-    except Exception:  # no request attached
+    except Exception:  # noqa: BLE001 - no request attached
         return False
 
 
 def _model_of(request) -> str | None:
     try:
         return json.loads(request.content).get("model")
-    except Exception:
+    except Exception:  # noqa: BLE001 - best effort: only improves an error message
         return None
 
 
 def _ollama_error(response) -> str:
     try:
         return response.json().get("error", "")
-    except Exception:
+    except Exception:  # noqa: BLE001 - best effort: only improves an error message
         return ""
 
 

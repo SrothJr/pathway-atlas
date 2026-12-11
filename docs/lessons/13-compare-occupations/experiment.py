@@ -1,9 +1,10 @@
 """Lesson 13 throwaway: how much of a job's requirement list can a CV skill list cover by exact card match?"""
 
+from pathlib import Path
+
 from pathway_atlas.eval.retrieval import load_cards
 from pathway_atlas.prep import link_occupation, link_skill
 from pathway_atlas.store import search
-from pathlib import Path
 
 cards = load_cards(Path("data/processed/cards.jsonl"))
 esco_skill_by_title = {c["title"]: c["id"] for c in cards if c["source_id"] == "esco" and c["kind"] == "skill"}
