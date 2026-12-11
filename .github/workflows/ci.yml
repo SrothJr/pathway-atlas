@@ -1,0 +1,25 @@
+# Runs on every push and pull request: lint + unit tests.
+# Needs no Ollama, Qdrant or downloaded data (the unit tests use synthetic inputs only).
+# Model-dependent evals (eval-agent, eval-retrieval) run locally; see docs/eval-report.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install (exact versions from uv.lock)
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Unit tests
+        run: uv run pytest -q

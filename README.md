@@ -1,5 +1,9 @@
 # Pathway Atlas
 
+[![CI](https://github.com/SrothJr/pathway-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/SrothJr/pathway-atlas/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Evidence-grounded career and learning-path help for software/ICT jobs: retrieval-augmented generation (RAG),
 hybrid search, an MCP server, and a local agent. Local-first: everything runs on your machine.
 
@@ -14,7 +18,51 @@ skill-targeted practice for that role, all running privately on your machine.
 - **Reusable:** an MCP server exposes 6 tools to any MCP client (Claude Code, Claude Desktop, your own agent).
   The tools need no LLM; the reasoning happens in the client.
 
-**Status:** early development, English only. See [PLAN.md](PLAN.md) and [docs/STATUS.md](docs/STATUS.md).
+**Status:** working end to end (search, MCP server, agent, job-prep and mock-interview modes), English only.
+Evaluated on synthetic gold sets: [docs/eval-report.md](docs/eval-report.md). Roadmap below.
+
+## How it works
+
+```mermaid
+flowchart LR
+    U["You: question or pasted job posting"] --> A
+    subgraph local["Your machine"]
+        A["Agent (ReAct loop)<br/>qwen3 via Ollama"] -- "MCP (stdio / HTTP)" --> M["MCP server<br/>6 tools, no LLM"]
+        C["Any MCP client<br/>(Claude Code, Claude Desktop...)"] -- MCP --> M
+        M --> S["Hybrid search<br/>Qdrant dense + sparse, RRF"]
+        M --> G["Prerequisite graph<br/>SQLite"]
+        M --> P["Practice sources<br/>license-checked links"]
+        A --> V["Citation check in code<br/>+ repair turn"]
+    end
+    V --> R["Cited answer"]
+    subgraph build["Build once"]
+        E["ESCO API + O*NET"] --> K["970 skill / tool / job cards"]
+        K -- "bge-m3 embeddings" --> S
+        H["Reviewed edges: ESCO, O*NET,<br/>hand-written"] --> G
+    end
+```
+
+- **Retrieval:** each card is indexed twice, as a dense `bge-m3` embedding (meaning) and a sparse keyword vector
+  (exact names like "PostgreSQL"). The two rankings are fused with weighted Reciprocal Rank Fusion (RRF).
+- **Tools, not answers:** the MCP server only retrieves and structures data (gap analysis, prerequisite order,
+  stepping-stone jobs, practice links), so it needs no LLM and any MCP client can use it.
+- **Grounding in code:** the agent's answer is checked for URLs that came from no tool result and for sources on a
+  "do not recommend" list. A failed check triggers one repair turn. Lines that still name a listed source are then
+  removed in code, and any URL still not from a tool is reported in the result line.
+- **Workflows where an agent is not needed:** `prep` and `interview` run fixed steps. The model only writes practice
+  questions and feedback, labeled AI-generated.
+
+## Results
+
+| what | set | score |
+|---|---|---|
+| Retrieval, hybrid search | 33 held-out questions | hit@1 0.70, hit@5 0.94, MRR 0.81 (dense alone 0.67 / 0.94 / 0.79) |
+| Agent behavior checks (tools, citations, no invented URLs, declines) | 10 held-out / 16 dev cases | 10/10 and 16/16, 3 of 3 runs |
+| Job-prep skill extraction (no LLM) | 8 postings | 8/8, 27/27 skills, 0 wrong picks |
+
+The report covers the method, what did not work (plain RRF, the LLM reranker, posting splitting) and the limits:
+small synthetic sets, and checks that test behavior rather than faithfulness.
+[docs/eval-report.md](docs/eval-report.md)
 
 ---
 
@@ -38,17 +86,17 @@ ollama pull qwen3.6:35b   # agent model, 24 GB (needs a large GPU or lots of RAM
 ```
 
 No big GPU? Any Ollama model with tool calling works via `--llm`, for example `qwen2.5:7b` (4.7 GB). It is much
-weaker here: 4/10 on our agent dev set against 9/10 for `qwen3.6:35b`, mostly because it forgets to cite.
+weaker here: 4/10 against 9/10 for `qwen3.6:35b` on an early 10-case version of our agent dev set, mostly because it forgets to cite.
 
 ### 2. Get the code and build the data (once)
 
 ```bash
-git clone <this repo> pathway-atlas && cd pathway-atlas
+git clone https://github.com/SrothJr/pathway-atlas.git && cd pathway-atlas
 uv sync                                   # create .venv and install dependencies
 uv run pathway-atlas fetch onet           # O*NET database from the publisher (~1 min)
 uv run pathway-atlas fetch esco           # ESCO ICT slice from the official API (~11 min, polite pauses;
                                           #   if interrupted, run again: it resumes)
-uv run pathway-atlas build-cards          # -> data/processed/cards.jsonl (957 cards)
+uv run pathway-atlas build-cards          # -> data/processed/cards.jsonl (970 cards)
 uv run pathway-atlas build-graph          # -> data/processed/graph.sqlite (prerequisite graph)
 docker compose up -d                      # start Qdrant on localhost:6333
 uv run pathway-atlas index                # embed the cards with bge-m3 and load them into Qdrant
@@ -185,7 +233,7 @@ uv run python docs/lessons/21-reproducible-cards/try_shuffle.py   # cards must n
 ```
 
 Evaluation rules (dev vs held-out test): [docs/knowledge/evaluation-protocol.md](docs/knowledge/evaluation-protocol.md).
-Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-26).
+Each build step is explained, with small experiments, in [docs/lessons/](docs/lessons/) (Lessons 1-32).
 Current state and next steps: [docs/STATUS.md](docs/STATUS.md).
 
 - Agent eval answers go to `data/cache/agent_eval/<name>.jsonl` (gitignored). Each row has `checks`, `tools`,
@@ -194,6 +242,14 @@ Current state and next steps: [docs/STATUS.md](docs/STATUS.md).
   docs/research/*-survey.md). No rebuild needed; `get_prep_material` reads it on every call.
 - Changing a tool docstring or the agent prompt is an agent change: measure it with `eval-agent --repeat 3`.
 Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Roadmap
+
+- Faithfulness grading: an LLM judge plus human spot checks (does each cited source support the sentence?).
+- A fresh held-out agent test set; fix the retrieval hit@1 regression on the dev set.
+- Tracing (Langfuse/Phoenix) and latency profiling; a LangGraph version of the agent for comparison.
+- Specific source links instead of generic ones (per-tool O*NET pages, official docs for hand-written cards).
+- Hosted read-only MCP server; a small demo UI; Bangla as an optional layer.
 
 ## Data and attribution
 
