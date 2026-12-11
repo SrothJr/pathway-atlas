@@ -14,7 +14,9 @@ Done:
 Found: retrieval hit@1 on v1 dropped since Lesson 8 (hybrid 0.79 -> 0.70, kind filter 0.94 -> 0.85) as the map
   grew; hit@5 still 0.94. Investigate on dev (v0), not v1.
 Next:
-- Owner: make the repo public (gh repo edit --visibility public) and push; check the CI badge goes green.
+- DONE same session: pushed and made public (gh 2.46 lacks the confirm flag: used `gh api -X PATCH repos/SrothJr/pathway-atlas -f visibility=public`).
+  First CI run failed (pytest collected tools/reranker/smoke_test.py, needs Ollama); testpaths = tests -> green.
+  Undo: same API call with visibility=private.
 - Owner: record a ~60 s terminal demo (prep on a synthetic posting) and add it to the README.
 - Interview prep: Lesson 15-32 check questions. Then: fresh agent test set; retrieval regression on dev.
 Open decisions: none new.
