@@ -1,5 +1,31 @@
 # Status log (newest first)
 
+## Session 19 (2026-12-11): retrieval regression fixed, fresh held-out agent set, 31 unit tests, baseline reset
+Owner: does interview prep on their own time; asked for the next tasks in parallel (3 subagents) and delegated the
+decisions ("your judgement").
+Done:
+- Unit tests 10 -> 31 (tests/test_prep_facts.py, test_web_plan.py, test_guards.py; synthetic, offline, CI green).
+  Found + fixed: O*NET facts said "1 occupations" (prep._occupations).
+- Retrieval regression: cause = hand-written cards' "It goes with: ..." names other cards (FastAPI beat RESTful
+  API). store.index_text leaves it out of the index only. Dev v0 hybrid hit@1 0.75 -> 0.78; live index rebuilt;
+  v1 measured once: hybrid 0.70 -> 0.76 (MRR 0.84), kind filter 0.85 -> 0.91, dense 0.67 -> 0.70, hit@5 0.94.
+- eval/agent_gold_test_v2.yaml: 10 synthetic held-out cases, written + committed before any run.
+- Agent (repeat 3, CUDA): v2 8/10 (v05 Bash exercises: no get_prep_material; v07 "best free Tableau site": no
+  tool), old test 9/10 (t02 no citation/label), dev 15/16 (d02 first draft names sites from memory).
+  A/B: Session 17 code + old-style index on today's server gives the same 15/9 -> not caused by today's changes;
+  the old 16/10 depended on the Ollama server session (restart 17:47, identical settings). Baseline reset.
+- eval-report, README results/roadmap, evaluation-protocol baseline, DECISIONS updated.
+Not changed: dev gold label "Android app development" (Android Studio now ranks 1st; label left as Google Android).
+Next (backlog, in order; one per session):
+1. Agent: practice/link requests without a tool call (v2 v05/v07 pattern; d02 sites from memory). Fix on DEV only
+   (write 2-3 new dev cases of that kind first), then measure v2 once.
+2. Specific citations: per-tool O*NET urls; doc urls for hand-written cards via get_prep_material.
+3. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+4. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
+5. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer.
+Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
+Open decisions: none.
+
 ## Session 18 (2026-12-11): CV-ready showcase: public repo, CI, eval report, web UI, demo video
 Why: owner wants the project on their CV for AI job applications. Repo is PUBLIC now: github.com/SrothJr/pathway-atlas.
 Done:
@@ -23,8 +49,8 @@ Found: retrieval hit@1 on v1 fell since Lesson 8 (hybrid 0.79 -> 0.70, kind filt
 Rule from now on: the repo is public. After any change that moves a number, update docs/eval-report.md and the
   README results table in the same session; re-check CI is green after pushing.
 Next (backlog, in order; one per session):
-1. Interview prep for the owner: Lesson 15-32 check questions (RRF, kind filter, citation check, MCP without LLM,
-   dev/test protocol, model state). Highest value for job applications.
+1. ~~Interview prep~~: owner does this on their own time (2026-12-11); off the Claude backlog. Questions: Lesson
+   15-32 check questions (RRF, kind filter, citation check, MCP without LLM, dev/test protocol, model state).
 2. Retrieval regression (Phase 6): reproduce hit@1 drop on dev v0, read misses (near-duplicate cards?), fix on
    dev only, then measure v1 once.
 3. Fresh held-out agent test set (v2, ~10 cases, written before any run); current test set has been seen often.

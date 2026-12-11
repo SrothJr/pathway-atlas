@@ -45,7 +45,10 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
   d15), test 8 (always fail t03 cited, t08 no_red). Results before Lesson 28 (warm loads) may mix in load noise:
   the docstring sensitivity below and the L25/L26 rejections were measured that way.
   **Baseline since end of Session 17 (0.40.21, CUDA, 970 cards / 46 hand-written edges, fresh loads, --repeat 3):**
-  dev 16, test 10 (no failures). Compare new agent changes against this one.
+  dev 16, test 10 (no failures). SUPERSEDED, see below.
+  **Baseline since Session 19 (same setup, Ollama server restarted 2026-12-11 17:47):** dev 15 (d02), old test 9
+  (t02), held-out v2 8 (v05, v07). Session 17 code + index re-run on this server also gave 15/9: a server restart
+  alone can move one case. Compare agent changes within one server session, A and B back to back.
   "naming unsourced sites" (Lesson 32): with the repair turn dev 3/48 (all d15 "tools do not cover ... YouTube",
   a false alarm), test 0. Read `first_draft.unsourced_names` for what the model wrote before repair.
 - **GPU backend (Lesson 30):** baselines are on CUDA. After a crash Ollama silently fell back to Vulkan (dev 11-12,

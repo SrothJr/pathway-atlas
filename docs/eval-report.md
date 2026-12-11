@@ -13,24 +13,28 @@ Held-out set `eval/gold_v1.yaml`: 33 questions (skills, occupations, job posting
 
 | search mode | hit@1 | hit@5 | recall@10 | MRR |
 |---|---|---|---|---|
-| sparse only (keyword, BM25-style) | 0.39 | 0.79 | 0.60 | 0.58 |
-| dense only (`bge-m3` embeddings) | 0.67 | 0.94 | 0.77 | 0.79 |
-| **hybrid** (dense + sparse, weighted RRF) | **0.70** | **0.94** | **0.79** | **0.81** |
-| hybrid + kind filter (upper bound: answer kind known) | 0.85 | 0.97 | 0.84 | 0.90 |
+| sparse only (keyword, BM25-style) | 0.48 | 0.79 | 0.61 | 0.62 |
+| dense only (`bge-m3` embeddings) | 0.70 | 0.94 | 0.77 | 0.81 |
+| **hybrid** (dense + sparse, weighted RRF) | **0.76** | **0.94** | **0.80** | **0.84** |
+| hybrid + kind filter (upper bound: answer kind known) | 0.91 | 0.97 | 0.85 | 0.93 |
 
 - **hit@1** = right card ranked first; **MRR** = mean of 1/rank of the first right card; **recall@10** = share of
   all right cards in the top 10 (matters for postings, which need several skills).
 - The MCP tools apply the kind filter by purpose (e.g. `check_prerequisites` searches skills only), so real tool
   calls sit between the hybrid and kind-filter rows. Search takes about 14 ms per question.
-- **Regression to look into:** when first measured (Lesson 8, before the map grew to 970 cards) the same set
-  gave hybrid hit@1 0.79 and kind filter 0.94. More cards mean more near-duplicates competing for rank 1.
-  hit@5 stayed high (0.94), so the right card is usually close. Re-tuning has to happen on the dev set, not here.
+- **Regression found and partly fixed (Session 19):** when first measured (Lesson 8, before the map grew to 970
+  cards) this set gave hybrid hit@1 0.79 and kind filter 0.94; on 970 cards it fell to 0.70 / 0.85. Diagnosed on
+  the dev set only: the new hand-written cards end with "It goes with: Python, REST APIs, ...", names of *other*
+  cards, so FastAPI outranked "RESTful API" for "Build and consume REST APIs". That sentence is now left out of the
+  indexed text (the card text the agent reads is unchanged). Dev v0 hybrid hit@1 0.75 → 0.78; held-out v1 was then
+  measured once: hybrid 0.70 → 0.76, kind filter 0.85 → 0.91, hit@5 unchanged.
 - Reproduce: `uv run pathway-atlas eval-retrieval --gold eval/gold_v1.yaml -m bge-m3 --backend qdrant --mode hybrid`
 
 ## 2. Agent: does it use the tools and stay grounded?
 
-Gold sets `eval/agent_gold_dev.yaml` (16 cases) and `eval/agent_gold_test.yaml` (10 cases, held out): career
-questions and pasted postings, plus out-of-scope questions it must decline (e.g. salary in Dhaka).
+Gold sets `eval/agent_gold_dev.yaml` (16 cases), `eval/agent_gold_test.yaml` (10 cases, the old held-out set,
+seen many times) and `eval/agent_gold_test_v2.yaml` (10 new held-out cases written before any run, Session 19):
+career questions and pasted postings, plus out-of-scope questions it must decline (e.g. a work visa question).
 Each case is checked in code (no LLM judge):
 
 | check | passes when |
@@ -44,12 +48,23 @@ Each case is checked in code (no LLM judge):
 | `decline` | out-of-scope questions are declined instead of answered from memory |
 | `finished` | the loop ended with an answer (no step limit, no crash) |
 
-**Result:** dev **16/16**, test **10/10**, the same in each of 3 runs (`--repeat 3`). Each run first unloads the
-model, because answers turned out to depend on the loaded model's state (Lesson 28). Median time 4 s per question,
-slowest 17.5 s.
+**Result (Session 19, `--repeat 3`, the same in each of 3 runs):** new held-out v2 **8/10**, old test **9/10**,
+dev **15/16**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
+(Lesson 28). Mean time 4-5 s per question.
+
+| set | cases | always fail |
+|---|---|---|
+| test v2 (fresh, held out) | 8/10 | v05 (asks for Bash exercises; never calls `get_prep_material`, no citation), v07 ("best free site for Tableau"; no tool call, no citation) |
+| test (old) | 9/10 | t02 (no citation, no AI-generated label) |
+| dev | 15/16 | d02 (names sites from memory in the first draft; repaired in code, but counted as a failure) |
+
+The previous numbers (dev 16/16, test 10/10, Session 17) did not survive an Ollama server restart. The same code
+and index from Session 17, re-run today, also give dev 15 and test 9 with the same two failures. Same Ollama
+version, model digest, CUDA driver and server settings. So the agent's score depends on the server process as
+well as on the code: a 1-case change between server sessions is within noise.
 
 How the score got here (same test set throughout): 7/10 with an early prompt → 8/10 after prompt v3 and a code
-guard (Lesson 20) → 10/10 after filling gaps in the skill map and adding a repair turn.
+guard (Lesson 20) → 10/10 (Session 17) after filling gaps in the skill map and adding a repair turn.
 
 ## 3. Job-prep workflow
 
@@ -69,7 +84,11 @@ picks, 2/2 unmatched lines reported.** This needs no LLM.
 - **Prompting alone did not stop the model naming sites from memory** (Lesson 25). The fix was checking in code,
   plus a repair turn that rewrites the draft.
 - **Hidden infrastructure drift:** after a crash Ollama fell back from CUDA to Vulkan without any error. Dev
-  dropped from 15 to 11 with no code change (Lesson 30). Now checked before every eval.
+  dropped from 15 to 11 with no code change (Lesson 30). Now checked before every eval. Even on CUDA with identical
+  settings, a server restart moved dev 16 → 15 and test 10 → 9 on unchanged code (Session 19, A/B on old code).
+- **Removing every relation line from all cards** (not only hand-written "It goes with") hurt dense retrieval
+  (dev hit@1 0.78 → 0.75). **Folding plurals** (apis → api) in keyword search helped hybrid by one question but
+  hurt sparse on occupation questions. Both rejected.
 
 ## 5. Limits: read these numbers carefully
 
@@ -77,10 +96,10 @@ picks, 2/2 unmatched lines reported.** This needs no LLM.
 - **The checks are behavioral, not quality.** They test tools, citations, invented URLs and declines. They do not
   test whether each sentence is supported by the cited source (faithfulness), or whether the advice is good.
   That needs an LLM judge or human grading (planned, Phase 6).
-- **The safety net does real work.** In dev, the repair turn rewrote 24 of 48 first drafts; in test, 6 of 30. The
+- **The safety net does real work.** In dev, the repair turn rewrote 21 of 48 first drafts; in test v2, 7 of 30. The
   model alone is weaker than the final scores. Drafts are logged (`first_draft`) and measured separately.
-- **Test-set reuse.** The test set has been measured many times across sessions. We never tuned on its score,
-  but repeatedly reading its failures leaks some information. A fresh held-out set is the next step.
+- **Test-set reuse.** The old test set has been measured many times across sessions. It is kept for comparison;
+  `agent_gold_test_v2.yaml` is the held-out set now. Its failures (v05, v07) are fixed on dev cases only.
 - **Some citations are generic** (for example the O*NET database page). They pass `cited`, but a reader cannot
   check the specific claim from them.
 - One model, one machine. A small model (`qwen2.5:7b`) scored much lower, mostly because it does not cite.

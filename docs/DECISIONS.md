@@ -230,3 +230,12 @@
   (already installed via the MCP SDK, now declared) + one static HTML page with plain JS, no build step, no CDN,
   127.0.0.1 only. Two requests: /api/plan (tools only, ~1.5 s) then /api/practice (the one model call, ~6 s).
   Model Markdown is HTML-escaped before rendering. Rejected for now: Streamlit/Gradio (heavy deps, less control).
+- 2026-12-11 Retrieval: hand-written cards' "It goes with: ..." sentence is left out of the indexed text
+  (store.index_text; dense + BM25), kept in the card text the agent reads. It named other cards and pulled
+  neighbour queries (FastAPI over RESTful API). Dev v0 hybrid hit@1 0.75 -> 0.78; v1 measured once 0.70 -> 0.76.
+  Rejected: dropping all relation lines (dense worse), plural folding in BM25 (sparse worse on occupations).
+  Dev gold label for "Android app development" left as Google Android only (Android Studio not added).
+- 2026-12-11 Agent held-out set is now eval/agent_gold_test_v2.yaml (10 synthetic cases, written before any run,
+  committed unchanged; owner delegated the review). The old test set stays for comparison only.
+- 2026-12-11 Agent baseline reset to dev 15, test 9, v2 8 (repeat 3). Old code + old index re-run on the restarted
+  Ollama server gave the same 15/9, so the earlier 16/10 depended on the server session, not on code.
