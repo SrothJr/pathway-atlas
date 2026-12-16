@@ -64,7 +64,8 @@ async def _run_all(cases: list[dict], model: str, run_no: int) -> list[dict]:
                      "seconds": round(time.perf_counter() - t, 1), "tools": [s["tool"] for s in r["steps"]],
                      "repaired": r["repaired"], "first_draft": r["first_draft"], "red_removed": r["red_removed"],
                      "unknown_urls": r["citations"]["unknown_urls"], "urls_removed": r.get("urls_removed", []),
-                     "unsourced_names": r["unsourced_names"], "answer": r["answer"]})
+                     "unsourced_names": r["unsourced_names"], "answer": r["answer"],
+                     "tool_texts": r["tool_texts"]})
         failed = [k for k, v in checks.items() if v is False]
         print(f"  {case['id']:4} {'PASS' if not failed else 'FAIL':4} {rows[-1]['seconds']:5.1f}s "
               f"tools={','.join(rows[-1]['tools']) or '-'}{'  failed: ' + ','.join(failed) if failed else ''}",

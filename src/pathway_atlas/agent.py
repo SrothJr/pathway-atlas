@@ -234,7 +234,8 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
     "repaired", "citations": {"cited", "unknown_urls"}, "red_names", "red_removed", "unsourced_names"} (checked after
     the repair turn; unsourced_names = KNOWN_SITES named but in no tool result, after repair;
     red_removed = lines the code deleted because they still named a RED source; urls_removed = urls the code
-    deleted because no tool returned them, even after the repair turn)."""
+    deleted because no tool returned them, even after the repair turn; tool_texts = the tool result texts the model
+    saw, after the MAX_TOOL_CHARS cut, one per step in the same order, kept so a judge can check the answer later)."""
     log = _log if verbose else (lambda _: None)
     trace, tool_texts, nudged = [], [], False
     async with _connect() as client:
@@ -330,4 +331,5 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
     return {"answer": answer, "steps": trace, "turns": turns, "stopped": stopped, "repaired": repaired,
             "citations": cites, "red_names": red_names(answer), "red_removed": red_removed,
             "urls_removed": urls_removed,
-            "first_draft": first_draft, "unsourced_names": unsourced_names(answer, tool_texts)}
+            "first_draft": first_draft, "unsourced_names": unsourced_names(answer, tool_texts),
+            "tool_texts": tool_texts}

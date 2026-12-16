@@ -70,6 +70,7 @@ Notes on reliability (why we must validate whatever we pick):
 **Smallest first step (one session):** our own judge, no new dependency.
 1. Return `tool_texts` from `agent.run()` and save it in each eval row (also lets the judge run later on cached
    rows without re-running the agent).
+   *Done in Session 26: `run()` returns `tool_texts` (after the cut, one per step) and each eval row saves it.*
 2. New module `src/pathway_atlas/eval/faithful.py`: one `json_chat` call with schema
    `{claims: [{text, cited_url, verdict: supported|unsupported|unclear, evidence}]}`. Prompt: split the answer
    into factual claims (skip greetings, the AI-generated label, generic study advice); for each, quote the
