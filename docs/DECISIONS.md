@@ -261,3 +261,6 @@
   are removed in code (agent.strip_unknown_urls; Markdown links keep their text, bracketed citations go) and
   reported as urls_removed. eval-agent counts them as no_unknown failures (same rule as RED lines), so the net
   protects users without moving any score. Citation ids ([S1] -> url in code) stay a possible later step.
+- 2026-12-16 Exercise requests with no tool call (v05): owner chose a draft check over more question keywords or a
+  prompt line. Rule (code, no LLM): no tool called + draft has a code block or 3+ numbered practice items ->
+  nudge to call get_prep_material. Plain numbered steps do not count. Reproduced on dev d21 first.

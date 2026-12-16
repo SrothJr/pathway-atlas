@@ -1,5 +1,26 @@
 # Status log (newest first)
 
+## Session 24 (2026-12-16): exercise requests without a tool call (v05, backlog item 1)
+Done:
+- Dev v0.6: d20-d22 (SQL, Git, JavaScript exercises; no "practice" word), committed before any run (74458c1).
+  Reproduced on d21 only (Git: tool, cited, label 0/3); d20, d22 called the tool on their own. Dev 20/22.
+- Owner chose the draft check. agent.looks_like_exercises (code block or 3+ "Task/Exercise/Question N" items);
+  prep_nudge sends EXERCISE_NUDGE when NO tool was called and the draft looks like exercises. 3 tests (44).
+- Measured (repeat 3, Ollama 0.40.22): dev 21/22 (d02), v2 10/10 (v05 fixed, answers never read), old test 9/10
+  (t03). eval-report, README, evaluation-protocol, PLAN, DECISIONS updated.
+Undo: revert the "Agent: exercise nudge" commit (5754e4c).
+Next (backlog, in order; one per session):
+1. d02 root cause (model builds urls by pattern): citation ids ([S1] -> url in code), if wanted.
+2. t03 (old test, no citation): write dev cases that reproduce it first (do not read t03's answers).
+3. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+4. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
+5. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer;
+   14 official-doc urls that block automated checks (list in Session 22).
+Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
+Note: v2 is now 10/10, so it no longer shows failures; a fresh held-out v3 will be needed before the next fix
+round that is measured on held-out (write it before tuning anything new).
+Open decisions: none.
+
 ## Session 23 (2026-12-16): owner review recorded; url safety net (d02)
 Done:
 - Owner reviewed the 146 official-doc entries: reviewed_by owner (39f84af, DECISIONS fix 2nd commit).

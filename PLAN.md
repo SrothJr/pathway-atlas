@@ -37,7 +37,7 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
    gold set 10 dev + 10 test, `eval-agent` scorer, prompt v3 + RED guard, test 7 -> 8/10): raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
    Done: job prep workflow (`prep`, web UI) and mock interview (`interview`); Sessions 20-23 (2026-12-16):
    draft-triggered prep nudge, per-tool O*NET citations, 146 official-doc sources (owner reviewed), url safety
-   net (dev 18/19, v2 9/10). Open: v05 "make me exercises" without a tool call, LangGraph version, study
+   net; Session 24: exercise nudge (dev 21/22, v2 10/10). Open: LangGraph version, study
    plans with cost/duration. Job prep mode: per gap skill, the agent generates practice questions / mock interview / answer feedback from
    get_prep_material (labeled AI-generated). Skill-targeted, not the employer's real exam.
    Before this phase: license survey of open interview/exam question sources (subagent) and BD exam syllabi

@@ -67,7 +67,7 @@ flowchart LR
 | what | set | score |
 |---|---|---|
 | Retrieval, hybrid search | 33 held-out questions | hit@1 0.76, hit@5 0.94, MRR 0.84 (dense alone 0.70 / 0.94 / 0.81) |
-| Agent behavior checks (tools, citations, no invented URLs, declines) | 10 fresh held-out / 19 dev cases | 9/10 and 18/19, 3 of 3 runs |
+| Agent behavior checks (tools, citations, no invented URLs, declines) | 10 fresh held-out / 22 dev cases | 10/10 and 21/22, 3 of 3 runs |
 | Job-prep skill extraction (no LLM) | 8 postings | 8/8, 27/27 skills, 0 wrong picks |
 
 The report covers the method, what did not work (plain RRF, the LLM reranker, posting splitting) and the limits:

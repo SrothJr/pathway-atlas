@@ -48,15 +48,15 @@ Each case is checked in code (no LLM judge):
 | `decline` | out-of-scope questions are declined instead of answered from memory |
 | `finished` | the loop ended with an answer (no step limit, no crash) |
 
-**Result (Session 22, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **9/10**, old
-test **9/10**, dev **18/19**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
+**Result (Session 24, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **10/10**, old
+test **9/10**, dev **21/22**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
 (Lesson 28). Mean time 4-5 s per question.
 
 | set | cases | always fail |
 |---|---|---|
-| test v2 (fresh, held out) | 9/10 | v05 (asks for Bash exercises; never calls `get_prep_material`, no citation) |
+| test v2 (fresh, held out) | 10/10 | none |
 | test (old) | 9/10 | t03 (no citation) |
-| dev | 18/19 | d02 (builds O*NET page urls by pattern, e.g. `?e=Git` from a real `?e=Oracle%20Java`; kept after repair) |
+| dev | 21/22 | d02 (builds O*NET page urls by pattern, e.g. `?e=Git` from a real `?e=Oracle%20Java`; kept after repair) |
 
 Session 22 change: 146 official-documentation links (one per O*NET tool card that had no source; each opened,
 HTTP 200; link only) are returned by `get_prep_material`, plus 2 twin pairs (Ansible, Jenkins CI). d16 (Session 21
@@ -69,6 +69,13 @@ removes it (a Markdown link keeps its text) and reports it in `urls_removed`, as
 never see an invented link. The eval still counts it as a `no_unknown` failure, so no score can move from this
 change: dev 18/19 again (d02, 3 urls removed in 3 runs); held-out not re-measured (pass/fail cannot change). d02
 run alone passed 3/3 with no repair; inside the full dev run it fails 3/3: model state between cases matters.
+
+Session 24 change (exercise nudge): v05 asked for Bash exercises with no "practise" word and no site name, so no
+nudge fired and the model wrote exercises from memory (no tool, no citation, no AI-generated label). Three new dev
+cases (v0.6, written and committed before any run: SQL, Git, JavaScript) reproduced it once: d21 (Git) 0/3. New
+rule in code: if NO tool was called and the draft has a code block or 3+ numbered practice items ("Task 1",
+"Exercise 2"), ask the model to call `get_prep_material` first. Dev 20/22 -> 21/22 (d21 3/3; no-tool decline cases
+still pass), then measured once: v2 9 -> 10 (v05 fixed; its answers were never read), old test 9 -> 9.
 
 Session 21 change: O*NET tool cards cite their own O*NET OnLine page instead of the database download page (see
 Limits). Same code; dev 19/19 -> 18/19 (d16: our tools have no learning source for Jenkins/Ansible/Terraform, so
