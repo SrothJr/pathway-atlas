@@ -252,7 +252,7 @@
   in ingest/cards.py, then build-cards + index.
 - 2026-12-16 Official docs as practice sources: every O*NET tool card with no other source gets its vendor's or
   project's own docs page in data/prep_sources.yaml (146 entries; kind docs, verdict YELLOW = link only, vendor
-  terms not reviewed, reviewed_by claude-draft). Rule-based selection, not by eval case. Not added: 21 generic
+  terms not reviewed; owner reviewed all 146 on 2026-12-16). Rule-based selection, not by eval case. Not added: 21 generic
   categories / customer-only docs, 14 urls that block automated checks (403/406/202; owner may check by browser).
   New optional field card_ids (exact card match): the term "c" would also match "C#"/"C++".
 - 2026-12-16 Twin titles ignore a trailing "software" or "CI" (prep.base_title). Over all 970 cards this adds
