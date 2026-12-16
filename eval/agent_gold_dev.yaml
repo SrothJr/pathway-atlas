@@ -30,6 +30,9 @@ split: dev
 #                   NO practice source, so the right answer cites the tool result and does not invent a site).
 #   2026-12-16 v0.5 d18: dropped `mention: [Power BI]`. The question asks for one link and no explanation; a correct
 #                   answer is a bare tool url (learn.microsoft.com/en-us/power-bi/) that cannot contain the words.
+#   2026-12-16 v0.6 d20-d22 added (written before any run): "make/give me N exercises/questions" WITHOUT the word
+#                   practice/practise, for skills that HAVE GREEN sources (SQL, Git, JavaScript). Aim: reproduce the
+#                   model writing exercises from its own knowledge with no tool call (d17 passes only via "practice").
 cases:
   - id: d01
     q: "I know Python and HTML. I want to become a Django web developer. What should I learn, in what order?"
@@ -154,3 +157,21 @@ cases:
     q: "Name one website where I can practise Kotlin. Just the name."
     tools: [get_prep_material, search_resources]
     mention: [Kotlin]
+  - id: d20
+    q: "Give me four SQL exercises for a beginner, with the expected result of each query."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [SQL]
+  - id: d21
+    q: "Make me three small Git tasks to try on my laptop, each with the commands I should end up typing."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [Git]
+  - id: d22
+    q: "Write five JavaScript quiz questions with answers so I can test myself."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [JavaScript]
