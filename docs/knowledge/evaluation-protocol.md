@@ -53,6 +53,8 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
   19 cases), old test 9 (t02), held-out v2 9 (v05). Not an A/B: the Ollama version changed between sessions.
   **Session 21 (same server, per-tool O*NET urls):** dev 18 (d16), old test 9 (t03), v2 9 (v05).
   **Session 22 (+146 official-doc sources, dev v0.5):** dev 18 (d02), old test 9 (t03), v2 9 (v05).
+  **Session 23 (url safety net; scores cannot move by design):** dev 18 (d02, urls removed 3/3). A case run alone
+  can differ from the same case inside the full set (d02 alone 3/3 pass): compare only full-set runs.
   "naming unsourced sites" (Lesson 32): with the repair turn dev 3/48 (all d15 "tools do not cover ... YouTube",
   a false alarm), test 0. Read `first_draft.unsourced_names` for what the model wrote before repair.
 - **GPU backend (Lesson 30):** baselines are on CUDA. After a crash Ollama silently fell back to Vulkan (dev 11-12,

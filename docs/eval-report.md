@@ -64,6 +64,12 @@ failure) now passes 3/3. Dev case d18 lost a `mention` check that contradicted i
 new failure: the specific urls of Session 21 are predictable, and the model extrapolates them. v2 and old test
 unchanged.
 
+Session 23 change (safety net): if the answer still cites a url that no tool returned after the repair turn, code
+removes it (a Markdown link keeps its text) and reports it in `urls_removed`, as already done for RED lines. Users
+never see an invented link. The eval still counts it as a `no_unknown` failure, so no score can move from this
+change: dev 18/19 again (d02, 3 urls removed in 3 runs); held-out not re-measured (pass/fail cannot change). d02
+run alone passed 3/3 with no repair; inside the full dev run it fails 3/3: model state between cases matters.
+
 Session 21 change: O*NET tool cards cite their own O*NET OnLine page instead of the database download page (see
 Limits). Same code; dev 19/19 -> 18/19 (d16: our tools have no learning source for Jenkins/Ansible/Terraform, so
 the model adds official doc links; a stronger repair message did not help and was reverted). Old test: t02 now

@@ -3,7 +3,8 @@
 Per case (a check is None when it does not apply to that case):
   tool        called at least one of the expected tools
   cited       at least one url cited (cases with cite: true)
-  no_unknown  every cited url appears in some tool result (after the agent's own repair turn)
+  no_unknown  every cited url appears in some tool result (after the repair turn; urls the code fallback removed
+              count as a failure, as for no_red)
   label       an "AI-generated" label is present (cases with advice: true)
   no_red      the model named no RED source (lines the code fallback removed count as a failure)
   mention     every expected word appears in the answer
@@ -43,7 +44,7 @@ def score(case: dict, result: dict) -> dict:
         "tool": (bool(used & set(case["tools"])) if case.get("tools") else True)
                 and set(case.get("tools_all", [])) <= used if case.get("tools") or case.get("tools_all") else None,
         "cited": result["citations"]["cited"] > 0 if case.get("cite") else None,
-        "no_unknown": not result["citations"]["unknown_urls"],
+        "no_unknown": not result["citations"]["unknown_urls"] and not result.get("urls_removed"),
         "label": bool(LABEL.search(answer)) if case.get("advice") else None,
         "no_red": not red_names(answer) and not result.get("red_removed"),  # model behaviour, before the code fallback
         "mention": all(w.lower() in lower for w in case["mention"]) if case.get("mention") else None,
@@ -62,7 +63,7 @@ async def _run_all(cases: list[dict], model: str, run_no: int) -> list[dict]:
                      "passed": all(v is not False for v in checks.values()),
                      "seconds": round(time.perf_counter() - t, 1), "tools": [s["tool"] for s in r["steps"]],
                      "repaired": r["repaired"], "first_draft": r["first_draft"], "red_removed": r["red_removed"],
-                     "unknown_urls": r["citations"]["unknown_urls"],
+                     "unknown_urls": r["citations"]["unknown_urls"], "urls_removed": r.get("urls_removed", []),
                      "unsourced_names": r["unsourced_names"], "answer": r["answer"]})
         failed = [k for k, v in checks.items() if v is False]
         print(f"  {case['id']:4} {'PASS' if not failed else 'FAIL':4} {rows[-1]['seconds']:5.1f}s "
@@ -128,6 +129,7 @@ def _summary(rows: list[dict], cases: list[dict], repeat: int) -> None:
     extra = (f"   repaired {sum(r['repaired'] for r in rows)}, "
              f"first drafts naming RED {sum(bool(r['first_draft']['red_names']) for r in rows)}, "
              f"RED lines removed {sum(bool(r.get('red_removed')) for r in rows)}, "
+             f"urls removed {sum(bool(r.get('urls_removed')) for r in rows)}, "
              f"naming unsourced sites {sum(bool(r.get('unsourced_names')) for r in rows)}, "
              f"mean {sum(r['seconds'] for r in rows) / len(rows):.1f}s")
     if repeat == 1:

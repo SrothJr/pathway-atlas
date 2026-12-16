@@ -181,6 +181,19 @@ def red_lines(answer: str) -> list[str]:
     return [ln.strip() for ln in answer.splitlines() if red_names(ln)]
 
 
+def strip_unknown_urls(answer: str, urls: list[str]) -> str:
+    """Last resort when the repair turn still cites urls that no tool returned (dev d02: the model built O*NET urls by
+    pattern, ?e=Git from a real ?e=Oracle%20Java). Markdown links keep their text, bracketed citations go with the
+    ", " or space before them, bare urls go. The caller reports what was removed; nothing is hidden."""
+    for u in sorted(urls, key=len, reverse=True):
+        e = re.escape(u)
+        answer = re.sub(rf"\[([^\]]*)\]\({e}\)", r"\1", answer)       # [text](url) -> text
+        answer = re.sub(rf"(?:,\s*|[ \t]*)\[{e}\]", "", answer)         # " [url]" / ", [url]" -> ""
+        answer = re.sub(rf"[ \t]*\(?{e}\)?", "", answer)                 # bare url (maybe in parentheses)
+    answer = re.sub(r"^(\s*\w[^:\n]*:)\s*,\s*", r"\1 ", answer, flags=re.MULTILINE)  # "Skills: , [x]" -> "Skills: [x]"
+    return re.sub(r"[ \t]+([.,;])", r"\1", answer)                       # "or  today ." -> no space before punctuation
+
+
 def strip_red_lines(answer: str) -> str:
     """Last resort when the repair turn still names a RED source: drop every line that names one. Whole lines go,
     because a half-cut list item reads worse than a missing one; the run records what was removed."""
@@ -200,7 +213,8 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
     """Returns {"answer", "steps": [{"tool", "arguments", "is_error", "chars", "seconds"}], "turns", "stopped",
     "repaired", "citations": {"cited", "unknown_urls"}, "red_names", "red_removed", "unsourced_names"} (checked after
     the repair turn; unsourced_names = KNOWN_SITES named but in no tool result, after repair;
-    red_removed = lines the code deleted because they still named a RED source)."""
+    red_removed = lines the code deleted because they still named a RED source; urls_removed = urls the code
+    deleted because no tool returned them, even after the repair turn)."""
     log = _log if verbose else (lambda _: None)
     trace, tool_texts, nudged = [], [], False
     async with _connect() as client:
@@ -288,6 +302,12 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
         red_removed = red_lines(answer)
         log(f"[red] removed {len(red_removed)} line(s) naming {', '.join(red)}")
         answer = strip_red_lines(answer)
+    urls_removed = cites["unknown_urls"]
+    if urls_removed:  # still citing urls no tool returned after repair: remove them in code, and say so in the result
+        log(f"[urls] removed {len(urls_removed)} url(s) not in any tool result: {', '.join(urls_removed)}")
+        answer = strip_unknown_urls(answer, urls_removed)
+        cites = check_citations(answer, tool_texts)
     return {"answer": answer, "steps": trace, "turns": turns, "stopped": stopped, "repaired": repaired,
             "citations": cites, "red_names": red_names(answer), "red_removed": red_removed,
+            "urls_removed": urls_removed,
             "first_draft": first_draft, "unsourced_names": unsourced_names(answer, tool_texts)}

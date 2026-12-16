@@ -1,5 +1,23 @@
 # Status log (newest first)
 
+## Session 23 (2026-12-16): owner review recorded; url safety net (d02)
+Done:
+- Owner reviewed the 146 official-doc entries: reviewed_by owner (39f84af, DECISIONS fix 2nd commit).
+- Owner chose the code safety net over citation ids. agent.strip_unknown_urls + urls_removed in the result;
+  eval no_unknown fails when the code removed a url (as for RED), summary shows "urls removed". 3 tests (41).
+- Dev 18/19 (d02 fails 3/3; the net removed its 2 invented onetonline urls each run; the answer reads cleanly).
+  Held-out not re-measured: the net cannot flip pass/fail. d02 alone passed 3/3 (no repair): model state between
+  cases matters; compare full-set runs only (evaluation-protocol).
+Next (backlog, in order; one per session):
+1. "Make me exercises" without a tool call (v05 pattern): first write dev cases that reproduce it, then fix.
+2. d02 root cause (model builds urls by pattern): citation ids ([S1] -> url in code), if wanted later.
+3. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+4. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
+5. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer;
+   14 official-doc urls that block automated checks (list in Session 22).
+Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
+Open decisions: none.
+
 ## Session 22 (2026-12-16): official-doc links as sourced practice sources (d16)
 Done:
 - Rule (not by eval case): every O*NET tool card with no source gets its official docs page. Subagent drafted

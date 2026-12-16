@@ -265,7 +265,8 @@ Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
 ## Roadmap
 
 - Faithfulness grading: an LLM judge plus human spot checks (does each cited source support the sentence?).
-- Stop the agent building O*NET page urls by pattern (dev d02: `?e=Git` invented from `?e=Oracle%20Java`).
+- Stop the agent building O*NET page urls by pattern (dev d02: `?e=Git` from `?e=Oracle%20Java`). Users are already
+  protected: code removes any url no tool returned; the eval still counts it as a failure.
 - Fix the last held-out agent failure ("make me exercises" without a tool call), on new dev cases first.
 - Tracing (Langfuse/Phoenix) and latency profiling; a LangGraph version of the agent for comparison.
 - Hosted read-only MCP server; a small demo UI; Bangla as an optional layer.

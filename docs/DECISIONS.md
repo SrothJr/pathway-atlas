@@ -257,3 +257,7 @@
   New optional field card_ids (exact card match): the term "c" would also match "C#"/"C++".
 - 2026-12-16 Twin titles ignore a trailing "software" or "CI" (prep.base_title). Over all 970 cards this adds
   exactly 2 twin pairs (Ansible, Jenkins), both correct. Undo: GENERIC_SUFFIX in prep.py.
+- 2026-12-16 Url safety net (owner chose it over citation ids): after the repair turn, urls not in any tool result
+  are removed in code (agent.strip_unknown_urls; Markdown links keep their text, bracketed citations go) and
+  reported as urls_removed. eval-agent counts them as no_unknown failures (same rule as RED lines), so the net
+  protects users without moving any score. Citation ids ([S1] -> url in code) stay a possible later step.

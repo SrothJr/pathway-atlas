@@ -89,3 +89,31 @@ def test_prep_nudge_keeps_the_practise_keyword_trigger():
 def test_prep_nudge_stays_quiet_for_a_sourced_draft_or_after_get_prep_material():
     assert agent.prep_nudge("How do I learn it?", "See https://example.org/skill", TOOL, set()) is None
     assert agent.prep_nudge("Where can I practise?", "Try Coursera.", TOOL, {"get_prep_material"}) is None
+
+
+def test_strip_unknown_urls_keeps_link_text_and_drops_bracket_citations():
+    bad = "https://example.org/made-up"
+    text = (f"Java [https://example.org/skill], Git [{bad}]\n"
+            f"Read [the docs]({bad}) or {bad} today.\n"
+            f"Skills: [https://example.org/skill], [{bad}]")
+    out = agent.strip_unknown_urls(text, [bad])
+    assert bad not in out
+    assert out.splitlines() == ["Java [https://example.org/skill], Git",
+                                "Read the docs or today.",
+                                "Skills: [https://example.org/skill]"]
+
+
+def test_unknown_url_kept_after_repair_is_removed_in_code(monkeypatch):
+    bad = "https://example.org/made-up"
+    monkeypatch.setattr(agent, "_chat", lambda model, messages, tools: {"content": f"See [x]({bad}) [https://example.org/skill]"})
+    out = asyncio.run(agent._finish("m", [], f"See {bad}", [], TOOL, 1, "done", lambda _m: None))
+    assert out["urls_removed"] == [bad] and bad not in out["answer"]
+    assert out["answer"] == "See x [https://example.org/skill]" and out["citations"]["unknown_urls"] == []
+
+
+def test_eval_counts_a_code_removed_url_as_a_failure():
+    from pathway_atlas.eval.agent import score
+    result = {"answer": "See x [https://example.org/skill]", "steps": [{"tool": "get_prep_material"}],
+              "citations": {"cited": 1, "unknown_urls": []}, "red_removed": [], "stopped": "answered",
+              "urls_removed": ["https://example.org/made-up"]}
+    assert score({"id": "s", "q": "q", "tools": ["get_prep_material"]}, result)["no_unknown"] is False
