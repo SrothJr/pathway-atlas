@@ -91,6 +91,25 @@ def test_prep_nudge_stays_quiet_for_a_sourced_draft_or_after_get_prep_material()
     assert agent.prep_nudge("Where can I practise?", "Try Coursera.", TOOL, {"get_prep_material"}) is None
 
 
+EXERCISES = "### Task 1: First\n```bash\nexample-cmd init\n```\n### Task 2: Second\n### Task 3: Third\n"
+
+
+def test_prep_nudge_fires_for_exercises_written_with_no_tool_call():
+    # dev d21: "make me three small tasks" -> exercises from memory, no tool, no "practise" word, no site names
+    assert agent.prep_nudge("Make me three small tasks.", EXERCISES, [], set()) == agent.EXERCISE_NUDGE
+
+
+def test_looks_like_exercises_needs_a_code_block_or_three_numbered_items():
+    assert agent.looks_like_exercises("```\nx\n```")
+    assert agent.looks_like_exercises("**Exercise 1.** a\n**Exercise 2.** b\nQuestion 3: c")
+    assert not agent.looks_like_exercises("Task 1: a\nTask 2: b")
+    assert not agent.looks_like_exercises("1. Learn the basics\n2. Build a project\n3. Apply for jobs")
+
+
+def test_exercise_nudge_stays_quiet_once_any_tool_was_called():
+    assert agent.prep_nudge("Make me three small tasks.", EXERCISES, TOOL, {"search_resources"}) is None
+
+
 def test_strip_unknown_urls_keeps_link_text_and_drops_bracket_citations():
     bad = "https://example.org/made-up"
     text = (f"Java [https://example.org/skill], Git [{bad}]\n"

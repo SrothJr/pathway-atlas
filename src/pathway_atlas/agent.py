@@ -88,17 +88,37 @@ MEMORY_NUDGE = ("Your draft names learning sites or urls that come from no tool 
                 "return no practice source for a skill, say so and cite the url the tool did return.")
 
 
+EXERCISE_NUDGE = ("Your draft contains exercises or practice material written without calling any tool. Call "
+                  "get_prep_material now for the skill(s) the user asks about, then write the full answer again: cite "
+                  "the url of a practice source from the tool results, and label every exercise you write yourself "
+                  "as AI-generated.")
+
+# A fenced code block, or "Task 1" / "**Exercise 2.**" / "### Question 3:" style headings (numbered practice items).
+_CODE_BLOCK = re.compile(r"^\s*```", re.MULTILINE)
+_EXERCISE_ITEM = re.compile(r"^[#*\s]*(task|exercise|question|problem|quiz)\s*\d", re.IGNORECASE | re.MULTILINE)
+
+
+def looks_like_exercises(draft: str) -> bool:
+    """Rule-based (no LLM): the draft is practice material (dev d21, "make me three small Git tasks": the model
+    wrote exercises from its own knowledge, with no tool, no "practise" and no site name, so no other nudge fired).
+    Plain numbered steps ("1. Learn the basics") do not count: only a code block or 3+ numbered practice items."""
+    return bool(_CODE_BLOCK.search(draft)) or len(_EXERCISE_ITEM.findall(draft)) >= 3
+
+
 def prep_nudge(question: str, draft: str, tool_texts: list[str], called: set[str]) -> str | None:
     """Rule-based (no LLM): the nudge to send before accepting a draft, or None. Only while get_prep_material has
     not been called. Two triggers: the question says "practise" (dev d11), or the DRAFT names sites/urls that no
     tool returned (dev d02, d18: "learn", "one link only" never said "practise"; the model answered from memory
-    and the no-tools repair could only delete or decline). Checking the draft, not more question keywords."""
+    and the no-tools repair could only delete or decline). Checking the draft, not more question keywords.
+    Third trigger: NO tool called and the draft looks like exercises (dev d21)."""
     if "get_prep_material" in called:
         return None
     if wants_practice(question):
         return PRACTICE_NUDGE
     memory = check_citations(draft, tool_texts)["unknown_urls"] + unsourced_names(draft, tool_texts) + red_names(draft)
-    return MEMORY_NUDGE.format(names=", ".join(memory)) if memory else None
+    if memory:
+        return MEMORY_NUDGE.format(names=", ".join(memory))
+    return EXERCISE_NUDGE if not called and looks_like_exercises(draft) else None
 
 
 def system_prompt(question: str) -> str:
