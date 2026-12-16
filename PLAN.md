@@ -35,7 +35,9 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
    Phase 4 deliverable complete 2026-12-10; open: owner review of edge files, grow edges from real postings.
 5. Agentic workflow (started 2026-12-10, Lesson 19: raw ReAct loop `pathway-atlas agent` done; Lesson 20: agent
    gold set 10 dev + 10 test, `eval-agent` scorer, prompt v3 + RED guard, test 7 -> 8/10): raw ReAct loop, then LangGraph; personalized study plans with cost, duration, confidence, sources.
-   Done: job prep workflow (`prep`, web UI) and mock interview (`interview`). Open: LangGraph version, study
+   Done: job prep workflow (`prep`, web UI) and mock interview (`interview`); Sessions 20-23 (2026-12-16):
+   draft-triggered prep nudge, per-tool O*NET citations, 146 official-doc sources (owner reviewed), url safety
+   net (dev 18/19, v2 9/10). Open: v05 "make me exercises" without a tool call, LangGraph version, study
    plans with cost/duration. Job prep mode: per gap skill, the agent generates practice questions / mock interview / answer feedback from
    get_prep_material (labeled AI-generated). Skill-targeted, not the employer's real exam.
    Before this phase: license survey of open interview/exam question sources (subagent) and BD exam syllabi
@@ -43,8 +45,8 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
    Done 2026-12-10: docs/research/prep-sources-survey.md (Session 5d) + docs/research/bd-exam-syllabi.md.
 6. Evaluation and hardening: gold set (incl. paste-a-posting cases), regression tests, tracing, ablations, latency.
    Started: gold sets (retrieval v0/v1/v2, agent dev/test, prep, grader), eval-agent --repeat 3, CI (ruff + pytest),
-   docs/eval-report.md (2026-12-11). Done: retrieval hit@1 regression, fresh agent test set v2, 35 unit
-   tests (Sessions 19-20). Open: faithfulness judge, tracing, latency. Ordered backlog: docs/STATUS.md (newest).
+   docs/eval-report.md (2026-12-11). Done: retrieval hit@1 regression, fresh agent test set v2, 41 unit
+   tests (Sessions 19-23). Open: faithfulness judge, tracing, latency. Ordered backlog: docs/STATUS.md (newest).
 7. Showcase: README, architecture diagrams, demo video, eval report, demo UI; later HyperLearn adapter and Bangla.
    Mostly done 2026-12-11: repo public, README (Mermaid diagram, results, roadmap, demo video), eval report, local
    web UI (`pathway-atlas web`). Open: HyperLearn adapter, Bangla, hosted read-only MCP.

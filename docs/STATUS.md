@@ -8,6 +8,16 @@ Done:
 - Dev 18/19 (d02 fails 3/3; the net removed its 2 invented onetonline urls each run; the answer reads cleanly).
   Held-out not re-measured: the net cannot flip pass/fail. d02 alone passed 3/3 (no repair): model state between
   cases matters; compare full-set runs only (evaluation-protocol).
+Handoff for the next session (v05):
+- Baseline today (Ollama 0.40.22, fresh loads, --repeat 3): dev v0.5 18/19 (d02), v2 9/10 (v05), old test 9/10
+  (t03). Check `curl -s localhost:11434/api/version` first; a different version = new baseline, not an A/B.
+- v05 = "Make me five small Bash scripting exercises, each with the expected output." It fails tool + cited:
+  the model writes exercises from its own knowledge, names no site/url, so neither prep nudge fires
+  (agent.prep_nudge: "practise" keyword or memory sites/urls in the draft). Bash HAS GREEN sources (exercism-bash).
+  Dev d17 (Java exercises) passes, so it does not reproduce v05: write 2-3 NEW dev cases first (other skills with
+  sources, e.g. SQL/Git/JavaScript; "make/write/give me N exercises/questions"), commit before any run, reproduce,
+  then fix on dev only and measure v2 + old test once. Do not read v05's answers to tune.
+- Compare full-set runs only (a case alone can behave differently). eval-retrieval needs `-m bge-m3`.
 Next (backlog, in order; one per session):
 1. "Make me exercises" without a tool call (v05 pattern): first write dev cases that reproduce it, then fix.
 2. d02 root cause (model builds urls by pattern): citation ids ([S1] -> url in code), if wanted later.
