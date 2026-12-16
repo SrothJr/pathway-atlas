@@ -195,7 +195,7 @@ settings to the server: `claude mcp add -e OLLAMA_HOST=host:11434 -e QDRANT_URL=
 | `compare_occupations` | 1-4 jobs side by side: essential skills, in-demand tools, Job Zone, what you already know |
 | `check_prerequisites` | what to learn before a target skill, given what you know (with the source of each edge) |
 | `plan_learning_path` | one learning order for several gap skills, plus stepping-stone jobs |
-| `get_prep_material` | cited material for a skill and links to openly licensed practice sources |
+| `get_prep_material` | cited material for a skill, links to openly licensed practice sources, and the official docs link for a tool |
 
 ### Every day
 
@@ -265,7 +265,7 @@ Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
 ## Roadmap
 
 - Faithfulness grading: an LLM judge plus human spot checks (does each cited source support the sentence?).
-- Sourced official-doc links for tools, so the agent does not add them from memory (dev d16).
+- Stop the agent building O*NET page urls by pattern (dev d02: `?e=Git` invented from `?e=Oracle%20Java`).
 - Fix the last held-out agent failure ("make me exercises" without a tool call), on new dev cases first.
 - Tracing (Langfuse/Phoenix) and latency profiling; a LangGraph version of the agent for comparison.
 - Hosted read-only MCP server; a small demo UI; Bangla as an optional layer.

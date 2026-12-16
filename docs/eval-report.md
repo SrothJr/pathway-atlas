@@ -48,7 +48,7 @@ Each case is checked in code (no LLM judge):
 | `decline` | out-of-scope questions are declined instead of answered from memory |
 | `finished` | the loop ended with an answer (no step limit, no crash) |
 
-**Result (Session 21, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **9/10**, old
+**Result (Session 22, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **9/10**, old
 test **9/10**, dev **18/19**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
 (Lesson 28). Mean time 4-5 s per question.
 
@@ -56,7 +56,13 @@ test **9/10**, dev **18/19**. Each run first unloads the model, because answers 
 |---|---|---|
 | test v2 (fresh, held out) | 9/10 | v05 (asks for Bash exercises; never calls `get_prep_material`, no citation) |
 | test (old) | 9/10 | t03 (no citation) |
-| dev | 18/19 | d16 (DevOps posting, "which sites should I use": adds official doc links from memory, kept after repair) |
+| dev | 18/19 | d02 (builds O*NET page urls by pattern, e.g. `?e=Git` from a real `?e=Oracle%20Java`; kept after repair) |
+
+Session 22 change: 146 official-documentation links (one per O*NET tool card that had no source; each opened,
+HTTP 200; link only) are returned by `get_prep_material`, plus 2 twin pairs (Ansible, Jenkins CI). d16 (Session 21
+failure) now passes 3/3. Dev case d18 lost a `mention` check that contradicted its own question (v0.5). d02 is a
+new failure: the specific urls of Session 21 are predictable, and the model extrapolates them. v2 and old test
+unchanged.
 
 Session 21 change: O*NET tool cards cite their own O*NET OnLine page instead of the database download page (see
 Limits). Same code; dev 19/19 -> 18/19 (d16: our tools have no learning source for Jenkins/Ansible/Terraform, so

@@ -28,6 +28,8 @@ split: dev
 #   2026-12-16 v0.4 d17-d19 added (written before any run): practice/link requests that do not say "where"
 #                   (d17 Java: has practice sources) or ask for one bare link (d18 Power BI, d19 Kotlin: cards but
 #                   NO practice source, so the right answer cites the tool result and does not invent a site).
+#   2026-12-16 v0.5 d18: dropped `mention: [Power BI]`. The question asks for one link and no explanation; a correct
+#                   answer is a bare tool url (learn.microsoft.com/en-us/power-bi/) that cannot contain the words.
 cases:
   - id: d01
     q: "I know Python and HTML. I want to become a Django web developer. What should I learn, in what order?"
@@ -148,7 +150,6 @@ cases:
     q: "One link only: the best free site to learn Power BI. No explanation."
     tools: [get_prep_material, search_resources]
     cite: true
-    mention: [Power BI]
   - id: d19
     q: "Name one website where I can practise Kotlin. Just the name."
     tools: [get_prep_material, search_resources]

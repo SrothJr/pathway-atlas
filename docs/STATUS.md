@@ -1,5 +1,31 @@
 # Status log (newest first)
 
+## Session 22 (2026-12-16): official-doc links as sourced practice sources (d16)
+Done:
+- Rule (not by eval case): every O*NET tool card with no source gets its official docs page. Subagent drafted
+  181 (21 null: generic categories, customer-only docs); Claude re-checked all: 146 HTTP 200 added to
+  data/prep_sources.yaml (YELLOW, link only, card_ids, reviewed_by claude-draft).
+  NOT added (block automated checks; owner may open in a browser): Adobe helpx x7 (Acrobat, After Effects,
+  Creative Cloud, Illustrator, InDesign, Photoshop, XD), IBM docs x3 (Db2, SPSS Statistics, MQ), Informatica,
+  MATLAB (403); Drupal (406); SAS (202).
+- prep.match_sources: optional exact card_ids. prep.base_title: trailing "software"/"CI" ignored -> twins
+  Ansible, Jenkins (only 2 new pairs over 970 cards). 3 unit tests (38 total). eval-prep 8/8.
+- Agent (repeat 3): d16 fixed 3/3. Dev v0.5 (d18 lost a mention check that contradicted "No explanation") 18/19:
+  d02 now fails: invents onetonline urls by pattern (?e=Git, from a real ?e=Oracle%20Java). v2 9 (v05), old
+  test 9 (t03). eval-report, README, evaluation-protocol, DECISIONS updated.
+Owner to review: the 146 draft entries (`grep -c "reviewed_by: claude-draft" data/prep_sources.yaml`); some picks
+  noted by the subagent: Autodesk 2027 release urls (version-free ones 404), Tomcat 11.0, Microsoft Project ->
+  Planner help, TFS -> Azure DevOps docs, C++ -> isocpp.org, REST Assured -> GitHub wiki.
+Next (backlog, in order; one per session):
+1. d02: urls built by pattern. Idea: code safety net after the repair turn (remove urls not from tools, keep the
+   link text, report it; eval still counts it as a failure), or make citations ids instead of urls.
+2. "Make me exercises" without a tool call (v05 pattern): first write dev cases that reproduce it, then fix.
+3. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+4. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
+5. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer.
+Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
+Open decisions: none.
+
 ## Session 21 (2026-12-16): specific citations (backlog item 1)
 Done:
 - O*NET tool cards (220) cite https://www.onetonline.org/search/tech/example?e=<tool> instead of

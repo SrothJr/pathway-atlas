@@ -24,13 +24,16 @@ USE = {"GREEN": "open license: link, short quotes allowed with attribution",
        "YELLOW": "link only: do not quote or reproduce its content"}
 
 
+GENERIC_SUFFIX = re.compile(r"\s+(?:software|CI)$", re.IGNORECASE)
 VENDORS = re.compile(r"^(?:microsoft|oracle|google|apple|ibm|amazon|adobe|atlassian|apache) ", re.IGNORECASE)
 
 
 def base_title(title: str) -> str:
     """'Python (computer programming)' -> 'python', 'Oracle Java' -> 'java': to find the same skill in the
-    other source (O*NET often prefixes the vendor: Oracle Java, Microsoft SQL Server, Apple iOS)."""
-    return VENDORS.sub("", re.sub(r"\s*\(.*?\)", "", title).strip()).lower()
+    other source (O*NET often prefixes the vendor: Oracle Java, Microsoft SQL Server, Apple iOS). A trailing
+    "software" or "CI" goes too ("Ansible software", "Jenkins CI"): over all 970 cards that adds exactly these two
+    twin pairs (Session 22)."""
+    return GENERIC_SUFFIX.sub("", VENDORS.sub("", re.sub(r"\s*\(.*?\)", "", title).strip())).lower()
 
 
 def is_twin(a: dict, b: dict) -> bool:
@@ -142,11 +145,15 @@ def load_prep_sources(path: Path = PREP_SOURCES) -> list[dict]:
 
 
 def match_sources(cards: list[dict], sources: list[dict]) -> list[dict]:
-    """A source applies if one of its skill terms appears as a whole word in a card title or alternative label."""
+    """A source applies if it lists one of the cards in `card_ids` (exact; official docs for one tool), or if one
+    of its skill terms appears as a whole word in a card title or alternative label. card_ids exists because a
+    term like "c" also matches "C#" and "C++" ('#' and '+' are not word characters)."""
+    ids = {c["id"] for c in cards}
     names = " | ".join(c["title"] for c in cards) + " | " + " | ".join(
         a for c in cards for a in c["metadata"].get("alt_labels", []))
     return [s for s in sources
-            if any(re.search(rf"(?<!\w){re.escape(t)}(?!\w)", names, re.IGNORECASE) for t in s.get("skills", []))]
+            if ids & set(s.get("card_ids", []))
+            or any(re.search(rf"(?<!\w){re.escape(t)}(?!\w)", names, re.IGNORECASE) for t in s.get("skills", []))]
 
 
 def prep_material(skill: str, occupation: str | None = None, related: int = 5) -> dict:

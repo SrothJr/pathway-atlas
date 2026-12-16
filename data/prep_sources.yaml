@@ -8,7 +8,8 @@
 #         kind (questions | exercises | docs | course), lang,
 #         skills (terms matched as whole words, case-insensitive, against skill/tool card titles and alternative
 #                 labels; use words that appear in our cards, e.g. "relational database", "javascript"),
-#         accessed, verdict (GREEN | YELLOW | RED; the tool returns GREEN only)
+#         card_ids (optional: exact tool card ids; used for official docs instead of skill terms),
+#         accessed, verdict (GREEN | YELLOW | RED; the tool returns GREEN and YELLOW, never RED), reviewed_by
 version: 1
 sources:
   # --- SQL / databases ---
@@ -482,3 +483,1760 @@ sources:
     skills: [computer programming, algorithm, algorithms, task algorithmisation]
     accessed: 2026-12-10
     verdict: YELLOW
+
+  # --- YELLOW: official documentation, one tool card each (Session 22, 2026-12-16) ---
+  # Rule: every O*NET tool card with no other source gets its vendor's/project's own docs page (generic
+  # categories and customer-only docs skipped). Link only; vendor terms not reviewed for reuse. URL opened by
+  # Claude on 2026-12-16 (HTTP 200). Matched by card_ids (exact), not skill terms. reviewed_by: claude-draft.
+  - id: docs-alteryx-software
+    title: "Alteryx documentation (official)"
+    url: "https://help.alteryx.com/"
+    owner: "Alteryx"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:alteryx-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-amazon-dynamodb
+    title: "Amazon DynamoDB documentation (official)"
+    url: "https://docs.aws.amazon.com/dynamodb/"
+    owner: "Amazon Web Services"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:amazon-dynamodb"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-amazon-elastic-compute-cloud-ec2
+    title: "Amazon EC2 documentation (official)"
+    url: "https://docs.aws.amazon.com/ec2/"
+    owner: "Amazon Web Services"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:amazon-elastic-compute-cloud-ec2"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-amazon-redshift
+    title: "Amazon Redshift documentation (official)"
+    url: "https://docs.aws.amazon.com/redshift/"
+    owner: "Amazon Web Services"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:amazon-redshift"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-amazon-web-services-aws-cloudformation
+    title: "AWS CloudFormation documentation (official)"
+    url: "https://docs.aws.amazon.com/cloudformation/"
+    owner: "Amazon Web Services"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:amazon-web-services-aws-cloudformation"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-amazon-web-services-aws-sagemaker
+    title: "Amazon SageMaker documentation (official)"
+    url: "https://docs.aws.amazon.com/sagemaker/"
+    owner: "Amazon Web Services"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:amazon-web-services-aws-sagemaker"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-amazon-web-services-aws-software
+    title: "AWS documentation (official)"
+    url: "https://docs.aws.amazon.com/"
+    owner: "Amazon Web Services"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:amazon-web-services-aws-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-ansible-software
+    title: "Ansible documentation (official)"
+    url: "https://docs.ansible.com/"
+    owner: "Red Hat / Ansible project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:ansible-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-airflow
+    title: "Apache Airflow documentation (official)"
+    url: "https://airflow.apache.org/docs/apache-airflow/stable/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-airflow"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-cassandra
+    title: "Apache Cassandra documentation (official)"
+    url: "https://cassandra.apache.org/doc/latest/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-cassandra"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-hadoop
+    title: "Apache Hadoop documentation (official)"
+    url: "https://hadoop.apache.org/docs/stable/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-hadoop"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-hive
+    title: "Apache Hive documentation (official)"
+    url: "https://hive.apache.org/docs/latest/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-hive"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-jmeter
+    title: "Apache JMeter user manual (official)"
+    url: "https://jmeter.apache.org/usermanual/index.html"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-jmeter"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-kafka
+    title: "Apache Kafka documentation (official)"
+    url: "https://kafka.apache.org/documentation/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-kafka"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-maven
+    title: "Apache Maven guides (official)"
+    url: "https://maven.apache.org/guides/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-maven"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-spark
+    title: "Apache Spark documentation (official)"
+    url: "https://spark.apache.org/docs/latest/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-spark"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-subversion-svn
+    title: "Apache Subversion documentation (official)"
+    url: "https://subversion.apache.org/docs/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-subversion-svn"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apache-tomcat
+    title: "Apache Tomcat documentation (official)"
+    url: "https://tomcat.apache.org/tomcat-11.0-doc/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apache-tomcat"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-appium
+    title: "Appium documentation (official)"
+    url: "https://appium.io/docs/en/latest/"
+    owner: "Appium project (OpenJS Foundation)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:appium"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apple-safari
+    title: "Safari user guide (official)"
+    url: "https://support.apple.com/guide/safari/welcome/mac"
+    owner: "Apple"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apple-safari"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apple-ios
+    title: "iPhone user guide for iOS (official)"
+    url: "https://support.apple.com/guide/iphone/welcome/ios"
+    owner: "Apple"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apple-ios"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-apple-macos
+    title: "macOS user guide (official)"
+    url: "https://support.apple.com/guide/mac-help/welcome/mac"
+    owner: "Apple"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:apple-macos"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-atlassian-bitbucket
+    title: "Bitbucket Cloud documentation (official)"
+    url: "https://support.atlassian.com/bitbucket-cloud/"
+    owner: "Atlassian"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:atlassian-bitbucket"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-atlassian-confluence
+    title: "Confluence Cloud documentation (official)"
+    url: "https://support.atlassian.com/confluence-cloud/"
+    owner: "Atlassian"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:atlassian-confluence"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-atlassian-jira
+    title: "Jira documentation (official)"
+    url: "https://support.atlassian.com/jira-software-cloud/"
+    owner: "Atlassian"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:atlassian-jira"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-autodesk-autocad
+    title: "AutoCAD help (official)"
+    url: "https://help.autodesk.com/view/ACD/2027/ENU/"
+    owner: "Autodesk"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:autodesk-autocad"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-autodesk-maya
+    title: "Maya help (official)"
+    url: "https://help.autodesk.com/view/MAYAUL/2027/ENU/"
+    owner: "Autodesk"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:autodesk-maya"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-autodesk-navisworks
+    title: "Navisworks help (official)"
+    url: "https://help.autodesk.com/view/NAV/2027/ENU/"
+    owner: "Autodesk"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:autodesk-navisworks"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-autodesk-revit
+    title: "Revit help (official)"
+    url: "https://help.autodesk.com/view/RVT/2027/ENU/"
+    owner: "Autodesk"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:autodesk-revit"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-bentley-microstation
+    title: "Bentley documentation, incl. MicroStation (official)"
+    url: "https://docs.bentley.com/"
+    owner: "Bentley Systems"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:bentley-microstation"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-bootstrap
+    title: "Bootstrap documentation (official)"
+    url: "https://getbootstrap.com/docs/"
+    owner: "Bootstrap project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:bootstrap"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-c-sharp
+    title: "C# documentation (official)"
+    url: "https://learn.microsoft.com/en-us/dotnet/csharp/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:c-sharp"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-c-plus-plus
+    title: "Get started with C++ (Standard C++ Foundation)"
+    url: "https://isocpp.org/get-started"
+    owner: "Standard C++ Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:c-plus-plus"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-chef
+    title: "Chef documentation (official)"
+    url: "https://docs.chef.io/"
+    owner: "Progress Chef"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:chef"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-cisco-webex
+    title: "Webex help center (official)"
+    url: "https://help.webex.com/"
+    owner: "Cisco"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:cisco-webex"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-dassault-systemes-solidworks
+    title: "SOLIDWORKS help (official)"
+    url: "https://help.solidworks.com/"
+    owner: "Dassault Systemes"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:dassault-systemes-solidworks"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-esri-arcgis-arcpy
+    title: "What is ArcPy (official)"
+    url: "https://pro.arcgis.com/en/pro-app/latest/arcpy/get-started/what-is-arcpy-.htm"
+    owner: "Esri"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:esri-arcgis-arcpy"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-esri-arcgis-survey-123
+    title: "ArcGIS Survey123 documentation (official)"
+    url: "https://doc.esri.com/en/arcgis-survey123/latest/"
+    owner: "Esri"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:esri-arcgis-survey-123"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-esri-arcgis-software
+    title: "ArcGIS Pro help (official)"
+    url: "https://pro.arcgis.com/en/pro-app/latest/help/main/welcome-to-the-arcgis-pro-app-help.htm"
+    owner: "Esri"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:esri-arcgis-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-eclipse-ide
+    title: "Eclipse IDE help (official)"
+    url: "https://help.eclipse.org/latest/"
+    owner: "Eclipse Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:eclipse-ide"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-elasticsearch
+    title: "Elasticsearch documentation (official)"
+    url: "https://www.elastic.co/docs/solutions/search"
+    owner: "Elastic"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:elasticsearch"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-extensible-markup-language-xml
+    title: "Extensible Markup Language (XML) at W3C (official)"
+    url: "https://www.w3.org/XML/"
+    owner: "W3C"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:extensible-markup-language-xml"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-facebook
+    title: "Meta Blueprint / Facebook for Business learning (official)"
+    url: "https://www.facebook.com/business/learn"
+    owner: "Meta"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:facebook"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-figma
+    title: "Figma help center (official)"
+    url: "https://help.figma.com/"
+    owner: "Figma"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:figma"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-go
+    title: "Go documentation (official)"
+    url: "https://go.dev/doc/"
+    owner: "Go project (Google)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:go"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-google-analytics
+    title: "Google Analytics help (official)"
+    url: "https://support.google.com/analytics/"
+    owner: "Google"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:google-analytics"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-google-android
+    title: "Android developer documentation (official)"
+    url: "https://developer.android.com/docs"
+    owner: "Google"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:google-android"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-google-angular
+    title: "Angular documentation (official)"
+    url: "https://angular.dev/overview"
+    owner: "Google (Angular team)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:google-angular"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-google-docs
+    title: "Google Docs help (official)"
+    url: "https://support.google.com/docs/"
+    owner: "Google"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:google-docs"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-google-looker-analytics
+    title: "Looker documentation (official)"
+    url: "https://cloud.google.com/looker/docs"
+    owner: "Google Cloud"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:google-looker-analytics"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-google-sheets
+    title: "Google Sheets help (official)"
+    url: "https://support.google.com/docs/"
+    owner: "Google"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:google-sheets"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-google-workspace-software
+    title: "Google Workspace learning center (official)"
+    url: "https://support.google.com/a/users/"
+    owner: "Google"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:google-workspace-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-grafana-labs-grafana-cloud
+    title: "Grafana Cloud documentation (official)"
+    url: "https://grafana.com/docs/grafana-cloud/"
+    owner: "Grafana Labs"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:grafana-labs-grafana-cloud"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-graphql
+    title: "Learn GraphQL (official)"
+    url: "https://graphql.org/learn/"
+    owner: "GraphQL Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:graphql"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-hibernate-orm
+    title: "Hibernate ORM documentation (official)"
+    url: "https://hibernate.org/orm/documentation/"
+    owner: "Hibernate project (Red Hat)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:hibernate-orm"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-hubspot-software
+    title: "HubSpot knowledge base (official)"
+    url: "https://knowledge.hubspot.com/"
+    owner: "HubSpot"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:hubspot-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-hugging-face
+    title: "Hugging Face documentation (official)"
+    url: "https://huggingface.co/docs"
+    owner: "Hugging Face"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:hugging-face"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-ibm-terraform
+    title: "Terraform documentation (official)"
+    url: "https://developer.hashicorp.com/terraform/docs"
+    owner: "HashiCorp (IBM)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:ibm-terraform"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-junit
+    title: "JUnit user guide (official)"
+    url: "https://docs.junit.org/current/user-guide/"
+    owner: "JUnit team"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:junit"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-jenkins-ci
+    title: "Jenkins documentation (official)"
+    url: "https://www.jenkins.io/doc/"
+    owner: "Jenkins project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:jenkins-ci"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-kotlin
+    title: "Kotlin documentation (official)"
+    url: "https://kotlinlang.org/docs/home.html"
+    owner: "JetBrains / Kotlin Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:kotlin"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-langchain
+    title: "LangChain documentation (official)"
+    url: "https://docs.langchain.com/"
+    owner: "LangChain"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:langchain"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-mitre-att-ck-software
+    title: "MITRE ATT&CK resources and getting started (official)"
+    url: "https://attack.mitre.org/resources/"
+    owner: "MITRE"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:mitre-att-ck-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-marketo-marketing-automation
+    title: "Marketo Engage documentation (official)"
+    url: "https://experienceleague.adobe.com/en/docs/marketo/using/home"
+    owner: "Adobe"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:marketo-marketing-automation"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-metasploit
+    title: "Metasploit documentation (official)"
+    url: "https://docs.metasploit.com/"
+    owner: "Rapid7"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:metasploit"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-net-framework
+    title: ".NET Framework documentation (official)"
+    url: "https://learn.microsoft.com/en-us/dotnet/framework/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-net-framework"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-asp-net
+    title: "ASP.NET Core documentation (official)"
+    url: "https://learn.microsoft.com/en-us/aspnet/core/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-asp-net"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-access
+    title: "Microsoft Access help and learning (official)"
+    url: "https://support.microsoft.com/en-us/access"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-access"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-active-directory
+    title: "Active Directory Domain Services overview (official)"
+    url: "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-active-directory"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-active-server-pages-asp
+    title: "Classic ASP reference (official, archived)"
+    url: "https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms524664(v=vs.90)"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-active-server-pages-asp"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-azure-data-factory
+    title: "Azure Data Factory documentation (official)"
+    url: "https://learn.microsoft.com/en-us/azure/data-factory/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-azure-data-factory"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-azure-software
+    title: "Azure documentation (official)"
+    url: "https://learn.microsoft.com/en-us/azure/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-azure-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-excel
+    title: "Microsoft Excel help and learning (official)"
+    url: "https://support.microsoft.com/en-us/excel"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-excel"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-internet-information-services-iis
+    title: "IIS documentation (official)"
+    url: "https://learn.microsoft.com/en-us/iis/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-internet-information-services-iis"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-internet-information-services-iis-manager
+    title: "Getting started with IIS Manager (official)"
+    url: "https://learn.microsoft.com/en-us/iis/get-started/getting-started-with-iis/getting-started-with-the-iis-manager-in-iis-7-and-iis-8"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-internet-information-services-iis-manager"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-office-software
+    title: "Microsoft 365 / Office help and learning (official)"
+    url: "https://support.microsoft.com/en-us/office"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-office-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-outlook
+    title: "Microsoft Outlook help and learning (official)"
+    url: "https://support.microsoft.com/en-us/outlook"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-outlook"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-playwright
+    title: "Playwright documentation (official)"
+    url: "https://playwright.dev/docs/intro"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-playwright"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-power-automate
+    title: "Power Automate documentation (official)"
+    url: "https://learn.microsoft.com/en-us/power-automate/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-power-automate"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-power-bi
+    title: "Power BI documentation (official)"
+    url: "https://learn.microsoft.com/en-us/power-bi/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-power-bi"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-power-platform-software
+    title: "Power Platform documentation (official)"
+    url: "https://learn.microsoft.com/en-us/power-platform/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-power-platform-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-powerpoint
+    title: "Microsoft PowerPoint help and learning (official)"
+    url: "https://support.microsoft.com/en-us/powerpoint"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-powerpoint"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-powershell
+    title: "PowerShell documentation (official)"
+    url: "https://learn.microsoft.com/en-us/powershell/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-powershell"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-project
+    title: "Microsoft Project help and learning (official)"
+    url: "https://support.microsoft.com/en-us/project"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-project"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-sharepoint
+    title: "Microsoft SharePoint help and learning (official)"
+    url: "https://support.microsoft.com/en-us/sharepoint"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-sharepoint"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-team-foundation-server
+    title: "Azure DevOps documentation (official)"
+    url: "https://learn.microsoft.com/en-us/azure/devops/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-team-foundation-server"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-teams
+    title: "Microsoft Teams help and learning (official)"
+    url: "https://support.microsoft.com/en-us/teams"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-teams"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-visio
+    title: "Microsoft Visio help and learning (official)"
+    url: "https://support.microsoft.com/en-us/visio"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-visio"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-visual-basic
+    title: "Visual Basic documentation (official)"
+    url: "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-visual-basic"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-visual-basic-for-applications-vba
+    title: "Office VBA reference (official)"
+    url: "https://learn.microsoft.com/en-us/office/vba/api/overview/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-visual-basic-for-applications-vba"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-visual-studio
+    title: "Visual Studio documentation (official)"
+    url: "https://learn.microsoft.com/en-us/visualstudio/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-visual-studio"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-windows
+    title: "Windows help and learning (official)"
+    url: "https://support.microsoft.com/en-us/windows"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-windows"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-windows-server
+    title: "Windows Server documentation (official)"
+    url: "https://learn.microsoft.com/en-us/windows-server/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-windows-server"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-microsoft-word
+    title: "Microsoft Word help and learning (official)"
+    url: "https://support.microsoft.com/en-us/word"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:microsoft-word"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-mongodb
+    title: "MongoDB documentation (official)"
+    url: "https://www.mongodb.com/docs/"
+    owner: "MongoDB Inc."
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:mongodb"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-mozilla-firefox
+    title: "Firefox help (official)"
+    url: "https://support.mozilla.org/en-US/products/firefox"
+    owner: "Mozilla"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:mozilla-firefox"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-navisworks-jetstream
+    title: "Navisworks help (official)"
+    url: "https://help.autodesk.com/view/NAV/2027/ENU/"
+    owner: "Autodesk"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:navisworks-jetstream"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-nmap
+    title: "Nmap documentation (official)"
+    url: "https://nmap.org/docs.html"
+    owner: "Nmap project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:nmap"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-oracle-cloud-software
+    title: "Oracle Cloud documentation (official)"
+    url: "https://docs.oracle.com/en/cloud/"
+    owner: "Oracle"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:oracle-cloud-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-oracle-database
+    title: "Oracle Database documentation (official)"
+    url: "https://docs.oracle.com/en/database/oracle/oracle-database/"
+    owner: "Oracle"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:oracle-database"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-oracle-peoplesoft
+    title: "PeopleSoft documentation (official)"
+    url: "https://docs.oracle.com/en/applications/peoplesoft/"
+    owner: "Oracle"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:oracle-peoplesoft"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-oracle-primavera-enterprise-project-portfolio-management
+    title: "Primavera P6 EPPM documentation (official)"
+    url: "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/"
+    owner: "Oracle"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:oracle-primavera-enterprise-project-portfolio-management"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-php
+    title: "PHP manual (official)"
+    url: "https://www.php.net/manual/en/"
+    owner: "PHP Group"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:php"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-perl
+    title: "Perl documentation (official)"
+    url: "https://perldoc.perl.org/"
+    owner: "Perl project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:perl"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-portswigger-burp-suite
+    title: "Burp Suite documentation (official)"
+    url: "https://portswigger.net/burp/documentation"
+    owner: "PortSwigger"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:portswigger-burp-suite"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-postman
+    title: "Postman documentation (official)"
+    url: "https://learning.postman.com/docs/"
+    owner: "Postman"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:postman"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-prometheus
+    title: "Prometheus documentation (official)"
+    url: "https://prometheus.io/docs/"
+    owner: "Prometheus project (CNCF)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:prometheus"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-puppet
+    title: "Puppet documentation (official)"
+    url: "https://help.puppet.com/"
+    owner: "Perforce Puppet"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:puppet"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-pyspark
+    title: "PySpark documentation (official)"
+    url: "https://spark.apache.org/docs/latest/api/python/"
+    owner: "Apache Software Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:pyspark"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-pytorch
+    title: "PyTorch documentation (official)"
+    url: "https://docs.pytorch.org/docs/stable/"
+    owner: "PyTorch Foundation"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:pytorch"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-qgis
+    title: "QGIS documentation (official)"
+    url: "https://docs.qgis.org/latest/en/docs/"
+    owner: "QGIS project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:qgis"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-qualys-cloud-platform
+    title: "Qualys documentation (official)"
+    url: "https://docs.qualys.com/"
+    owner: "Qualys"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:qualys-cloud-platform"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-r
+    title: "R manuals (official)"
+    url: "https://cran.r-project.org/manuals.html"
+    owner: "R Project / R Core Team"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:r"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-rest-assured
+    title: "REST Assured usage guide (official)"
+    url: "https://github.com/rest-assured/rest-assured/wiki/Usage"
+    owner: "REST Assured project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:rest-assured"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-redis
+    title: "Redis documentation (official)"
+    url: "https://redis.io/docs/latest/"
+    owner: "Redis Ltd."
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:redis"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-rockware-arcmap
+    title: "ArcMap documentation (official)"
+    url: "https://desktop.arcgis.com/en/arcmap/"
+    owner: "Esri"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:rockware-arcmap"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-rust-programming-language
+    title: "Learn Rust (official)"
+    url: "https://www.rust-lang.org/learn"
+    owner: "Rust project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:rust-programming-language"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-sap-erp
+    title: "SAP S/4HANA documentation (official)"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE"
+    owner: "SAP"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:sap-erp"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-sap-software
+    title: "SAP Help Portal (official)"
+    url: "https://help.sap.com/"
+    owner: "SAP"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:sap-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-salesforce-software
+    title: "Salesforce Trailhead learning (official)"
+    url: "https://trailhead.salesforce.com/"
+    owner: "Salesforce"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:salesforce-software"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-scala
+    title: "Scala documentation (official)"
+    url: "https://docs.scala-lang.org/"
+    owner: "Scala Center / EPFL"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:scala"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-scikit-learn
+    title: "scikit-learn documentation (official)"
+    url: "https://scikit-learn.org/stable/"
+    owner: "scikit-learn project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:scikit-learn"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-selenium
+    title: "Selenium documentation (official)"
+    url: "https://www.selenium.dev/documentation/"
+    owner: "Selenium project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:selenium"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-servicenow
+    title: "ServiceNow product documentation (official)"
+    url: "https://www.servicenow.com/docs/"
+    owner: "ServiceNow"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:servicenow"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-slack
+    title: "Slack help center (official)"
+    url: "https://slack.com/help"
+    owner: "Slack (Salesforce)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:slack"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-snowflake
+    title: "Snowflake documentation (official)"
+    url: "https://docs.snowflake.com/"
+    owner: "Snowflake"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:snowflake"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-solidity
+    title: "Solidity documentation (official)"
+    url: "https://docs.soliditylang.org/"
+    owner: "Solidity project (Ethereum)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:solidity"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-splunk-enterprise
+    title: "Splunk Enterprise documentation (official)"
+    url: "https://help.splunk.com/en/splunk-enterprise"
+    owner: "Splunk (Cisco)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:splunk-enterprise"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-spring-boot
+    title: "Spring Boot documentation (official)"
+    url: "https://docs.spring.io/spring-boot/"
+    owner: "Spring project (Broadcom)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:spring-boot"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-spring-framework
+    title: "Spring Framework documentation (official)"
+    url: "https://docs.spring.io/spring-framework/reference/"
+    owner: "Spring project (Broadcom)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:spring-framework"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-swift
+    title: "Swift documentation (official)"
+    url: "https://www.swift.org/documentation/"
+    owner: "Swift project (Apple)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:swift"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-tableau
+    title: "Tableau help (official)"
+    url: "https://help.tableau.com/"
+    owner: "Tableau (Salesforce)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:tableau"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-tenable-nessus
+    title: "Tenable Nessus documentation (official)"
+    url: "https://docs.tenable.com/nessus/"
+    owner: "Tenable"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:tenable-nessus"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-tensorflow
+    title: "Learn TensorFlow (official)"
+    url: "https://www.tensorflow.org/learn"
+    owner: "Google (TensorFlow)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:tensorflow"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-teradata-database
+    title: "Teradata documentation (official)"
+    url: "https://docs.teradata.com/"
+    owner: "Teradata"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:teradata-database"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-testng
+    title: "TestNG documentation (official)"
+    url: "https://testng.org/"
+    owner: "TestNG project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:testng"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-trimble-sketchup-pro
+    title: "SketchUp help center (official)"
+    url: "https://help.sketchup.com/"
+    owner: "Trimble"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:trimble-sketchup-pro"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-typescript
+    title: "TypeScript documentation (official)"
+    url: "https://www.typescriptlang.org/docs/"
+    owner: "Microsoft"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:typescript"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-unity-technologies-unity
+    title: "Unity manual (official)"
+    url: "https://docs.unity3d.com/Manual/index.html"
+    owner: "Unity Technologies"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:unity-technologies-unity"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-unreal-technology-unreal-engine
+    title: "Unreal Engine documentation (official)"
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine"
+    owner: "Epic Games"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:unreal-technology-unreal-engine"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-vue-js
+    title: "Vue.js guide (official)"
+    url: "https://vuejs.org/guide/introduction.html"
+    owner: "Vue.js project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:vue-js"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-wordpress
+    title: "WordPress documentation (official)"
+    url: "https://wordpress.org/documentation/"
+    owner: "WordPress project"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:wordpress"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-xcode
+    title: "Xcode documentation (official)"
+    url: "https://developer.apple.com/documentation/xcode"
+    owner: "Apple"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:xcode"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-zoom
+    title: "Zoom support (official)"
+    url: "https://support.zoom.com/"
+    owner: "Zoom"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:zoom"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-jquery
+    title: "jQuery learning center (official)"
+    url: "https://learn.jquery.com/"
+    owner: "OpenJS Foundation (jQuery)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:jquery"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
+  - id: docs-pandas
+    title: "pandas documentation (official)"
+    url: "https://pandas.pydata.org/docs/"
+    owner: "pandas project (NumFOCUS)"
+    license: "vendor terms (not reviewed; link only)"
+    license_url: ""
+    kind: docs
+    lang: en
+    card_ids: ["onet:tool:pandas"]
+    accessed: 2026-12-16
+    verdict: YELLOW
+    reviewed_by: claude-draft
