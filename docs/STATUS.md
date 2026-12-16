@@ -1,6 +1,6 @@
 # Status log (newest first)
 
-## Session 24 (2026-12-16): exercise requests without a tool call (v05, backlog item 1)
+## Session 24 (2026-12-16): exercise requests without a tool call (v05); held-out v3
 Done:
 - Dev v0.6: d20-d22 (SQL, Git, JavaScript exercises; no "practice" word), committed before any run (74458c1).
   Reproduced on d21 only (Git: tool, cited, label 0/3); d20, d22 called the tool on their own. Dev 20/22.
@@ -9,16 +9,21 @@ Done:
 - Measured (repeat 3, Ollama 0.40.22): dev 21/22 (d02), v2 10/10 (v05 fixed, answers never read), old test 9/10
   (t03). eval-report, README, evaluation-protocol, PLAN, DECISIONS updated.
 Undo: revert the "Agent: exercise nudge" commit (5754e4c).
+- Held-out v3 written + committed before any run (95dcf03; owner chose "v3 first"). Baseline 8/10 (3/3 runs):
+  w03 "ready for Terraform?" calls check_prerequisites only, no citation (same pattern as old t03);
+  w09 6-requirement DevOps posting: 7 tool calls (4x get_prep_material), hits MAX_STEPS 8, no answer.
+  Measure fixes on v3 + old test from now on (v2 is still reported).
 Next (backlog, in order; one per session):
-1. d02 root cause (model builds urls by pattern): citation ids ([S1] -> url in code), if wanted.
-2. t03 (old test, no citation): write dev cases that reproduce it first (do not read t03's answers).
-3. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
-4. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
-5. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer;
+1. d02 root cause (model builds urls by pattern): citation ids ([S1] -> url in code); baseline dev 21/22,
+   v3 8/10, old test 9/10.
+2. Step limit on long postings (v3 w09): write dev cases that reproduce it first (do not read w09's answers);
+   ideas: one get_prep_material call with several skills, or a higher step limit.
+3. Readiness answers with no citation (v3 w03, old t03): reproduce on dev first.
+4. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+5. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
+6. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer;
    14 official-doc urls that block automated checks (list in Session 22).
 Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
-Note: v2 is now 10/10, so it no longer shows failures; a fresh held-out v3 will be needed before the next fix
-round that is measured on held-out (write it before tuning anything new).
 Open decisions: none.
 
 ## Session 23 (2026-12-16): owner review recorded; url safety net (d02)

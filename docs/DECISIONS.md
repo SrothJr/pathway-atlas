@@ -264,3 +264,5 @@
 - 2026-12-16 Exercise requests with no tool call (v05): owner chose a draft check over more question keywords or a
   prompt line. Rule (code, no LLM): no tool called + draft has a code block or 3+ numbered practice items ->
   nudge to call get_prep_material. Plain numbered steps do not count. Reproduced on dev d21 first.
+- 2026-12-16 Held-out v3 replaces v2 (owner: write v3 before the citation-id change). v2 reached 10/10 after fixes
+  were measured on it. v3 baseline 8/10 on unchanged code; v2 is kept and still reported.

@@ -48,13 +48,14 @@ Each case is checked in code (no LLM judge):
 | `decline` | out-of-scope questions are declined instead of answered from memory |
 | `finished` | the loop ended with an answer (no step limit, no crash) |
 
-**Result (Session 24, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **10/10**, old
-test **9/10**, dev **21/22**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
+**Result (Session 24, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v3 **8/10**,
+v2 **10/10**, old test **9/10**, dev **21/22**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
 (Lesson 28). Mean time 4-5 s per question.
 
 | set | cases | always fail |
 |---|---|---|
-| test v2 (fresh, held out) | 10/10 | none |
+| test v3 (fresh, held out) | 8/10 | w03 (readiness question; calls `check_prerequisites` only, no citation); w09 (6-requirement posting; 7 tool calls, 4 of them `get_prep_material`, hits the 8-turn step limit) |
+| test v2 (fixes were measured on it) | 10/10 | none |
 | test (old) | 9/10 | t03 (no citation) |
 | dev | 21/22 | d02 (builds O*NET page urls by pattern, e.g. `?e=Git` from a real `?e=Oracle%20Java`; kept after repair) |
 
@@ -76,6 +77,10 @@ cases (v0.6, written and committed before any run: SQL, Git, JavaScript) reprodu
 rule in code: if NO tool was called and the draft has a code block or 3+ numbered practice items ("Task 1",
 "Exercise 2"), ask the model to call `get_prep_material` first. Dev 20/22 -> 21/22 (d21 3/3; no-tool decline cases
 still pass), then measured once: v2 9 -> 10 (v05 fixed; its answers were never read), old test 9 -> 9.
+
+Held-out v3 (Session 24): v2 is at 10/10 after several fixes were measured on it, so it can no longer show a new
+failure. v3 (10 new synthetic cases, written and committed before any run) is the held-out set from now on.
+Baseline on the same code: 8/10. Its failures are fixed only through new dev cases that reproduce them.
 
 Session 21 change: O*NET tool cards cite their own O*NET OnLine page instead of the database download page (see
 Limits). Same code; dev 19/19 -> 18/19 (d16: our tools have no learning source for Jenkins/Ansible/Terraform, so
@@ -130,7 +135,8 @@ picks, 2/2 unmatched lines reported.** This needs no LLM.
 - **The safety net does real work.** In dev, the repair turn rewrote 21 of 48 first drafts; in test v2, 7 of 30. The
   model alone is weaker than the final scores. Drafts are logged (`first_draft`) and measured separately.
 - **Test-set reuse.** The old test set has been measured many times across sessions. It is kept for comparison;
-  `agent_gold_test_v2.yaml` is the held-out set now. Its failures (v05, v07) are fixed on dev cases only.
+  v2 was measured after each fix (v05, v07 fixed via dev cases) and is saturated at 10/10;
+  `agent_gold_test_v3.yaml` is the held-out set now, and its failures are fixed on dev cases only.
 - **Citations point to the live page, not our snapshot.** Since Session 21 each O*NET tool card links to its own
   O*NET OnLine page (`onetonline.org/search/tech/example?e=<tool>`; all 220 checked, HTTP 200) instead of the
   database download page. That page shows O*NET's current data; our cards come from database 31.0, so counts
