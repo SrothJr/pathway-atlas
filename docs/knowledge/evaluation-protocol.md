@@ -58,6 +58,8 @@ cards. Hybrid itself generalised; the exact weight partly didn't.
   **Session 24 (exercise nudge, dev v0.6 = 22 cases):** dev 21 (d02), old test 9 (t03), v2 10.
   **Held-out v3** (written Session 24, before any run; replaces saturated v2): baseline 8 (w03 no citation, w09
   step limit). Next fix rounds are measured on v3 + old test.
+  **Session 25 (citation ids, reverted):** dev 19 -> 20 -> 19 over three variants, against 21 baseline. Hiding
+  urls stops pattern-building (d02) but hides what a source is, so "which site" answers fill in urls from memory.
   "naming unsourced sites" (Lesson 32): with the repair turn dev 3/48 (all d15 "tools do not cover ... YouTube",
   a false alarm), test 0. Read `first_draft.unsourced_names` for what the model wrote before repair.
 - **GPU backend (Lesson 30):** baselines are on CUDA. After a crash Ollama silently fell back to Vulkan (dev 11-12,

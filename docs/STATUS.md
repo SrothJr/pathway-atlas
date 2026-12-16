@@ -1,5 +1,27 @@
 # Status log (newest first)
 
+## Session 25 (2026-12-17): citation ids tried and reverted; research + dev cases by subagents
+Done:
+- Subagents (parallel; no GPU, no commits): docs/research/faithfulness-judge.md (claim-level judge with checked
+  quotes, validated on a synthetic gold set first; blocker: run() does not return tool_texts, so eval rows cannot
+  be judged yet), docs/research/tracing-options.md (OTel API spans in agent.py, off by default via ATLAS_TRACING=1;
+  Phoenix as the viewer; Langfuse self-host too heavy, 7 containers / 16 GiB), dev v0.7 d23-d28 drafted
+  (reviewed by Claude, committed before any run).
+- Citation ids (backlog 1, d02): dev 19/22, then 20/22 (d02 fixed; d15, d16 fail: the model no longer knows what a
+  source is and writes official-doc urls from memory), then 19/22 with the domain shown. Baseline 21/22, so
+  owner chose: revert and record (eval-report, evaluation-protocol, DECISIONS). Held-out not run.
+Next (backlog, in order; one per session):
+1. Step limit on long postings (v3 w09): run dev v0.7 (28 cases) to see whether d23-d25 reproduce it, then fix on
+   dev (ideas: one get_prep_material call with several skills, or a higher step limit) and measure v3 + old test.
+   New baseline first: dev v0.7 has never been run.
+2. Readiness answers with no citation (v3 w03, old t03): d26-d28 should reproduce it; same order.
+3. Faithfulness judge, step 1 from the research note: return tool_texts from run() and save them in eval rows.
+4. Tracing, step 1 from the research note: optional OTel spans (off by default), Phoenix in compose (commented).
+5. Later: LangGraph version on the same gold set; hosted read-only MCP; fetch-on-demand; Bangla layer;
+   14 official-doc urls that block automated checks (list in Session 22).
+Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
+Open decisions: none.
+
 ## Session 24 (2026-12-16): exercise requests without a tool call (v05); held-out v3
 Done:
 - Dev v0.6: d20-d22 (SQL, Git, JavaScript exercises; no "practice" word), committed before any run (74458c1).

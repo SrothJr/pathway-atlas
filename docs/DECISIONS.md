@@ -266,3 +266,6 @@
   nudge to call get_prep_material. Plain numbered steps do not count. Reproduced on dev d21 first.
 - 2026-12-16 Held-out v3 replaces v2 (owner: write v3 before the citation-id change). v2 reached 10/10 after fixes
   were measured on it. v3 baseline 8/10 on unchanged code; v2 is kept and still reported.
+- 2026-12-17 Citation ids ([S1] -> url in code) not adopted (owner): dev 20/22 at best against 21/22 with urls
+  visible + the url safety net. d02 stays a known failure, handled by the safety net. Revisit only with a design
+  that tells the model what each source is without showing the url (e.g. source titles), measured on dev first.

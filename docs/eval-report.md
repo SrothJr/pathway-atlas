@@ -82,6 +82,13 @@ Held-out v3 (Session 24): v2 is at 10/10 after several fixes were measured on it
 failure. v3 (10 new synthetic cases, written and committed before any run) is the held-out set from now on.
 Baseline on the same code: 8/10. Its failures are fixed only through new dev cases that reproduce them.
 
+Session 25 experiment, NOT shipped (citation ids for d02): code replaced every url in a tool result with an id
+([S1], [S2], ...) before the model saw it, and put the real urls back into the answer. Dev, full set, 3 runs each:
+first try 19/22; with the nudge and repair messages also asking for ids 20/22 (d02 fixed; d15, d16 fail: the
+model no longer knows what each source is, and writes official-doc urls from memory); with the domain shown next
+to each id ([S1] (docs.example.org)) 19/22 (d14 also fails). Baseline 21/22, so the change was reverted; the url
+safety net still removes d02's invented urls. Held-out sets were not run.
+
 Session 21 change: O*NET tool cards cite their own O*NET OnLine page instead of the database download page (see
 Limits). Same code; dev 19/19 -> 18/19 (d16: our tools have no learning source for Jenkins/Ansible/Terraform, so
 the model adds official doc links; a stronger repair message did not help and was reverted). Old test: t02 now

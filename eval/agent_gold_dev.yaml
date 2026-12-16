@@ -33,6 +33,13 @@ split: dev
 #   2026-12-16 v0.6 d20-d22 added (written before any run): "make/give me N exercises/questions" WITHOUT the word
 #                   practice/practise, for skills that HAVE GREEN sources (SQL, Git, JavaScript). Aim: reproduce the
 #                   model writing exercises from its own knowledge with no tool call (d17 passes only via "practice").
+#   2026-12-17 v0.7 d23-d28 added (written before any run): two held-out failure patterns, reproduced on dev
+#                   first. d23-d25: pasted postings with 6-7 requirements + "what am I missing and how should I
+#                   prepare?" (aim: reproduce v3 w09, one get_prep_material call per skill until MAX_STEPS 8;
+#                   domains data warehousing, Android, security; fictional companies; bullets / numbered / prose).
+#                   d26-d28: "am I ready to learn X? I know Y and Z" (aim: reproduce v3 w03 / old t03,
+#                   check_prerequisites only and no cited url) for Apache Spark, TensorFlow, Spring Boot.
+#                   Questions were written from the held-out QUESTIONS only; no held-out answers were read.
 cases:
   - id: d01
     q: "I know Python and HTML. I want to become a Django web developer. What should I learn, in what order?"
@@ -175,3 +182,71 @@ cases:
     cite: true
     advice: true
     mention: [JavaScript]
+  # d23 cards: Data Warehousing Specialists, Structured query language SQL, Python, Apache Spark, Apache Airflow,
+  #   Apache Kafka, Snowflake, Docker (all >= 1). prep_sources: sql, python, docker (skills); apache-spark,
+  #   apache-airflow, apache-kafka, snowflake (card_ids, official docs). 7 requirements, 2 known -> 5 missing.
+  - id: d23
+    q: |
+      Junior Data Warehousing Specialist - Quokka Ledger Labs (fictional)
+      Requirements:
+      - SQL (window functions, query tuning)
+      - Python for ETL scripts
+      - Apache Spark
+      - Apache Airflow for scheduling
+      - Apache Kafka
+      - Snowflake
+      - Docker
+      My skills: SQL, Python. What am I missing and how should I prepare?
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [Spark]
+  # d24 cards: mobile application developer, Kotlin, Google Android / Android Studio, Java (computer programming),
+  #   Git, JUnit, Postman, Firebase (all >= 1). prep_sources: java, git (skills); kotlin, google-android, junit,
+  #   postman (card_ids). Firebase has a card but no prep source. Numbered list, skills given BEFORE the posting.
+  - id: d24
+    q: |
+      I know Java and Git. I found this posting and want to apply:
+
+      Android Mobile Application Developer, Narwhal Noodle Delivery (fictional)
+      1. Kotlin
+      2. Android Studio and the Android SDK
+      3. Firebase (push notifications, auth)
+      4. Unit tests with JUnit
+      5. Testing REST APIs with Postman
+      6. Git
+
+      Which of these am I missing, and how should I get ready for it?
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [Kotlin]
+  # d25 cards: Information Security Analysts, Linux, Python, Nmap, Portswigger BurP Suite, Metasploit,
+  #   Splunk Enterprise, network (21 titles) (all >= 1). prep_sources: linux, python, networking, penetration
+  #   testing (skills); nmap, portswigger-burp-suite, metasploit, splunk-enterprise (card_ids).
+  #   One prose paragraph, no bullets, 7 requirements, 2 known.
+  - id: d25
+    q: "Pangolin Vault Credit Union (fictional) is hiring a junior information security analyst. They want someone who is comfortable on Linux, can script in Python, understands networking basics, can run scans with Nmap, has used Burp Suite and Metasploit, and can search logs in Splunk. I use Linux and Python daily. What am I missing and how should I prepare?"
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [Nmap]
+  # d26 cards: Apache Spark, PySpark, Python, Structured query language SQL (all >= 1).
+  - id: d26
+    q: "I know Python and SQL. Am I ready to learn Apache Spark?"
+    tools: [check_prerequisites, plan_learning_path]
+    cite: true
+    mention: [Spark]
+  # d27 cards: TensorFlow, Python, statistics (all >= 1). (Avoided "machine learning": only "utilise machine
+  #   learning" exists as a title.)
+  - id: d27
+    q: "Can I start on TensorFlow now? I'm comfortable with Python and I finished an intro statistics course."
+    tools: [check_prerequisites, plan_learning_path]
+    cite: true
+    mention: [TensorFlow]
+  # d28 cards: Spring Boot, Java (computer programming), Structured query language SQL (all >= 1).
+  - id: d28
+    q: "Is it too early for me to pick up Spring Boot? I've written Java for about a year and know some SQL."
+    tools: [check_prerequisites, plan_learning_path]
+    cite: true
+    mention: [Spring Boot]
