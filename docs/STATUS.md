@@ -18,8 +18,11 @@ Next (backlog, in order; one per session):
    span on a dev run (needs the GPU; Phoenix RAM not documented, check it).
 4. Later: LangGraph version on the same gold set; hosted read-only MCP; fetch-on-demand; Bangla layer;
    14 official-doc urls that block automated checks (list in Session 22); d02 (handled by the url safety net).
-Housekeeping: CI Node 20 deprecation warnings. Agent worktrees in .claude/worktrees/ (merged; can be removed
-  with `git worktree remove`).
+Housekeeping: CI Node 20 deprecation warnings. Agent worktrees merged and removed.
+How to start next session: `curl -s localhost:11434/api/version` (0.40.22 = same baseline: dev 26/28, v3 9/10,
+  old test 9/10). Parallel work pattern that worked: eval runs only in the main session, one at a time (one GPU;
+  model state matters); subagents do GPU-free code in git worktrees (no Ollama, no evals), and the main session
+  reviews, merges, then re-runs dev to confirm nothing changed.
 Open decisions: none.
 
 ## Session 25 (2026-12-17): citation ids tried and reverted; research + dev cases by subagents
