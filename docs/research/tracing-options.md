@@ -60,6 +60,9 @@ because it only imports Apache-2.0 OTel packages.
 
 ### Smallest first step (one session)
 
+**Done in Session 26** (`src/pathway_atlas/tracing.py`, `tests/test_tracing.py`, commented `phoenix` in
+`compose.yaml`; how-to in [../knowledge/tracing.md](../knowledge/tracing.md)). Not yet run against a live Phoenix.
+
 1. **Dependencies**: an optional extra, e.g. `[project.optional-dependencies] tracing = ["opentelemetry-api",
    "opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http"]`. Core install unchanged.
 2. **Off by default**: a tiny `tracing.py` that sets up the SDK only if `ATLAS_TRACING=1` (endpoint from the

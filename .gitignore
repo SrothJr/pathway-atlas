@@ -16,6 +16,7 @@ data/cache/
 *.pdf
 # local services
 qdrant_storage/
+phoenix_data/
 pgdata/
 # editor / OS
 .vscode/

@@ -9,3 +9,20 @@ services:
     volumes:
       - ./qdrant_storage:/qdrant/storage   # gitignored
     restart: unless-stopped
+
+  # Optional trace viewer for ATLAS_TRACING=1 (docs/knowledge/tracing.md). Commented out: not pulled or started.
+  # Phoenix is Elastic License 2.0 (source-available; fine for self-use). Our code imports only Apache-2.0 OTel.
+  # To use: uncomment, check the tag exists on Docker Hub, then `docker compose up -d phoenix`; UI http://localhost:6006
+  # Undo: docker compose stop phoenix && docker compose rm phoenix && rm -rf phoenix_data/
+  # phoenix:
+  #   image: arizephoenix/phoenix:version-23.0.0   # pinned (latest release on 2026-12-16)
+  #   ports:
+  #     - "127.0.0.1:6006:6006"   # UI + OTLP/HTTP (/v1/traces); localhost only
+  #   environment:
+  #     - PHOENIX_WORKING_DIR=/mnt/data                 # SQLite database lives here
+  #     - PHOENIX_TELEMETRY_ENABLED=false               # no UI web analytics
+  #     - PHOENIX_ALLOW_EXTERNAL_RESOURCES=false        # no Google Fonts / telemetry / WASM downloads
+  #     - PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE=true   # no daily model-price fetch from GitHub
+  #   volumes:
+  #     - ./phoenix_data:/mnt/data   # gitignored
+  #   restart: "no"

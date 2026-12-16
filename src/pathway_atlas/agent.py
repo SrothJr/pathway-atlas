@@ -5,6 +5,7 @@ Loop: send the conversation + tool list to the model -> if it asks for tools, ru
 
 Where the LLM lives: here, in the CLIENT. The MCP tools stay LLM-free (DECISIONS: no server-side LLM).
 Privacy: the question goes only to local Ollama and the local MCP server; the trace goes to stderr, nothing is saved.
+Optional OpenTelemetry spans (tracing.py): off unless ATLAS_TRACING=1; timings and counts only, no text by default.
 """
 
 import asyncio
@@ -20,7 +21,9 @@ import httpx
 from mcp import Client, StdioServerParameters
 from mcp.client.stdio import get_default_environment, stdio_client
 
+from pathway_atlas import tracing
 from pathway_atlas.config import ollama_url
+from pathway_atlas.tracing import INPUT, MODEL, OPERATION, OUTPUT, TOOL_NAME
 
 DEFAULT_MODEL = "qwen3.6:35b"
 SERVER_LOG = Path("data/cache/logs/mcp-server.log")  # gitignored
@@ -121,6 +124,9 @@ def prep_nudge(question: str, draft: str, tool_texts: list[str], called: set[str
     return EXERCISE_NUDGE if not called and looks_like_exercises(draft) else None
 
 
+_NUDGE_KIND = {PRACTICE_NUDGE: "practice", EXERCISE_NUDGE: "exercise"}  # trace label; any other nudge = "memory"
+
+
 def system_prompt(question: str) -> str:
     return SYSTEM + (POSTING_NOTE if looks_like_posting(question) else "")
 
@@ -154,7 +160,18 @@ def _chat(model: str, messages: list[dict], tools: list[dict] | None) -> dict:
         body["tools"] = tools
     r = httpx.post(ollama_url("/api/chat"), json=body, timeout=900)
     r.raise_for_status()
-    return r.json()["message"]
+    data = r.json()
+    tracing.record_ollama(data)  # Ollama's token counts + durations onto the chat span (no-op when tracing is off)
+    return data["message"]
+
+
+async def _ask(model: str, messages: list[dict], tools: list[dict] | None) -> dict:
+    """One model turn, off the event loop, inside a `chat {model}` span (a no-op when tracing is off)."""
+    with tracing.span(f"chat {model}", "LLM", **{OPERATION: "chat", MODEL: model}) as s:
+        msg = await asyncio.to_thread(_chat, model, messages, tools)
+        s.set_attribute("atlas.tool_calls", len(msg.get("tool_calls") or []))
+        tracing.content(s, OUTPUT, msg.get("content"))
+        return msg
 
 
 URL = re.compile(r"https?://[^\s\])>\"',]+")
@@ -236,6 +253,18 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
     red_removed = lines the code deleted because they still named a RED source; urls_removed = urls the code
     deleted because no tool returned them, even after the repair turn; tool_texts = the tool result texts the model
     saw, after the MAX_TOOL_CHARS cut, one per step in the same order, kept so a judge can check the answer later)."""
+    with tracing.span("invoke_agent", "AGENT", **{OPERATION: "invoke_agent", MODEL: model,
+                                                   "atlas.max_steps": max_steps}) as s:
+        tracing.content(s, INPUT, question)
+        out = await _run(question, model, max_steps, verbose)
+        for key in ("turns", "stopped", "repaired"):
+            s.set_attribute(f"atlas.{key}", out[key])
+        s.set_attribute("atlas.tool_calls", len(out["steps"]))
+        tracing.content(s, OUTPUT, out["answer"])
+        return out
+
+
+async def _run(question: str, model: str, max_steps: int, verbose: bool) -> dict:
     log = _log if verbose else (lambda _: None)
     trace, tool_texts, nudged = [], [], False
     async with _connect() as client:
@@ -243,7 +272,7 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
         messages = [{"role": "system", "content": system_prompt(question)}, {"role": "user", "content": question}]
         for turn in range(1, max_steps + 1):
             t = time.perf_counter()
-            msg = await asyncio.to_thread(_chat, model, messages, tools)
+            msg = await _ask(model, messages, tools)
             log(f"[turn {turn}] model {time.perf_counter() - t:.1f}s, tool calls: {len(msg.get('tool_calls') or [])}")
             messages.append(msg)
             if not msg.get("tool_calls"):
@@ -254,17 +283,24 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
                     if nudge != PRACTICE_NUDGE:  # a draft written from memory is dropped: kept, the model copied its
                         messages.pop()           # urls into every rewrite (dev d15); the nudge still quotes them
                     log(f"[nudge] {nudge}")
+                    tracing.current().add_event("nudge", {"atlas.nudge": _NUDGE_KIND.get(nudge, "memory")})
                     messages.append({"role": "user", "content": nudge})
                     continue
                 return await _finish(model, messages, msg["content"], trace, tool_texts, turn, "answered", log)
             for call in msg["tool_calls"]:
                 name, args = call["function"]["name"], call["function"].get("arguments") or {}
                 t = time.perf_counter()
-                try:
-                    res = await client.call_tool(name, args)
-                    text, is_error = (res.content[0].text if res.content else ""), bool(res.is_error)
-                except Exception as exc:  # noqa: BLE001 - unknown tool name, transport error: tell the model, keep going
-                    text, is_error = f"tool call failed: {exc}", True
+                with tracing.span(f"execute_tool {name}", "TOOL", **{OPERATION: "execute_tool", TOOL_NAME: name}) as s:
+                    tracing.content(s, INPUT, json.dumps(args, ensure_ascii=False))
+                    try:
+                        res = await client.call_tool(name, args)
+                        text, is_error = (res.content[0].text if res.content else ""), bool(res.is_error)
+                    except Exception as exc:  # noqa: BLE001 - unknown tool, transport error: tell the model, keep going
+                        text, is_error = f"tool call failed: {exc}", True
+                        tracing.error(s, exc)
+                    s.set_attribute("atlas.is_error", is_error)
+                    s.set_attribute("atlas.chars", len(text))
+                    tracing.content(s, OUTPUT, text)
                 if len(text) > MAX_TOOL_CHARS:
                     text = text[:MAX_TOOL_CHARS] + f"\n[cut: result was {len(text)} characters]"
                 step = {"tool": name, "arguments": args, "is_error": is_error, "chars": len(text),
@@ -277,7 +313,8 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
         # Out of steps: one last turn without tools, so the user still gets an answer from what was found.
         messages.append({"role": "user", "content": "Step limit reached. Answer now from the tool results above; "
                                                     "say what is missing."})
-        msg = await asyncio.to_thread(_chat, model, messages, None)
+        tracing.current().add_event("step_limit", {"atlas.max_steps": max_steps})
+        msg = await _ask(model, messages, None)
         messages.append(msg)
         return await _finish(model, messages, msg["content"], trace, tool_texts, max_steps + 1, "step_limit", log)
 
@@ -315,7 +352,10 @@ async def _finish(model, messages, answer, trace, tool_texts, turns, stopped, lo
                             + "\nName only resources that appear in a tool result.")
         log(f"[repair] {' '.join(problems)}")
         messages.append({"role": "user", "content": " ".join(problems) + "\nRewrite the full answer."})
-        answer = (await asyncio.to_thread(_chat, model, messages, None))["content"]
+        why = {"atlas.repair.unsourced": len(unsourced), "atlas.repair.no_cite": no_cite,
+               "atlas.repair.unknown_urls": len(cites["unknown_urls"]), "atlas.repair.red": len(red)}
+        with tracing.span("repair", "CHAIN", **why):
+            answer = (await _ask(model, messages, None))["content"]
         turns, repaired = turns + 1, True
         cites, red = check_citations(answer, tool_texts), red_names(answer)
     red_removed = []
