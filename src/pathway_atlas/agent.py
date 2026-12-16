@@ -27,7 +27,7 @@ from pathway_atlas.tracing import INPUT, MODEL, OPERATION, OUTPUT, TOOL_NAME
 
 DEFAULT_MODEL = "qwen3.6:35b"
 SERVER_LOG = Path("data/cache/logs/mcp-server.log")  # gitignored
-MAX_STEPS = 8  # model turns; stops runaway loops
+MAX_STEPS = 12  # model turns; stops runaway loops. 8 was too few: a posting with 5 gap skills needs 1 analyze + 1 nudge + 5 prep calls, one per turn (dev d24, Session 26)
 MAX_TOOL_CHARS = 12_000  # tool results longer than this are cut (context budget), and the model is told so
 
 SYSTEM = """You are a career and learning-path assistant for software/ICT jobs.
