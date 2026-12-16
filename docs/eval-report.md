@@ -48,16 +48,16 @@ Each case is checked in code (no LLM judge):
 | `decline` | out-of-scope questions are declined instead of answered from memory |
 | `finished` | the loop ended with an answer (no step limit, no crash) |
 
-**Result (Session 24, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v3 **8/10**,
-v2 **10/10**, old test **9/10**, dev **21/22**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
+**Result (Session 26, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** held-out v3 **9/10**,
+old test **9/10**, dev **26/28** (v2 10/10 in Session 24; not re-run). Each run first unloads the model, because answers turned out to depend on the loaded model's state
 (Lesson 28). Mean time 4-5 s per question.
 
 | set | cases | always fail |
 |---|---|---|
-| test v3 (fresh, held out) | 8/10 | w03 (readiness question; calls `check_prerequisites` only, no citation); w09 (6-requirement posting; 7 tool calls, 4 of them `get_prep_material`, hits the 8-turn step limit) |
+| test v3 (fresh, held out) | 9/10 | w03 (readiness question; calls `check_prerequisites` only, no citation) |
 | test v2 (fixes were measured on it) | 10/10 | none |
 | test (old) | 9/10 | t03 (no citation) |
-| dev | 21/22 | d02 (builds O*NET page urls by pattern, e.g. `?e=Git` from a real `?e=Oracle%20Java`; kept after repair) |
+| dev | 26/28 | d26 (readiness question, no citation, as w03/t03); d02 (builds O*NET page urls by pattern, e.g. `?e=Git` from a real `?e=Oracle%20Java`; kept after repair) |
 
 Session 22 change: 146 official-documentation links (one per O*NET tool card that had no source; each opened,
 HTTP 200; link only) are returned by `get_prep_material`, plus 2 twin pairs (Ansible, Jenkins CI). d16 (Session 21
@@ -88,6 +88,14 @@ first try 19/22; with the nudge and repair messages also asking for ids 20/22 (d
 model no longer knows what each source is, and writes official-doc urls from memory); with the domain shown next
 to each id ([S1] (docs.example.org)) 19/22 (d14 also fails). Baseline 21/22, so the change was reverted; the url
 safety net still removes d02's invented urls. Held-out sets were not run.
+
+Session 26 change (step limit): dev v0.7 added d23-d28 (written before any run) for the two v3 failures; baseline
+25/28 (d24 hits the step limit like w09; d26 has no citation like w03). The model makes one tool call per turn, so
+a posting with 5 missing skills needs 1 analysis + 1 nudge + 5 `get_prep_material` turns, more than the 8-turn
+limit. `MAX_STEPS` 8 -> 12 (still stops runaway loops): dev 26/28, then measured once: v3 8 -> 9 (w09 fixed;
+its answers were never read), old test 9 -> 9. Same session, no score change (dev 25/28 before and after):
+optional OpenTelemetry tracing (off by default) and eval rows now keep the tool result texts for a later
+faithfulness judge.
 
 Session 21 change: O*NET tool cards cite their own O*NET OnLine page instead of the database download page (see
 Limits). Same code; dev 19/19 -> 18/19 (d16: our tools have no learning source for Jenkins/Ansible/Terraform, so

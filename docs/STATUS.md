@@ -1,5 +1,27 @@
 # Status log (newest first)
 
+## Session 26 (2026-12-17): step limit fixed; tracing + tool_texts by subagents (worktrees, merged)
+Done:
+- Subagents in git worktrees (no GPU), reviewed + merged: (A) run() returns tool_texts, eval rows save them
+  (faithfulness step 1); (B) optional OTel tracing: src/pathway_atlas/tracing.py, `tracing` extra, spans
+  invoke_agent / chat / execute_tool / repair, off unless ATLAS_TRACING=1, docs/knowledge/tracing.md, Phoenix
+  commented out in compose.yaml (tag version-23.0.0 checked on Docker Hub). 50 tests.
+- Dev v0.7 baseline 25/28 (d02; d24 step limit like w09; d26 no citation like w03); merged code (tracing off)
+  gave 25/28 again. MAX_STEPS 8 -> 12: dev 26/28, v3 8 -> 9 (w03 left), old test 9 (t03).
+Undo: revert 15f1db8 (MAX_STEPS); tracing/tool_texts: revert merge 0245d04 and 7d61c42.
+Next (backlog, in order; one per session):
+1. Readiness answers with no citation (dev d26; v3 w03, old t03): look at d26's answers/trace, fix on dev, then
+   measure v3 + old test once.
+2. Faithfulness judge step 2: synthetic eval/faithfulness_gold.yaml + judge, validated before any real use
+   (docs/research/faithfulness-judge.md section 4).
+3. First real trace: owner uncomments Phoenix, `uv sync --extra tracing`, ATLAS_TRACING=1; measure latency per
+   span on a dev run (needs the GPU; Phoenix RAM not documented, check it).
+4. Later: LangGraph version on the same gold set; hosted read-only MCP; fetch-on-demand; Bangla layer;
+   14 official-doc urls that block automated checks (list in Session 22); d02 (handled by the url safety net).
+Housekeeping: CI Node 20 deprecation warnings. Agent worktrees in .claude/worktrees/ (merged; can be removed
+  with `git worktree remove`).
+Open decisions: none.
+
 ## Session 25 (2026-12-17): citation ids tried and reverted; research + dev cases by subagents
 Done:
 - Subagents (parallel; no GPU, no commits): docs/research/faithfulness-judge.md (claim-level judge with checked

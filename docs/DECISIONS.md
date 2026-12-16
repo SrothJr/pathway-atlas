@@ -269,3 +269,8 @@
 - 2026-12-17 Citation ids ([S1] -> url in code) not adopted (owner): dev 20/22 at best against 21/22 with urls
   visible + the url safety net. d02 stays a known failure, handled by the safety net. Revisit only with a design
   that tells the model what each source is without showing the url (e.g. source titles), measured on dev first.
+- 2026-12-17 MAX_STEPS 8 -> 12: the model makes one tool call per turn; 5 gap skills need ~10 turns (dev d24, v3 w09).
+- 2026-12-17 Tracing: OpenTelemetry API only in our code (Apache-2.0), off unless ATLAS_TRACING=1; text only with
+  ATLAS_TRACE_CONTENT=1. Viewer Phoenix (Elastic License 2.0, source-available; self-use only, commented out in
+  compose.yaml with its telemetry turned off). Langfuse self-host deferred (7 containers, 16 GiB).
+- 2026-12-17 Eval rows keep tool_texts (what the model saw) so a faithfulness judge can grade cached runs.
