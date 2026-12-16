@@ -4,6 +4,7 @@ Short explainers written as we learn (embeddings, chunking, hybrid search, MCP, 
 - [data-provenance.md](data-provenance.md): where the data comes from, licenses, checksums.
 - [evaluation-protocol.md](evaluation-protocol.md): dev set (gold v0) vs held-out test set (gold v1), and how to measure a change.
 - [showcase-and-demo.md](showcase-and-demo.md): web UI, headless-Chrome screenshots, recording and editing the demo video.
+- [tracing.md](tracing.md): optional OpenTelemetry traces of the agent loop (spans, ATLAS_TRACING, Phoenix viewer, undo).
 - [../eval-report.md](../eval-report.md): current numbers, negative results and limits (public-facing).
 - [../lessons/09-mcp/README.md](../lessons/09-mcp/README.md): MCP terms (host/client/server, tools, JSON-RPC, stdio, ToolError).
 - [../lessons/10-job-requirements/README.md](../lessons/10-job-requirements/README.md): query decomposition, round robin, equal-budget comparison, a negative result.
