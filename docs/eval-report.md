@@ -48,15 +48,20 @@ Each case is checked in code (no LLM judge):
 | `decline` | out-of-scope questions are declined instead of answered from memory |
 | `finished` | the loop ended with an answer (no step limit, no crash) |
 
-**Result (Session 20, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **9/10**, old
-test **9/10**, dev **19/19**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
+**Result (Session 21, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **9/10**, old
+test **9/10**, dev **18/19**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
 (Lesson 28). Mean time 4-5 s per question.
 
 | set | cases | always fail |
 |---|---|---|
 | test v2 (fresh, held out) | 9/10 | v05 (asks for Bash exercises; never calls `get_prep_material`, no citation) |
-| test (old) | 9/10 | t02 (no citation, no AI-generated label) |
-| dev | 19/19 | none |
+| test (old) | 9/10 | t03 (no citation) |
+| dev | 18/19 | d16 (DevOps posting, "which sites should I use": adds official doc links from memory, kept after repair) |
+
+Session 21 change: O*NET tool cards cite their own O*NET OnLine page instead of the database download page (see
+Limits). Same code; dev 19/19 -> 18/19 (d16: our tools have no learning source for Jenkins/Ansible/Terraform, so
+the model adds official doc links; a stronger repair message did not help and was reverted). Old test: t02 now
+passes, t03 fails. v2 unchanged.
 
 Session 20 change: the agent used to call `get_prep_material` only when the question said "practise". Now a draft
 that names urls or known learning sites that no tool returned is sent back (with tools) to call it, and that draft
@@ -107,6 +112,8 @@ picks, 2/2 unmatched lines reported.** This needs no LLM.
   model alone is weaker than the final scores. Drafts are logged (`first_draft`) and measured separately.
 - **Test-set reuse.** The old test set has been measured many times across sessions. It is kept for comparison;
   `agent_gold_test_v2.yaml` is the held-out set now. Its failures (v05, v07) are fixed on dev cases only.
-- **Some citations are generic** (for example the O*NET database page). They pass `cited`, but a reader cannot
-  check the specific claim from them.
+- **Citations point to the live page, not our snapshot.** Since Session 21 each O*NET tool card links to its own
+  O*NET OnLine page (`onetonline.org/search/tech/example?e=<tool>`; all 220 checked, HTTP 200) instead of the
+  database download page. That page shows O*NET's current data; our cards come from database 31.0, so counts
+  can differ a little. The URL pattern is observed, not documented as stable by O*NET.
 - One model, one machine. A small model (`qwen2.5:7b`) scored much lower, mostly because it does not cite.

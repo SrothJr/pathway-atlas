@@ -1,5 +1,28 @@
 # Status log (newest first)
 
+## Session 21 (2026-12-16): specific citations (backlog item 1)
+Done:
+- O*NET tool cards (220) cite https://www.onetonline.org/search/tech/example?e=<tool> instead of
+  onetcenter.org/database.html (ingest/cards.py). Pattern found by a web-fetch subagent + curl: hot tools redirect
+  to the Hot Technologies page, unknown names 404; all 220 checked 200. Only the url field changed (diff checked).
+  build-cards + index re-run; retrieval dev v0 hybrid hit@1 0.78 (unchanged; url is not embedded).
+- Hand-written cards already return their official doc url via get_prep_material: nothing to do.
+- Agent (repeat 3, Ollama 0.40.22): dev 18/19 (d16 fails 3/3), v2 9/10 (v05), old test 9/10 (t03 no citation;
+  t02 now passes). eval-report, README, evaluation-protocol, DECISIONS updated.
+- d16: the user asks "which sites should I use" for Jenkins/Ansible/Terraform; our tools have no learning source,
+  so the model adds official doc links from memory and keeps them after the repair turn. Tried: repair message
+  quoting the lines (as for RED): still 0/3, reverted. Owner chose: commit now, fix next session.
+Tip: eval-retrieval defaults to ALL embedding models; use `-m bge-m3` (only that collection exists).
+Next (backlog, in order; one per session):
+1. Sourced official-doc links for tools (d16): a small checked list (tool -> official docs url, checked 200,
+   labeled hand-written), returned by get_prep_material; fix on dev, then measure v2 once.
+2. "Make me exercises" without a tool call (v05 pattern): first write dev cases that reproduce it, then fix.
+3. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+4. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
+5. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer.
+Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
+Open decisions: none.
+
 ## Session 20 (2026-12-16): agent stops naming practice sites/links from memory (backlog item 1)
 Done:
 - Dev gold v0.4: d17 (Java exercises), d18 (Power BI, one link only), d19 (Kotlin, one site name); synthetic,

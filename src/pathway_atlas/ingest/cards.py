@@ -19,6 +19,7 @@ import re
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -187,7 +188,10 @@ def onet_cards(raw_dir: Path, extra_path: Path = ONET_EXTRA_TOOLS) -> list[Card]
                       ("Listed (not flagged in demand) for", _join(listed, 10) if not (demand or hot) else None))
         cards.append(Card(
             id=f"onet:tool:{_slug(tool)}", kind="tool", title=tool, text=text, source_id="onet",
-            url="https://www.onetcenter.org/database.html", license=ONET_LICENSE, attribution=ONET_ATTRIBUTION,
+            # per-tool O*NET OnLine page (lists the occupations using it; hot tools redirect to the Hot Technologies
+            # page). Keyed by the tool name: O*NET gives no tool id. Unknown name -> 404 (checked for all cards).
+            url=f"https://www.onetonline.org/search/tech/example?e={quote(tool)}",
+            license=ONET_LICENSE, attribution=ONET_ATTRIBUTION,
             metadata={"category": category, "in_demand_for": demand, "hot_for": hot, "listed_for": listed}))
     return cards
 

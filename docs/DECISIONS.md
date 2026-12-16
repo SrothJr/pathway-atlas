@@ -244,3 +244,9 @@
   (agent.prep_nudge), and that draft is removed from the conversation (kept, its urls were copied into every
   rewrite, dev d15). Rejected: more question keywords ("learn", "link", "site"), which would fit the dev wording
   only. Undo: revert agent.prep_nudge and the loop change.
+- 2026-12-16 O*NET tool cards cite https://www.onetonline.org/search/tech/example?e=<tool name> (per-tool page; hot
+  tools redirect to the Hot Technologies page; unknown name = 404) instead of onetcenter.org/database.html. O*NET
+  has no tool id, so the name is the key. All 220 checked 200 on 2026-12-16. The live page shows current O*NET
+  data, our cards database 31.0. Rejected: the category page (find/descriptor/result/2.E.7.e, ~68 tools each).
+  Hand-written cards already return their official doc url via get_prep_material (no change). Undo: the url line
+  in ingest/cards.py, then build-cards + index.

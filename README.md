@@ -67,7 +67,7 @@ flowchart LR
 | what | set | score |
 |---|---|---|
 | Retrieval, hybrid search | 33 held-out questions | hit@1 0.76, hit@5 0.94, MRR 0.84 (dense alone 0.70 / 0.94 / 0.81) |
-| Agent behavior checks (tools, citations, no invented URLs, declines) | 10 fresh held-out / 19 dev cases | 9/10 and 19/19, 3 of 3 runs |
+| Agent behavior checks (tools, citations, no invented URLs, declines) | 10 fresh held-out / 19 dev cases | 9/10 and 18/19, 3 of 3 runs |
 | Job-prep skill extraction (no LLM) | 8 postings | 8/8, 27/27 skills, 0 wrong picks |
 
 The report covers the method, what did not work (plain RRF, the LLM reranker, posting splitting) and the limits:
@@ -265,9 +265,9 @@ Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md).
 ## Roadmap
 
 - Faithfulness grading: an LLM judge plus human spot checks (does each cited source support the sentence?).
-- Fix the agent failures found by the fresh held-out set (practice requests without a tool call), on dev cases.
+- Sourced official-doc links for tools, so the agent does not add them from memory (dev d16).
+- Fix the last held-out agent failure ("make me exercises" without a tool call), on new dev cases first.
 - Tracing (Langfuse/Phoenix) and latency profiling; a LangGraph version of the agent for comparison.
-- Specific source links instead of generic ones (per-tool O*NET pages, official docs for hand-written cards).
 - Hosted read-only MCP server; a small demo UI; Bangla as an optional layer.
 
 ## Data and attribution
