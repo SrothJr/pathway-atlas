@@ -82,6 +82,25 @@ def wants_practice(question: str) -> bool:
     return bool(PRACTICE.search(question))
 
 
+MEMORY_NUDGE = ("Your draft names learning sites or urls that come from no tool result (from memory): {names}. "
+                "Do not answer from memory. Call get_prep_material now for the skill(s) the user asks about, then "
+                "write the full answer again, naming only sources and urls from the tool results. If the tools "
+                "return no practice source for a skill, say so and cite the url the tool did return.")
+
+
+def prep_nudge(question: str, draft: str, tool_texts: list[str], called: set[str]) -> str | None:
+    """Rule-based (no LLM): the nudge to send before accepting a draft, or None. Only while get_prep_material has
+    not been called. Two triggers: the question says "practise" (dev d11), or the DRAFT names sites/urls that no
+    tool returned (dev d02, d18: "learn", "one link only" never said "practise"; the model answered from memory
+    and the no-tools repair could only delete or decline). Checking the draft, not more question keywords."""
+    if "get_prep_material" in called:
+        return None
+    if wants_practice(question):
+        return PRACTICE_NUDGE
+    memory = check_citations(draft, tool_texts)["unknown_urls"] + unsourced_names(draft, tool_texts) + red_names(draft)
+    return MEMORY_NUDGE.format(names=", ".join(memory)) if memory else None
+
+
 def system_prompt(question: str) -> str:
     return SYSTEM + (POSTING_NOTE if looks_like_posting(question) else "")
 
@@ -193,11 +212,14 @@ async def run(question: str, model: str = DEFAULT_MODEL, max_steps: int = MAX_ST
             log(f"[turn {turn}] model {time.perf_counter() - t:.1f}s, tool calls: {len(msg.get('tool_calls') or [])}")
             messages.append(msg)
             if not msg.get("tool_calls"):
-                if (wants_practice(question) and not nudged and turn < max_steps
-                        and not any(st["tool"] == "get_prep_material" for st in trace)):
-                    nudged = True  # one nudge only; the draft stays in the conversation
-                    log(f"[nudge] {PRACTICE_NUDGE}")
-                    messages.append({"role": "user", "content": PRACTICE_NUDGE})
+                nudge = None if nudged or turn >= max_steps else prep_nudge(
+                    question, msg["content"], tool_texts, {st["tool"] for st in trace})
+                if nudge:
+                    nudged = True  # one nudge only
+                    if nudge != PRACTICE_NUDGE:  # a draft written from memory is dropped: kept, the model copied its
+                        messages.pop()           # urls into every rewrite (dev d15); the nudge still quotes them
+                    log(f"[nudge] {nudge}")
+                    messages.append({"role": "user", "content": nudge})
                     continue
                 return await _finish(model, messages, msg["content"], trace, tool_texts, turn, "answered", log)
             for call in msg["tool_calls"]:

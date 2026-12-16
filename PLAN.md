@@ -43,8 +43,8 @@ official Python MCP SDK, hand-written agent loop then LangGraph, Langfuse/Phoeni
    Done 2026-12-10: docs/research/prep-sources-survey.md (Session 5d) + docs/research/bd-exam-syllabi.md.
 6. Evaluation and hardening: gold set (incl. paste-a-posting cases), regression tests, tracing, ablations, latency.
    Started: gold sets (retrieval v0/v1/v2, agent dev/test, prep, grader), eval-agent --repeat 3, CI (ruff + pytest),
-   docs/eval-report.md (2026-12-11). Open: retrieval hit@1 regression, fresh agent test set, faithfulness judge,
-   tracing, latency, more unit tests. Ordered backlog: docs/STATUS.md Session 18.
+   docs/eval-report.md (2026-12-11). Done: retrieval hit@1 regression, fresh agent test set v2, 35 unit
+   tests (Sessions 19-20). Open: faithfulness judge, tracing, latency. Ordered backlog: docs/STATUS.md (newest).
 7. Showcase: README, architecture diagrams, demo video, eval report, demo UI; later HyperLearn adapter and Bangla.
    Mostly done 2026-12-11: repo public, README (Mermaid diagram, results, roadmap, demo video), eval report, local
    web UI (`pathway-atlas web`). Open: HyperLearn adapter, Bangla, hosted read-only MCP.

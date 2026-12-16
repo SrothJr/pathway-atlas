@@ -48,15 +48,22 @@ Each case is checked in code (no LLM judge):
 | `decline` | out-of-scope questions are declined instead of answered from memory |
 | `finished` | the loop ended with an answer (no step limit, no crash) |
 
-**Result (Session 19, `--repeat 3`, the same in each of 3 runs):** new held-out v2 **8/10**, old test **9/10**,
-dev **15/16**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
+**Result (Session 20, `--repeat 3`, the same in each of 3 runs; Ollama 0.40.22):** new held-out v2 **9/10**, old
+test **9/10**, dev **19/19**. Each run first unloads the model, because answers turned out to depend on the loaded model's state
 (Lesson 28). Mean time 4-5 s per question.
 
 | set | cases | always fail |
 |---|---|---|
-| test v2 (fresh, held out) | 8/10 | v05 (asks for Bash exercises; never calls `get_prep_material`, no citation), v07 ("best free site for Tableau"; no tool call, no citation) |
+| test v2 (fresh, held out) | 9/10 | v05 (asks for Bash exercises; never calls `get_prep_material`, no citation) |
 | test (old) | 9/10 | t02 (no citation, no AI-generated label) |
-| dev | 15/16 | d02 (names sites from memory in the first draft; repaired in code, but counted as a failure) |
+| dev | 19/19 | none |
+
+Session 20 change: the agent used to call `get_prep_material` only when the question said "practise". Now a draft
+that names urls or known learning sites that no tool returned is sent back (with tools) to call it, and that draft
+is dropped so its urls are not copied into the rewrite. Fixed on dev only (3 new cases d17-d19, written before any
+run; dev 15/16 -> 19/19), then measured once: v2 8 -> 9 (v07 fixed), old test 9 -> 9. v05 still fails: its draft
+names no site or url (exercises written from the model's own knowledge), so the new trigger does not fire.
+Session 19 numbers (v2 8/10, old test 9/10, dev 15/16) were on Ollama 0.40.21.
 
 The previous numbers (dev 16/16, test 10/10, Session 17) did not survive an Ollama server restart. The same code
 and index from Session 17, re-run today, also give dev 15 and test 9 with the same two failures. Same Ollama

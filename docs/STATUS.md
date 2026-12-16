@@ -1,5 +1,29 @@
 # Status log (newest first)
 
+## Session 20 (2026-12-16): agent stops naming practice sites/links from memory (backlog item 1)
+Done:
+- Dev gold v0.4: d17 (Java exercises), d18 (Power BI, one link only), d19 (Kotlin, one site name); synthetic,
+  committed before any run (a6a0216). Power BI/Kotlin have cards but no practice source.
+- Reproduced (repeat 3): d02 0/3 (sites + w3schools from memory), d18 0/3 (no tool call; repair turned the memory
+  url into "The tools do not cover this."). Cause: the prep nudge fired only on the word "practise".
+- agent.prep_nudge: a draft naming urls / KNOWN_SITES / RED names that no tool returned is sent back WITH tools to
+  call get_prep_material; that draft is dropped from the conversation (first try kept it: d15 copied a YouTube url
+  from it into every rewrite, dev 18/19). 4 unit tests (35 total), ruff clean. DECISIONS.
+- Ollama is 0.40.22 now (was 0.40.21), so the numbers are a new baseline, not an A/B.
+  Dev 19/19 (3/3 runs, 0 unsourced sites); measured once: v2 8 -> 9 (v07 fixed), old test 9 (t02).
+  eval-report, README, evaluation-protocol, PLAN Phase 6 line updated.
+Still failing: v05 (Bash exercises): the draft names no site or url, so no trigger fires. Dev d17 (Java exercises)
+  passes, so dev does not reproduce it yet. Do not tune on v2.
+Next (backlog, in order; one per session):
+1. Specific citations: per-tool O*NET urls; doc urls for hand-written cards via get_prep_material (d18's answer
+   cites onetcenter.org/database.html, which says nothing about Power BI).
+2. "Make me exercises" without a tool call (v05 pattern): first write dev cases that reproduce it, then fix.
+3. Faithfulness grading (Phase 6): LLM judge + owner spot checks; borderline grading (grader_gold.yaml exists).
+4. Tracing + latency (Langfuse or Phoenix, local); then LangGraph version of the agent on the same gold set.
+5. Later: hosted read-only MCP, fetch-on-demand for local_only catalog sources, Bangla layer.
+Housekeeping: CI Node 20 deprecation warnings (bump actions when Node 24 majors exist).
+Open decisions: none.
+
 ## Session 19 (2026-12-11): retrieval regression fixed, fresh held-out agent set, 31 unit tests, baseline reset
 Owner: does interview prep on their own time; asked for the next tasks in parallel (3 subagents) and delegated the
 decisions ("your judgement").

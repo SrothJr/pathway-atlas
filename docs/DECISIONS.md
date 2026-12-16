@@ -239,3 +239,8 @@
   committed unchanged; owner delegated the review). The old test set stays for comparison only.
 - 2026-12-11 Agent baseline reset to dev 15, test 9, v2 8 (repeat 3). Old code + old index re-run on the restarted
   Ollama server gave the same 15/9, so the earlier 16/10 depended on the server session, not on code.
+- 2026-12-16 Agent: the prep nudge (call get_prep_material before answering) is triggered by the DRAFT as well as
+  by the word "practise": a draft naming urls / KNOWN_SITES / RED names that no tool returned is sent back with tools
+  (agent.prep_nudge), and that draft is removed from the conversation (kept, its urls were copied into every
+  rewrite, dev d15). Rejected: more question keywords ("learn", "link", "site"), which would fit the dev wording
+  only. Undo: revert agent.prep_nudge and the loop change.

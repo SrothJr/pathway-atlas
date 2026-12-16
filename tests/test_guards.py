@@ -68,3 +68,24 @@ def test_practice_guard_drops_url_and_red_lines():
     kept, removed = clean_practice(text)
     assert kept == "Q1. What is a JOIN?\nA1. It combines rows."
     assert sorted(removed) == ["Practise on HackerRank.", "See https://example.org/x"]
+
+
+TOOL = ["Card: Example Skill. Source: https://example.org/skill"]
+
+
+def test_prep_nudge_fires_when_the_draft_names_a_url_from_memory():
+    n = agent.prep_nudge("One link only: best free site for Example Skill.", "https://example.org/other", TOOL, set())
+    assert n and "get_prep_material" in n and "https://example.org/other" in n
+
+
+def test_prep_nudge_fires_when_the_draft_names_a_known_site_not_in_tools():
+    assert agent.prep_nudge("How do I learn Example Skill?", "Try Coursera.", TOOL, {"search_resources"})
+
+
+def test_prep_nudge_keeps_the_practise_keyword_trigger():
+    assert agent.prep_nudge("Where can I practise?", "No sites here.", TOOL, set()) == agent.PRACTICE_NUDGE
+
+
+def test_prep_nudge_stays_quiet_for_a_sourced_draft_or_after_get_prep_material():
+    assert agent.prep_nudge("How do I learn it?", "See https://example.org/skill", TOOL, set()) is None
+    assert agent.prep_nudge("Where can I practise?", "Try Coursera.", TOOL, {"get_prep_material"}) is None
