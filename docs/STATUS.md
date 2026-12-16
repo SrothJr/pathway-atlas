@@ -13,8 +13,7 @@ Done:
 - Agent (repeat 3): d16 fixed 3/3. Dev v0.5 (d18 lost a mention check that contradicted "No explanation") 18/19:
   d02 now fails: invents onetonline urls by pattern (?e=Git, from a real ?e=Oracle%20Java). v2 9 (v05), old
   test 9 (t03). eval-report, README, evaluation-protocol, DECISIONS updated.
-Owner to review: the 146 draft entries (`grep -c "reviewed_by: claude-draft" data/prep_sources.yaml`); some picks
-  noted by the subagent: Autodesk 2027 release urls (version-free ones 404), Tomcat 11.0, Microsoft Project ->
+Owner reviewed and approved all 146 entries (2026-12-16; reviewed_by: owner). Picks noted then: Autodesk 2027 release urls (version-free ones 404), Tomcat 11.0, Microsoft Project ->
   Planner help, TFS -> Azure DevOps docs, C++ -> isocpp.org, REST Assured -> GitHub wiki.
 Next (backlog, in order; one per session):
 1. d02: urls built by pattern. Idea: code safety net after the repair turn (remove urls not from tools, keep the

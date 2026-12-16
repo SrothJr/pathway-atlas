@@ -487,7 +487,7 @@ sources:
   # --- YELLOW: official documentation, one tool card each (Session 22, 2026-12-16) ---
   # Rule: every O*NET tool card with no other source gets its vendor's/project's own docs page (generic
   # categories and customer-only docs skipped). Link only; vendor terms not reviewed for reuse. URL opened by
-  # Claude on 2026-12-16 (HTTP 200). Matched by card_ids (exact), not skill terms. reviewed_by: claude-draft.
+  # Claude on 2026-12-16 (HTTP 200). Matched by card_ids (exact), not skill terms. Owner reviewed 2026-12-16.
   - id: docs-alteryx-software
     title: "Alteryx documentation (official)"
     url: "https://help.alteryx.com/"
@@ -499,7 +499,7 @@ sources:
     card_ids: ["onet:tool:alteryx-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-amazon-dynamodb
     title: "Amazon DynamoDB documentation (official)"
     url: "https://docs.aws.amazon.com/dynamodb/"
@@ -511,7 +511,7 @@ sources:
     card_ids: ["onet:tool:amazon-dynamodb"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-amazon-elastic-compute-cloud-ec2
     title: "Amazon EC2 documentation (official)"
     url: "https://docs.aws.amazon.com/ec2/"
@@ -523,7 +523,7 @@ sources:
     card_ids: ["onet:tool:amazon-elastic-compute-cloud-ec2"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-amazon-redshift
     title: "Amazon Redshift documentation (official)"
     url: "https://docs.aws.amazon.com/redshift/"
@@ -535,7 +535,7 @@ sources:
     card_ids: ["onet:tool:amazon-redshift"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-amazon-web-services-aws-cloudformation
     title: "AWS CloudFormation documentation (official)"
     url: "https://docs.aws.amazon.com/cloudformation/"
@@ -547,7 +547,7 @@ sources:
     card_ids: ["onet:tool:amazon-web-services-aws-cloudformation"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-amazon-web-services-aws-sagemaker
     title: "Amazon SageMaker documentation (official)"
     url: "https://docs.aws.amazon.com/sagemaker/"
@@ -559,7 +559,7 @@ sources:
     card_ids: ["onet:tool:amazon-web-services-aws-sagemaker"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-amazon-web-services-aws-software
     title: "AWS documentation (official)"
     url: "https://docs.aws.amazon.com/"
@@ -571,7 +571,7 @@ sources:
     card_ids: ["onet:tool:amazon-web-services-aws-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-ansible-software
     title: "Ansible documentation (official)"
     url: "https://docs.ansible.com/"
@@ -583,7 +583,7 @@ sources:
     card_ids: ["onet:tool:ansible-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-airflow
     title: "Apache Airflow documentation (official)"
     url: "https://airflow.apache.org/docs/apache-airflow/stable/"
@@ -595,7 +595,7 @@ sources:
     card_ids: ["onet:tool:apache-airflow"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-cassandra
     title: "Apache Cassandra documentation (official)"
     url: "https://cassandra.apache.org/doc/latest/"
@@ -607,7 +607,7 @@ sources:
     card_ids: ["onet:tool:apache-cassandra"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-hadoop
     title: "Apache Hadoop documentation (official)"
     url: "https://hadoop.apache.org/docs/stable/"
@@ -619,7 +619,7 @@ sources:
     card_ids: ["onet:tool:apache-hadoop"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-hive
     title: "Apache Hive documentation (official)"
     url: "https://hive.apache.org/docs/latest/"
@@ -631,7 +631,7 @@ sources:
     card_ids: ["onet:tool:apache-hive"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-jmeter
     title: "Apache JMeter user manual (official)"
     url: "https://jmeter.apache.org/usermanual/index.html"
@@ -643,7 +643,7 @@ sources:
     card_ids: ["onet:tool:apache-jmeter"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-kafka
     title: "Apache Kafka documentation (official)"
     url: "https://kafka.apache.org/documentation/"
@@ -655,7 +655,7 @@ sources:
     card_ids: ["onet:tool:apache-kafka"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-maven
     title: "Apache Maven guides (official)"
     url: "https://maven.apache.org/guides/"
@@ -667,7 +667,7 @@ sources:
     card_ids: ["onet:tool:apache-maven"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-spark
     title: "Apache Spark documentation (official)"
     url: "https://spark.apache.org/docs/latest/"
@@ -679,7 +679,7 @@ sources:
     card_ids: ["onet:tool:apache-spark"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-subversion-svn
     title: "Apache Subversion documentation (official)"
     url: "https://subversion.apache.org/docs/"
@@ -691,7 +691,7 @@ sources:
     card_ids: ["onet:tool:apache-subversion-svn"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apache-tomcat
     title: "Apache Tomcat documentation (official)"
     url: "https://tomcat.apache.org/tomcat-11.0-doc/"
@@ -703,7 +703,7 @@ sources:
     card_ids: ["onet:tool:apache-tomcat"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-appium
     title: "Appium documentation (official)"
     url: "https://appium.io/docs/en/latest/"
@@ -715,7 +715,7 @@ sources:
     card_ids: ["onet:tool:appium"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apple-safari
     title: "Safari user guide (official)"
     url: "https://support.apple.com/guide/safari/welcome/mac"
@@ -727,7 +727,7 @@ sources:
     card_ids: ["onet:tool:apple-safari"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apple-ios
     title: "iPhone user guide for iOS (official)"
     url: "https://support.apple.com/guide/iphone/welcome/ios"
@@ -739,7 +739,7 @@ sources:
     card_ids: ["onet:tool:apple-ios"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-apple-macos
     title: "macOS user guide (official)"
     url: "https://support.apple.com/guide/mac-help/welcome/mac"
@@ -751,7 +751,7 @@ sources:
     card_ids: ["onet:tool:apple-macos"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-atlassian-bitbucket
     title: "Bitbucket Cloud documentation (official)"
     url: "https://support.atlassian.com/bitbucket-cloud/"
@@ -763,7 +763,7 @@ sources:
     card_ids: ["onet:tool:atlassian-bitbucket"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-atlassian-confluence
     title: "Confluence Cloud documentation (official)"
     url: "https://support.atlassian.com/confluence-cloud/"
@@ -775,7 +775,7 @@ sources:
     card_ids: ["onet:tool:atlassian-confluence"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-atlassian-jira
     title: "Jira documentation (official)"
     url: "https://support.atlassian.com/jira-software-cloud/"
@@ -787,7 +787,7 @@ sources:
     card_ids: ["onet:tool:atlassian-jira"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-autodesk-autocad
     title: "AutoCAD help (official)"
     url: "https://help.autodesk.com/view/ACD/2027/ENU/"
@@ -799,7 +799,7 @@ sources:
     card_ids: ["onet:tool:autodesk-autocad"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-autodesk-maya
     title: "Maya help (official)"
     url: "https://help.autodesk.com/view/MAYAUL/2027/ENU/"
@@ -811,7 +811,7 @@ sources:
     card_ids: ["onet:tool:autodesk-maya"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-autodesk-navisworks
     title: "Navisworks help (official)"
     url: "https://help.autodesk.com/view/NAV/2027/ENU/"
@@ -823,7 +823,7 @@ sources:
     card_ids: ["onet:tool:autodesk-navisworks"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-autodesk-revit
     title: "Revit help (official)"
     url: "https://help.autodesk.com/view/RVT/2027/ENU/"
@@ -835,7 +835,7 @@ sources:
     card_ids: ["onet:tool:autodesk-revit"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-bentley-microstation
     title: "Bentley documentation, incl. MicroStation (official)"
     url: "https://docs.bentley.com/"
@@ -847,7 +847,7 @@ sources:
     card_ids: ["onet:tool:bentley-microstation"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-bootstrap
     title: "Bootstrap documentation (official)"
     url: "https://getbootstrap.com/docs/"
@@ -859,7 +859,7 @@ sources:
     card_ids: ["onet:tool:bootstrap"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-c-sharp
     title: "C# documentation (official)"
     url: "https://learn.microsoft.com/en-us/dotnet/csharp/"
@@ -871,7 +871,7 @@ sources:
     card_ids: ["onet:tool:c-sharp"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-c-plus-plus
     title: "Get started with C++ (Standard C++ Foundation)"
     url: "https://isocpp.org/get-started"
@@ -883,7 +883,7 @@ sources:
     card_ids: ["onet:tool:c-plus-plus"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-chef
     title: "Chef documentation (official)"
     url: "https://docs.chef.io/"
@@ -895,7 +895,7 @@ sources:
     card_ids: ["onet:tool:chef"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-cisco-webex
     title: "Webex help center (official)"
     url: "https://help.webex.com/"
@@ -907,7 +907,7 @@ sources:
     card_ids: ["onet:tool:cisco-webex"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-dassault-systemes-solidworks
     title: "SOLIDWORKS help (official)"
     url: "https://help.solidworks.com/"
@@ -919,7 +919,7 @@ sources:
     card_ids: ["onet:tool:dassault-systemes-solidworks"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-esri-arcgis-arcpy
     title: "What is ArcPy (official)"
     url: "https://pro.arcgis.com/en/pro-app/latest/arcpy/get-started/what-is-arcpy-.htm"
@@ -931,7 +931,7 @@ sources:
     card_ids: ["onet:tool:esri-arcgis-arcpy"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-esri-arcgis-survey-123
     title: "ArcGIS Survey123 documentation (official)"
     url: "https://doc.esri.com/en/arcgis-survey123/latest/"
@@ -943,7 +943,7 @@ sources:
     card_ids: ["onet:tool:esri-arcgis-survey-123"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-esri-arcgis-software
     title: "ArcGIS Pro help (official)"
     url: "https://pro.arcgis.com/en/pro-app/latest/help/main/welcome-to-the-arcgis-pro-app-help.htm"
@@ -955,7 +955,7 @@ sources:
     card_ids: ["onet:tool:esri-arcgis-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-eclipse-ide
     title: "Eclipse IDE help (official)"
     url: "https://help.eclipse.org/latest/"
@@ -967,7 +967,7 @@ sources:
     card_ids: ["onet:tool:eclipse-ide"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-elasticsearch
     title: "Elasticsearch documentation (official)"
     url: "https://www.elastic.co/docs/solutions/search"
@@ -979,7 +979,7 @@ sources:
     card_ids: ["onet:tool:elasticsearch"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-extensible-markup-language-xml
     title: "Extensible Markup Language (XML) at W3C (official)"
     url: "https://www.w3.org/XML/"
@@ -991,7 +991,7 @@ sources:
     card_ids: ["onet:tool:extensible-markup-language-xml"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-facebook
     title: "Meta Blueprint / Facebook for Business learning (official)"
     url: "https://www.facebook.com/business/learn"
@@ -1003,7 +1003,7 @@ sources:
     card_ids: ["onet:tool:facebook"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-figma
     title: "Figma help center (official)"
     url: "https://help.figma.com/"
@@ -1015,7 +1015,7 @@ sources:
     card_ids: ["onet:tool:figma"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-go
     title: "Go documentation (official)"
     url: "https://go.dev/doc/"
@@ -1027,7 +1027,7 @@ sources:
     card_ids: ["onet:tool:go"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-google-analytics
     title: "Google Analytics help (official)"
     url: "https://support.google.com/analytics/"
@@ -1039,7 +1039,7 @@ sources:
     card_ids: ["onet:tool:google-analytics"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-google-android
     title: "Android developer documentation (official)"
     url: "https://developer.android.com/docs"
@@ -1051,7 +1051,7 @@ sources:
     card_ids: ["onet:tool:google-android"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-google-angular
     title: "Angular documentation (official)"
     url: "https://angular.dev/overview"
@@ -1063,7 +1063,7 @@ sources:
     card_ids: ["onet:tool:google-angular"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-google-docs
     title: "Google Docs help (official)"
     url: "https://support.google.com/docs/"
@@ -1075,7 +1075,7 @@ sources:
     card_ids: ["onet:tool:google-docs"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-google-looker-analytics
     title: "Looker documentation (official)"
     url: "https://cloud.google.com/looker/docs"
@@ -1087,7 +1087,7 @@ sources:
     card_ids: ["onet:tool:google-looker-analytics"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-google-sheets
     title: "Google Sheets help (official)"
     url: "https://support.google.com/docs/"
@@ -1099,7 +1099,7 @@ sources:
     card_ids: ["onet:tool:google-sheets"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-google-workspace-software
     title: "Google Workspace learning center (official)"
     url: "https://support.google.com/a/users/"
@@ -1111,7 +1111,7 @@ sources:
     card_ids: ["onet:tool:google-workspace-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-grafana-labs-grafana-cloud
     title: "Grafana Cloud documentation (official)"
     url: "https://grafana.com/docs/grafana-cloud/"
@@ -1123,7 +1123,7 @@ sources:
     card_ids: ["onet:tool:grafana-labs-grafana-cloud"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-graphql
     title: "Learn GraphQL (official)"
     url: "https://graphql.org/learn/"
@@ -1135,7 +1135,7 @@ sources:
     card_ids: ["onet:tool:graphql"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-hibernate-orm
     title: "Hibernate ORM documentation (official)"
     url: "https://hibernate.org/orm/documentation/"
@@ -1147,7 +1147,7 @@ sources:
     card_ids: ["onet:tool:hibernate-orm"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-hubspot-software
     title: "HubSpot knowledge base (official)"
     url: "https://knowledge.hubspot.com/"
@@ -1159,7 +1159,7 @@ sources:
     card_ids: ["onet:tool:hubspot-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-hugging-face
     title: "Hugging Face documentation (official)"
     url: "https://huggingface.co/docs"
@@ -1171,7 +1171,7 @@ sources:
     card_ids: ["onet:tool:hugging-face"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-ibm-terraform
     title: "Terraform documentation (official)"
     url: "https://developer.hashicorp.com/terraform/docs"
@@ -1183,7 +1183,7 @@ sources:
     card_ids: ["onet:tool:ibm-terraform"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-junit
     title: "JUnit user guide (official)"
     url: "https://docs.junit.org/current/user-guide/"
@@ -1195,7 +1195,7 @@ sources:
     card_ids: ["onet:tool:junit"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-jenkins-ci
     title: "Jenkins documentation (official)"
     url: "https://www.jenkins.io/doc/"
@@ -1207,7 +1207,7 @@ sources:
     card_ids: ["onet:tool:jenkins-ci"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-kotlin
     title: "Kotlin documentation (official)"
     url: "https://kotlinlang.org/docs/home.html"
@@ -1219,7 +1219,7 @@ sources:
     card_ids: ["onet:tool:kotlin"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-langchain
     title: "LangChain documentation (official)"
     url: "https://docs.langchain.com/"
@@ -1231,7 +1231,7 @@ sources:
     card_ids: ["onet:tool:langchain"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-mitre-att-ck-software
     title: "MITRE ATT&CK resources and getting started (official)"
     url: "https://attack.mitre.org/resources/"
@@ -1243,7 +1243,7 @@ sources:
     card_ids: ["onet:tool:mitre-att-ck-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-marketo-marketing-automation
     title: "Marketo Engage documentation (official)"
     url: "https://experienceleague.adobe.com/en/docs/marketo/using/home"
@@ -1255,7 +1255,7 @@ sources:
     card_ids: ["onet:tool:marketo-marketing-automation"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-metasploit
     title: "Metasploit documentation (official)"
     url: "https://docs.metasploit.com/"
@@ -1267,7 +1267,7 @@ sources:
     card_ids: ["onet:tool:metasploit"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-net-framework
     title: ".NET Framework documentation (official)"
     url: "https://learn.microsoft.com/en-us/dotnet/framework/"
@@ -1279,7 +1279,7 @@ sources:
     card_ids: ["onet:tool:microsoft-net-framework"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-asp-net
     title: "ASP.NET Core documentation (official)"
     url: "https://learn.microsoft.com/en-us/aspnet/core/"
@@ -1291,7 +1291,7 @@ sources:
     card_ids: ["onet:tool:microsoft-asp-net"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-access
     title: "Microsoft Access help and learning (official)"
     url: "https://support.microsoft.com/en-us/access"
@@ -1303,7 +1303,7 @@ sources:
     card_ids: ["onet:tool:microsoft-access"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-active-directory
     title: "Active Directory Domain Services overview (official)"
     url: "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
@@ -1315,7 +1315,7 @@ sources:
     card_ids: ["onet:tool:microsoft-active-directory"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-active-server-pages-asp
     title: "Classic ASP reference (official, archived)"
     url: "https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms524664(v=vs.90)"
@@ -1327,7 +1327,7 @@ sources:
     card_ids: ["onet:tool:microsoft-active-server-pages-asp"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-azure-data-factory
     title: "Azure Data Factory documentation (official)"
     url: "https://learn.microsoft.com/en-us/azure/data-factory/"
@@ -1339,7 +1339,7 @@ sources:
     card_ids: ["onet:tool:microsoft-azure-data-factory"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-azure-software
     title: "Azure documentation (official)"
     url: "https://learn.microsoft.com/en-us/azure/"
@@ -1351,7 +1351,7 @@ sources:
     card_ids: ["onet:tool:microsoft-azure-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-excel
     title: "Microsoft Excel help and learning (official)"
     url: "https://support.microsoft.com/en-us/excel"
@@ -1363,7 +1363,7 @@ sources:
     card_ids: ["onet:tool:microsoft-excel"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-internet-information-services-iis
     title: "IIS documentation (official)"
     url: "https://learn.microsoft.com/en-us/iis/"
@@ -1375,7 +1375,7 @@ sources:
     card_ids: ["onet:tool:microsoft-internet-information-services-iis"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-internet-information-services-iis-manager
     title: "Getting started with IIS Manager (official)"
     url: "https://learn.microsoft.com/en-us/iis/get-started/getting-started-with-iis/getting-started-with-the-iis-manager-in-iis-7-and-iis-8"
@@ -1387,7 +1387,7 @@ sources:
     card_ids: ["onet:tool:microsoft-internet-information-services-iis-manager"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-office-software
     title: "Microsoft 365 / Office help and learning (official)"
     url: "https://support.microsoft.com/en-us/office"
@@ -1399,7 +1399,7 @@ sources:
     card_ids: ["onet:tool:microsoft-office-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-outlook
     title: "Microsoft Outlook help and learning (official)"
     url: "https://support.microsoft.com/en-us/outlook"
@@ -1411,7 +1411,7 @@ sources:
     card_ids: ["onet:tool:microsoft-outlook"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-playwright
     title: "Playwright documentation (official)"
     url: "https://playwright.dev/docs/intro"
@@ -1423,7 +1423,7 @@ sources:
     card_ids: ["onet:tool:microsoft-playwright"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-power-automate
     title: "Power Automate documentation (official)"
     url: "https://learn.microsoft.com/en-us/power-automate/"
@@ -1435,7 +1435,7 @@ sources:
     card_ids: ["onet:tool:microsoft-power-automate"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-power-bi
     title: "Power BI documentation (official)"
     url: "https://learn.microsoft.com/en-us/power-bi/"
@@ -1447,7 +1447,7 @@ sources:
     card_ids: ["onet:tool:microsoft-power-bi"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-power-platform-software
     title: "Power Platform documentation (official)"
     url: "https://learn.microsoft.com/en-us/power-platform/"
@@ -1459,7 +1459,7 @@ sources:
     card_ids: ["onet:tool:microsoft-power-platform-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-powerpoint
     title: "Microsoft PowerPoint help and learning (official)"
     url: "https://support.microsoft.com/en-us/powerpoint"
@@ -1471,7 +1471,7 @@ sources:
     card_ids: ["onet:tool:microsoft-powerpoint"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-powershell
     title: "PowerShell documentation (official)"
     url: "https://learn.microsoft.com/en-us/powershell/"
@@ -1483,7 +1483,7 @@ sources:
     card_ids: ["onet:tool:microsoft-powershell"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-project
     title: "Microsoft Project help and learning (official)"
     url: "https://support.microsoft.com/en-us/project"
@@ -1495,7 +1495,7 @@ sources:
     card_ids: ["onet:tool:microsoft-project"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-sharepoint
     title: "Microsoft SharePoint help and learning (official)"
     url: "https://support.microsoft.com/en-us/sharepoint"
@@ -1507,7 +1507,7 @@ sources:
     card_ids: ["onet:tool:microsoft-sharepoint"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-team-foundation-server
     title: "Azure DevOps documentation (official)"
     url: "https://learn.microsoft.com/en-us/azure/devops/"
@@ -1519,7 +1519,7 @@ sources:
     card_ids: ["onet:tool:microsoft-team-foundation-server"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-teams
     title: "Microsoft Teams help and learning (official)"
     url: "https://support.microsoft.com/en-us/teams"
@@ -1531,7 +1531,7 @@ sources:
     card_ids: ["onet:tool:microsoft-teams"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-visio
     title: "Microsoft Visio help and learning (official)"
     url: "https://support.microsoft.com/en-us/visio"
@@ -1543,7 +1543,7 @@ sources:
     card_ids: ["onet:tool:microsoft-visio"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-visual-basic
     title: "Visual Basic documentation (official)"
     url: "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
@@ -1555,7 +1555,7 @@ sources:
     card_ids: ["onet:tool:microsoft-visual-basic"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-visual-basic-for-applications-vba
     title: "Office VBA reference (official)"
     url: "https://learn.microsoft.com/en-us/office/vba/api/overview/"
@@ -1567,7 +1567,7 @@ sources:
     card_ids: ["onet:tool:microsoft-visual-basic-for-applications-vba"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-visual-studio
     title: "Visual Studio documentation (official)"
     url: "https://learn.microsoft.com/en-us/visualstudio/"
@@ -1579,7 +1579,7 @@ sources:
     card_ids: ["onet:tool:microsoft-visual-studio"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-windows
     title: "Windows help and learning (official)"
     url: "https://support.microsoft.com/en-us/windows"
@@ -1591,7 +1591,7 @@ sources:
     card_ids: ["onet:tool:microsoft-windows"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-windows-server
     title: "Windows Server documentation (official)"
     url: "https://learn.microsoft.com/en-us/windows-server/"
@@ -1603,7 +1603,7 @@ sources:
     card_ids: ["onet:tool:microsoft-windows-server"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-microsoft-word
     title: "Microsoft Word help and learning (official)"
     url: "https://support.microsoft.com/en-us/word"
@@ -1615,7 +1615,7 @@ sources:
     card_ids: ["onet:tool:microsoft-word"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-mongodb
     title: "MongoDB documentation (official)"
     url: "https://www.mongodb.com/docs/"
@@ -1627,7 +1627,7 @@ sources:
     card_ids: ["onet:tool:mongodb"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-mozilla-firefox
     title: "Firefox help (official)"
     url: "https://support.mozilla.org/en-US/products/firefox"
@@ -1639,7 +1639,7 @@ sources:
     card_ids: ["onet:tool:mozilla-firefox"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-navisworks-jetstream
     title: "Navisworks help (official)"
     url: "https://help.autodesk.com/view/NAV/2027/ENU/"
@@ -1651,7 +1651,7 @@ sources:
     card_ids: ["onet:tool:navisworks-jetstream"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-nmap
     title: "Nmap documentation (official)"
     url: "https://nmap.org/docs.html"
@@ -1663,7 +1663,7 @@ sources:
     card_ids: ["onet:tool:nmap"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-oracle-cloud-software
     title: "Oracle Cloud documentation (official)"
     url: "https://docs.oracle.com/en/cloud/"
@@ -1675,7 +1675,7 @@ sources:
     card_ids: ["onet:tool:oracle-cloud-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-oracle-database
     title: "Oracle Database documentation (official)"
     url: "https://docs.oracle.com/en/database/oracle/oracle-database/"
@@ -1687,7 +1687,7 @@ sources:
     card_ids: ["onet:tool:oracle-database"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-oracle-peoplesoft
     title: "PeopleSoft documentation (official)"
     url: "https://docs.oracle.com/en/applications/peoplesoft/"
@@ -1699,7 +1699,7 @@ sources:
     card_ids: ["onet:tool:oracle-peoplesoft"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-oracle-primavera-enterprise-project-portfolio-management
     title: "Primavera P6 EPPM documentation (official)"
     url: "https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/"
@@ -1711,7 +1711,7 @@ sources:
     card_ids: ["onet:tool:oracle-primavera-enterprise-project-portfolio-management"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-php
     title: "PHP manual (official)"
     url: "https://www.php.net/manual/en/"
@@ -1723,7 +1723,7 @@ sources:
     card_ids: ["onet:tool:php"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-perl
     title: "Perl documentation (official)"
     url: "https://perldoc.perl.org/"
@@ -1735,7 +1735,7 @@ sources:
     card_ids: ["onet:tool:perl"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-portswigger-burp-suite
     title: "Burp Suite documentation (official)"
     url: "https://portswigger.net/burp/documentation"
@@ -1747,7 +1747,7 @@ sources:
     card_ids: ["onet:tool:portswigger-burp-suite"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-postman
     title: "Postman documentation (official)"
     url: "https://learning.postman.com/docs/"
@@ -1759,7 +1759,7 @@ sources:
     card_ids: ["onet:tool:postman"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-prometheus
     title: "Prometheus documentation (official)"
     url: "https://prometheus.io/docs/"
@@ -1771,7 +1771,7 @@ sources:
     card_ids: ["onet:tool:prometheus"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-puppet
     title: "Puppet documentation (official)"
     url: "https://help.puppet.com/"
@@ -1783,7 +1783,7 @@ sources:
     card_ids: ["onet:tool:puppet"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-pyspark
     title: "PySpark documentation (official)"
     url: "https://spark.apache.org/docs/latest/api/python/"
@@ -1795,7 +1795,7 @@ sources:
     card_ids: ["onet:tool:pyspark"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-pytorch
     title: "PyTorch documentation (official)"
     url: "https://docs.pytorch.org/docs/stable/"
@@ -1807,7 +1807,7 @@ sources:
     card_ids: ["onet:tool:pytorch"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-qgis
     title: "QGIS documentation (official)"
     url: "https://docs.qgis.org/latest/en/docs/"
@@ -1819,7 +1819,7 @@ sources:
     card_ids: ["onet:tool:qgis"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-qualys-cloud-platform
     title: "Qualys documentation (official)"
     url: "https://docs.qualys.com/"
@@ -1831,7 +1831,7 @@ sources:
     card_ids: ["onet:tool:qualys-cloud-platform"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-r
     title: "R manuals (official)"
     url: "https://cran.r-project.org/manuals.html"
@@ -1843,7 +1843,7 @@ sources:
     card_ids: ["onet:tool:r"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-rest-assured
     title: "REST Assured usage guide (official)"
     url: "https://github.com/rest-assured/rest-assured/wiki/Usage"
@@ -1855,7 +1855,7 @@ sources:
     card_ids: ["onet:tool:rest-assured"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-redis
     title: "Redis documentation (official)"
     url: "https://redis.io/docs/latest/"
@@ -1867,7 +1867,7 @@ sources:
     card_ids: ["onet:tool:redis"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-rockware-arcmap
     title: "ArcMap documentation (official)"
     url: "https://desktop.arcgis.com/en/arcmap/"
@@ -1879,7 +1879,7 @@ sources:
     card_ids: ["onet:tool:rockware-arcmap"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-rust-programming-language
     title: "Learn Rust (official)"
     url: "https://www.rust-lang.org/learn"
@@ -1891,7 +1891,7 @@ sources:
     card_ids: ["onet:tool:rust-programming-language"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-sap-erp
     title: "SAP S/4HANA documentation (official)"
     url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE"
@@ -1903,7 +1903,7 @@ sources:
     card_ids: ["onet:tool:sap-erp"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-sap-software
     title: "SAP Help Portal (official)"
     url: "https://help.sap.com/"
@@ -1915,7 +1915,7 @@ sources:
     card_ids: ["onet:tool:sap-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-salesforce-software
     title: "Salesforce Trailhead learning (official)"
     url: "https://trailhead.salesforce.com/"
@@ -1927,7 +1927,7 @@ sources:
     card_ids: ["onet:tool:salesforce-software"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-scala
     title: "Scala documentation (official)"
     url: "https://docs.scala-lang.org/"
@@ -1939,7 +1939,7 @@ sources:
     card_ids: ["onet:tool:scala"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-scikit-learn
     title: "scikit-learn documentation (official)"
     url: "https://scikit-learn.org/stable/"
@@ -1951,7 +1951,7 @@ sources:
     card_ids: ["onet:tool:scikit-learn"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-selenium
     title: "Selenium documentation (official)"
     url: "https://www.selenium.dev/documentation/"
@@ -1963,7 +1963,7 @@ sources:
     card_ids: ["onet:tool:selenium"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-servicenow
     title: "ServiceNow product documentation (official)"
     url: "https://www.servicenow.com/docs/"
@@ -1975,7 +1975,7 @@ sources:
     card_ids: ["onet:tool:servicenow"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-slack
     title: "Slack help center (official)"
     url: "https://slack.com/help"
@@ -1987,7 +1987,7 @@ sources:
     card_ids: ["onet:tool:slack"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-snowflake
     title: "Snowflake documentation (official)"
     url: "https://docs.snowflake.com/"
@@ -1999,7 +1999,7 @@ sources:
     card_ids: ["onet:tool:snowflake"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-solidity
     title: "Solidity documentation (official)"
     url: "https://docs.soliditylang.org/"
@@ -2011,7 +2011,7 @@ sources:
     card_ids: ["onet:tool:solidity"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-splunk-enterprise
     title: "Splunk Enterprise documentation (official)"
     url: "https://help.splunk.com/en/splunk-enterprise"
@@ -2023,7 +2023,7 @@ sources:
     card_ids: ["onet:tool:splunk-enterprise"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-spring-boot
     title: "Spring Boot documentation (official)"
     url: "https://docs.spring.io/spring-boot/"
@@ -2035,7 +2035,7 @@ sources:
     card_ids: ["onet:tool:spring-boot"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-spring-framework
     title: "Spring Framework documentation (official)"
     url: "https://docs.spring.io/spring-framework/reference/"
@@ -2047,7 +2047,7 @@ sources:
     card_ids: ["onet:tool:spring-framework"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-swift
     title: "Swift documentation (official)"
     url: "https://www.swift.org/documentation/"
@@ -2059,7 +2059,7 @@ sources:
     card_ids: ["onet:tool:swift"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-tableau
     title: "Tableau help (official)"
     url: "https://help.tableau.com/"
@@ -2071,7 +2071,7 @@ sources:
     card_ids: ["onet:tool:tableau"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-tenable-nessus
     title: "Tenable Nessus documentation (official)"
     url: "https://docs.tenable.com/nessus/"
@@ -2083,7 +2083,7 @@ sources:
     card_ids: ["onet:tool:tenable-nessus"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-tensorflow
     title: "Learn TensorFlow (official)"
     url: "https://www.tensorflow.org/learn"
@@ -2095,7 +2095,7 @@ sources:
     card_ids: ["onet:tool:tensorflow"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-teradata-database
     title: "Teradata documentation (official)"
     url: "https://docs.teradata.com/"
@@ -2107,7 +2107,7 @@ sources:
     card_ids: ["onet:tool:teradata-database"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-testng
     title: "TestNG documentation (official)"
     url: "https://testng.org/"
@@ -2119,7 +2119,7 @@ sources:
     card_ids: ["onet:tool:testng"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-trimble-sketchup-pro
     title: "SketchUp help center (official)"
     url: "https://help.sketchup.com/"
@@ -2131,7 +2131,7 @@ sources:
     card_ids: ["onet:tool:trimble-sketchup-pro"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-typescript
     title: "TypeScript documentation (official)"
     url: "https://www.typescriptlang.org/docs/"
@@ -2143,7 +2143,7 @@ sources:
     card_ids: ["onet:tool:typescript"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-unity-technologies-unity
     title: "Unity manual (official)"
     url: "https://docs.unity3d.com/Manual/index.html"
@@ -2155,7 +2155,7 @@ sources:
     card_ids: ["onet:tool:unity-technologies-unity"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-unreal-technology-unreal-engine
     title: "Unreal Engine documentation (official)"
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine"
@@ -2167,7 +2167,7 @@ sources:
     card_ids: ["onet:tool:unreal-technology-unreal-engine"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-vue-js
     title: "Vue.js guide (official)"
     url: "https://vuejs.org/guide/introduction.html"
@@ -2179,7 +2179,7 @@ sources:
     card_ids: ["onet:tool:vue-js"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-wordpress
     title: "WordPress documentation (official)"
     url: "https://wordpress.org/documentation/"
@@ -2191,7 +2191,7 @@ sources:
     card_ids: ["onet:tool:wordpress"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-xcode
     title: "Xcode documentation (official)"
     url: "https://developer.apple.com/documentation/xcode"
@@ -2203,7 +2203,7 @@ sources:
     card_ids: ["onet:tool:xcode"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-zoom
     title: "Zoom support (official)"
     url: "https://support.zoom.com/"
@@ -2215,7 +2215,7 @@ sources:
     card_ids: ["onet:tool:zoom"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-jquery
     title: "jQuery learning center (official)"
     url: "https://learn.jquery.com/"
@@ -2227,7 +2227,7 @@ sources:
     card_ids: ["onet:tool:jquery"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
   - id: docs-pandas
     title: "pandas documentation (official)"
     url: "https://pandas.pydata.org/docs/"
@@ -2239,4 +2239,4 @@ sources:
     card_ids: ["onet:tool:pandas"]
     accessed: 2026-12-16
     verdict: YELLOW
-    reviewed_by: claude-draft
+    reviewed_by: owner
