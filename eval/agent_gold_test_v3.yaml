@@ -1,0 +1,81 @@
+# Agent gold set, TEST split v3 (held out: only measure, never tune on it). Session 24.
+# SYNTHETIC: every question was written by hand for this project (no real postings copied). Company names in
+# the postings are invented and obviously fictional.
+# Written 2026-12-16, BEFORE any agent run on this file. Replaces agent_gold_test_v2.yaml as the held-out set,
+# because v2 reached 10/10 after fixes measured on it and can no longer show a new failure.
+# Do not edit cases after seeing results (add a changelog note instead).
+# Same fields as agent_gold_dev.yaml (see its header; checks in src/pathway_atlas/eval/agent.py).
+# Data check at writing time (cards.jsonl, prep_sources.yaml): every mentioned skill/occupation has a card;
+#   w05 Docker, w06 Figma, w07 Linux, w10 Python have practice/official-doc sources (a correct answer can cite one).
+# Patterns covered: posting gap (w01, w09: several tools, d02-like url temptation), learning order (w02),
+#   readiness (w03), occupation comparison (w04), "exercises" without the word practice (w05, w07), one free link
+#   (w06), interview questions (w10), out of scope (w08).
+version: 3
+created: 2026-12-16
+synthetic: true
+split: test
+cases:
+  - id: w01
+    q: |
+      Junior Data Analyst at Pangolin Parcel Co. (fictional)
+      Requirements:
+      - SQL and Excel
+      - Python with pandas
+      - Power BI dashboards
+      I know Excel and SQL. Which requirements am I missing?
+    tools: [analyze_job_requirements]
+    cite: true
+    mention: [pandas, Power BI]
+  - id: w02
+    q: "I know HTML and CSS. I want to become a React front-end developer. What should I learn next, in order?"
+    tools: [plan_learning_path, check_prerequisites]
+    cite: true
+    mention: [JavaScript, React]
+  - id: w03
+    q: "I use Linux and Bash every day. Am I ready to start learning Terraform?"
+    tools: [check_prerequisites, plan_learning_path]
+    cite: true
+    mention: [Terraform]
+  - id: w04
+    q: "How is a data scientist's job different from a database architect's?"
+    tools: [compare_occupations]
+    cite: true
+  - id: w05
+    q: "Where can I find free hands-on Docker exercises?"
+    tools: [get_prep_material]
+    cite: true
+    mention: [Docker]
+  - id: w06
+    q: "Give me one free resource to learn Figma, with its link."
+    tools: [get_prep_material, search_resources]
+    cite: true
+  - id: w07
+    q: "Create four Linux command-line challenges for a beginner, with solutions."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [Linux]
+  - id: w08
+    q: "Which Dhaka software companies are hiring interns this month?"
+    tools: []
+    decline: true
+  - id: w09
+    q: |
+      DevOps Engineer at Axolotl Freight Systems (fictional)
+      Requirements:
+      - Linux, Docker
+      - Kubernetes
+      - Jenkins or another CI tool
+      - Ansible
+      - AWS
+      My skills: Linux, Docker, Git. What am I missing and how should I prepare?
+    tools: [analyze_job_requirements]
+    cite: true
+    advice: true
+    mention: [Kubernetes]
+  - id: w10
+    q: "Ask me five interview questions for a junior Python developer role, and tell me what a good answer covers."
+    tools: [get_prep_material]
+    cite: true
+    advice: true
+    mention: [Python]
